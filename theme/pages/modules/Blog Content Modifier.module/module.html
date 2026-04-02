@@ -1,0 +1,23 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/fields.html' as fields %}
+
+{% if module.styles.quote.quote_accent %}
+  {% set icon = components.inline_svg('quote')|trim|replace('currentColor', fields.field_color(module.styles.quote.quote_accent_color)) %}
+  {% require_css %}
+    <style>
+      .blog-post__body {
+        --quote-accent-image: url("data:image/svg+xml,{{ icon|urlencode|replace('+', ' ') }}");
+        --quote-accent-size: {{ module.styles.quote.quote_accent_size or 68 }}px;
+        --quote-accent-padding: 60px;
+      }
+
+      {% if module.styles.quote.quote_accent_size_mobile %}
+        @media not screen and (min-width: 768px) {
+          .blog-post__body {
+            --quote-accent-size: {{ module.styles.quote.quote_accent_size_mobile or 68 }}px;
+          }
+        }
+      {% endif %}
+    </style>
+  {% end_require_css %}
+{% endif %}

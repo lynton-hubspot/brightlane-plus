@@ -1,0 +1,567 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "id": "featured_type",
+    "name": "featured_type",
+    "label": "Featured Type",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "inline_help_text": "Choose where you want the posts to be pulled in from (manually entered, most recent or popular posts, or from a particular blog tag).",
+    "help_text": "",
+    "choices": [
+      [
+        "manual",
+        "Manual Select"
+      ],
+      [
+        "recent",
+        "Recent"
+      ],
+      [
+        "popular",
+        "Popular"
+      ],
+      [
+        "tag",
+        "Tag"
+      ]
+    ],
+    "type": "choice",
+    "placeholder": "",
+    "default": "recent"
+  },
+  {
+    "name": "blog",
+    "label": "Blog",
+    "required": false,
+    "locked": false,
+    "type": "blog",
+    "placeholder": "",
+    "inline_help_text": "Blog to pull posts from. If unselected will pull posts from the listing page the module is currently on.",
+    "help_text": "",
+    "default": null
+  },
+  {
+    "name": "blog_tag",
+    "label": "Blog Tag",
+    "required": false,
+    "locked": false,
+    "inline_help_text": "",
+    "help_text": "",
+    "tag_value": "SLUG",
+    "type": "tag",
+    "placeholder": "",
+    "visibility": {
+      "controlling_field": "featured_type",
+      "operator": "EQUAL",
+      "controlling_value_regex": "tag"
+    },
+    "default": null
+  },
+  {
+    "name" : "pages",
+    "label" : "Pages",
+    "help_text" : "Pulls data from the selected page. (Only select Blog post pages. Landing and Website pages likely won't have all the necessary information for display)",
+    "required" : false,
+    "locked" : false,
+    "placeholder" : "Page to pull from",
+    "type" : "page",
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": null,
+      "default": 4
+    },
+    "visibility": {
+      "controlling_field": "featured_type",
+      "operator": "EQUAL",
+      "controlling_value_regex": "manual"
+    },
+    "default" : []
+  },
+  {
+    "name" : "number_posts",
+    "label" : "Number of Posts to Show",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "min" : 1,
+    "max" : 4,
+    "inline_help_text": "",
+    "help_text": "",
+    "default" : 3,
+    "visibility": {
+      "controlling_field": "featured_type",
+      "controlling_value_regex": "manual",
+      "operator": "NOT_EQUAL"
+    }
+  },
+  {
+    "name": "layout",
+    "label": "Layout",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "position",
+        "name": "position",
+        "label": "Position",
+        "required": true,
+        "locked": false,
+        "type": "choice",
+        "default": "left",
+        "choices": [
+          [
+            "left",
+            "Left"
+          ],
+          [
+            "right",
+            "Right"
+          ]
+        ]
+      },
+      {
+        "id": "show_summary",
+        "name": "show_summary",
+        "label": "Show Summary",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": false,
+        "inline_help_text": "When using the \"Feature Card\" module style, summaries will only display on the primary card."
+      },
+      {
+        "name": "summary_type",
+        "label": "Summary Type",
+        "required": false,
+        "locked": false,
+        "display": "radio",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "meta_description",
+            "Meta Description"
+          ],
+          [
+            "post_summary",
+            "Blog Summary"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "post_summary"
+      },
+      {
+        "id": "show_tags",
+        "name": "show_tags",
+        "label": "Show Tags",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "tag_limit",
+        "name": "tag_limit",
+        "label": "Tag Limit",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "min": 1,
+        "visibility": {
+          "controlling_field": "show_tags",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "show_author",
+        "label": "Show Author",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+      },
+      {
+        "name": "show_date",
+        "label": "Show Date",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+      },
+      {
+        "id": "show_read_time",
+        "name": "show_read_time",
+        "label": "Show Read Time",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "Choose how many posts to show and what content to display.",
+    "default": {}
+  },
+  {
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "prev",
+        "label": "Previous Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Previous Slide",
+        "visibility": {
+          "controlling_field": "style",
+          "controlling_value_regex": "slider",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "next",
+        "label": "Next Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Next Slide",
+        "visibility": {
+          "controlling_field": "style",
+          "controlling_value_regex": "slider",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "pagex",
+        "label": "Pagination Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "%s is the variable used to input the number of the page.",
+        "help_text": "",
+        "default": "Go to slide %s",
+        "visibility": {
+          "controlling_field": "style",
+          "controlling_value_regex": "slider",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "id": "read_more",
+        "name": "read_more",
+        "label": "Read More",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Read More"
+      },
+      {
+        "id": "read_time",
+        "name": "read_time",
+        "label": "Read Time",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "inline_help_text": "%s is the variable used to input the estimated read time in minutes.",
+        "default": "%s min read"
+      },
+      {
+        "id": "list_heading",
+        "name": "list_heading",
+        "label": "List Heading",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Featured Posts",
+        "visibility": {
+          "controlling_field": "style",
+          "controlling_value_regex": "feature-card",
+          "operator": "EQUAL"
+        }
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "styles",
+    "label": "Styles",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if the posts appear against a light background.",
+            "default": false
+          },
+          {
+            "id": "style",
+            "name": "style",
+            "label": "Style",
+            "required": true,
+            "locked": false,
+            "type": "choice",
+            "default": "slider",
+            "choices": [
+              [
+                "slider",
+                "Slider"
+              ],
+              [
+                "feature-card",
+                "Feature Card"
+              ]
+            ],
+            "inline_help_text": "When used as a Slider, this module's section's Content Alignment should be set to Full Width."
+          },
+          {
+            "id": "module_height",
+            "name": "module_height",
+            "label": "Module Height",
+            "required": true,
+            "locked": false,
+            "type": "number",
+            "default": 650,
+            "min": 400,
+            "suffix": "px",
+            "visibility": {
+              "controlling_field": "style",
+              "controlling_value_regex": "slider",
+              "operator": "EQUAL"
+            }
+          },
+          {
+            "id": "overlay_color",
+            "name": "overlay_color",
+            "label": "Overlay Color",
+            "required": true,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 60,
+              "color": "#000000"
+            }
+          },
+          {
+            "name": "button_color",
+            "label": "Button Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "primary"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "slider",
+        "name": "slider",
+        "label": "Slider",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "visibility": {
+          "controlling_field": "style",
+          "controlling_value_regex": "slider",
+          "operator": "EQUAL"
+        },
+        "children": [
+          {
+            "id": "pagination_active",
+            "name": "pagination_active",
+            "label": "Pagination Active Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            },
+            "inherited_value": {
+              "default_value_path": "theme.global.colors.accent_hover"
+            }
+          },
+          {
+            "id": "pagination",
+            "name": "pagination",
+            "label": "Pagination Inactive Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            },
+            "default": {
+              "opacity": 50
+            }
+          }
+        ]
+      },
+      {
+        "id": "card",
+        "name": "card",
+        "label": "Feature Card",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "visibility": {
+          "controlling_field": "style",
+          "controlling_value_regex": "feature-card",
+          "operator": "EQUAL"
+        },
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if the primary post appears against a light background.",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "label": "Radius",
+                "name": "radius",
+                "type": "number",
+                "inline_help_text": "",
+                "required": false,
+                "suffix": "px",
+                "min": 0,
+                "max": 50,
+                "inherited_value": {
+                  "default_value_path": "theme.global.borders.radius"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "label": "Shadow",
+            "name": "shadow",
+            "type": "group",
+            "children": [
+              {
+                "label": "Color",
+                "name": "color",
+                "type": "gradient"
+              },
+              {
+                "label": "Offset X",
+                "name": "offset_x",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": null
+              },
+              {
+                "label": "Offset Y",
+                "name": "offset_y",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "type": "group",
+    "tab": "STYLE"
+  }
+]

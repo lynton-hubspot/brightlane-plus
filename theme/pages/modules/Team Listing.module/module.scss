@@ -1,0 +1,86 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/misc";
+
+.team-listing {
+  $block: &;
+
+  --gutter: 2rem;
+
+  .row-fluid {
+    + .row-fluid {
+      margin-top: var(--gutter);
+    }
+  }
+
+  &__member {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+
+    &-title {
+      a::after {
+        display: block;
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+    }
+
+    &-image,
+    &-info {
+      grid-column: 1;
+      grid-row: 1;
+      border-radius: var(--border-radius, 10px);
+      overflow: hidden;
+    }
+
+    &-image {
+      aspect-ratio: var(--aspect-ratio, 17 / 20);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--padding-card, 40px);
+      background-image: var(--overlay, linear-gradient(to bottom, rgba(black, 0.1), rgba(black, 0.75)));
+
+      h3 {
+        margin-bottom: 10px;
+      }
+
+      p {
+        margin: 0
+      }
+
+      .social-media {
+        margin-top: 15px;
+        margin-left: -5px;
+
+        &__service {
+          position: relative;
+          z-index: 2;
+        }
+      }
+    }
+
+    &.module-wrapper--light {
+      #{$block}__member-info {
+        background-image: var(--overlay, linear-gradient(to bottom, rgba(white, 0.1), rgba(white, 0.75)));
+      }
+    }
+  }
+
+  .theme-ctas {
+    margin-top: 5rem;
+  }
+}

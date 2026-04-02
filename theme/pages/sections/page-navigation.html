@@ -1,0 +1,26 @@
+<!--
+  templateType: section
+  label: Page Navigation
+  description: "A sticky bar with links intended for in-page navigation."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/page-navigation.png
+-->
+
+{% dnd_section
+  class="page-nav-wrapper",
+  background_color={{ 'rgba(' ~ theme.global.colors.background_color.color|convert_rgb ~ ', 0.6)' }},
+  padding={
+    "top": 10,
+    "bottom": 10
+  },
+  margin={
+    "top": 30,
+    "bottom": 30
+  }
+%}
+  {% dnd_module
+    path="../modules/Page Navigation",
+    section_id="{{ context.section_id || null }}"
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

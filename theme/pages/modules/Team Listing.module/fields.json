@@ -1,0 +1,931 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "Eyebrow Lorem"
+        ],
+        "occurrence": {
+          "min": 0,
+          "default": 1
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Meet the Team Behind the Scenes"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio.\nQuisque volutpat mattis eros. Nullam malesuada erat ut turpis."
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "members",
+    "label": "Team Members",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "member_name",
+      "default": 3
+    },
+    "children": [
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": false,
+        "resizable": false,
+        "show_loading" : false,
+        "type": "image",
+        "default": {
+          "size_type" : "auto",
+          "src": "{{ get_asset_url('../../../assets/images/img-speaker-01.jpg') }}",
+          "alt": null,
+          "loading": "disabled"
+        }
+      },
+      {
+        "id": "member_name",
+        "name": "member_name",
+        "label": "Name",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lisa Simpson"
+      },
+      {
+        "name": "member_link",
+        "label": "Link",
+        "type": "link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "BLOG"
+        ],
+        "inline_help_text": "Optional link to link entire card to an external member page.",
+        "visibility": {
+          "controlling_field": "member_name",
+          "operator": "NOT_EMPTY"
+        }
+      },
+      {
+        "name": "member_title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "CEO & Founder"
+      },
+      {
+        "name": "socials",
+        "label": "Socials",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+          "min": null,
+          "max": null,
+          "sorting_label_field": null,
+          "default": null
+        },
+        "children": [
+          {
+            "id": "platform",
+            "name": "platform",
+            "label": "Platform",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "facebook",
+                "Facebook"
+              ],
+              [
+                "linkedin",
+                "LinkedIn"
+              ],
+              [
+                "twitter",
+                "Twitter"
+              ],
+              [
+                "pinterest",
+                "Pinterest"
+              ],
+              [
+                "instagram",
+                "Instagram"
+              ],
+              [
+                "blog",
+                "Blog"
+              ],
+              [
+                "email",
+                "Email"
+              ],
+              [
+                "other",
+                "Other"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "linkedin"
+          },
+          {
+            "name": "icon",
+            "label": "Icon",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "icon",
+            "visibility": {
+              "controlling_field": "platform",
+              "operator": "EQUAL",
+              "controlling_value_regex": "other"
+            },
+            "default": {
+              "name": "tumblr",
+              "unicode": "f173",
+              "type": "REGULAR"
+            }
+          },
+          {
+            "name": "aria",
+            "label": "Link Title",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "Accessible text to let screen reader users know where the link leads.",
+            "help_text": "",
+            "default": "Visit us on LinkedIn"
+          },
+          {
+            "name": "link",
+            "label": "Link",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "supported_types": [
+              "EXTERNAL"
+            ],
+            "type": "url",
+            "default": {
+              "content_id": null,
+              "href": "https://www.linkedin.com/company/lyntonweb",
+              "type": "EXTERNAL"
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+      },
+      {
+        "name": "light_mode",
+        "label": "Light Mode?",
+        "type": "boolean",
+        "help_text": "Check if this member appears against a light background.",
+        "default": false
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/img-speaker-01.jpg') }}",
+          "width": 340,
+          "height": 400,
+          "alt": ""
+        },
+        "member_name": "James T. Kirk",
+        "member_title": "CEO & Founder",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link_title": "Visit me on LinkedIn",
+            "link": {
+              "href": "https://www.linkedin.com/company/lyntonweb/"
+            }
+          },
+          {
+            "platform": "twitter",
+            "link_title": "Follow me on Twitter",
+            "link": {
+              "href": "https://twitter.com/lyntonweb"
+            }
+          }
+        ]
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/img-speaker-02.jpg') }}",
+          "width": 340,
+          "height": 400,
+          "alt": ""
+        },
+        "member_name": "Leonard McCoy",
+        "member_title": "Vice President & Dir. of Marketing",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link_title": "Visit me on LinkedIn",
+            "link": {
+              "href": "https://www.linkedin.com/company/lyntonweb/"
+            }
+          },
+          {
+            "platform": "twitter",
+            "link_title": "Follow me on Twitter",
+            "link": {
+              "href": "https://twitter.com/lyntonweb"
+            }
+          }
+        ]
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/img-speaker-03.jpg') }}",
+          "width": 340,
+          "height": 400,
+          "alt": ""
+        },
+        "member_name": "Nyota Uhura",
+        "member_title": "Creative Director",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link_title": "Visit me on LinkedIn",
+            "link": {
+              "href": "https://www.linkedin.com/company/lyntonweb/"
+            }
+          },
+          {
+            "platform": "twitter",
+            "link_title": "Follow me on Twitter",
+            "link": {
+              "href": "https://twitter.com/lyntonweb"
+            }
+          }
+        ]
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/img-speaker-04.jpg') }}",
+          "width": 340,
+          "height": 400,
+          "alt": ""
+        },
+        "member_name": "Janice Rand",
+        "member_title": "Creative Director",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link_title": "Visit me on LinkedIn",
+            "link": {
+              "href": "https://www.linkedin.com/company/lyntonweb/"
+            }
+          },
+          {
+            "platform": "twitter",
+            "link_title": "Follow me on Twitter",
+            "link": {
+              "href": "https://twitter.com/lyntonweb"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Add CTA",
+    "id": "add_cta",
+    "name": "add_cta",
+    "type": "boolean",
+    "default": false
+  },
+  {
+    "label": "CTA",
+    "name": "cta",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field": "add_cta",
+      "operator": "EQUAL",
+      "controlling_value_regex": true
+    },
+    "occurrence": {
+      "min": null,
+      "max": 2,
+      "sorting_label_field": null,
+      "default": 1
+    },
+    "children": [
+      {
+        "name": "color",
+        "label": "Color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "primary",
+            "Primary"
+          ],
+          [
+            "secondary",
+            "Secondary"
+          ],
+          [
+            "tertiary",
+            "Tertiary"
+          ],
+          [
+            "text-link",
+            "Text Link"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "text-link"
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Meet the Team"
+      },
+      {
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG"
+        ],
+        "type": "link",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "color": "primary",
+        "text": "Meet the Team",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "cta_alignment",
+    "label": "CTA Alignment",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "inline_help_text": "",
+    "help_text": "",
+    "choices": [
+      [
+        "left",
+        "Left"
+      ],
+      [
+        "center",
+        "Center"
+      ],
+      [
+        "right",
+        "Right"
+      ]
+    ],
+    "type": "choice",
+    "placeholder": "",
+    "visibility": {
+      "controlling_field": "add_cta",
+      "operator": "EQUAL",
+      "controlling_value_regex": true
+    },
+    "default": "center"
+  },
+  {
+    "name": "layout",
+    "label": "Layout",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name" : "per_row",
+        "label" : "Members Per Row",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "min" : null,
+        "max" : 4,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : 4
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "Change how many team members to show per row and placement of the socials.",
+    "default": {}
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "help_text": "Check if this module appears against a light background.",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "overlay",
+            "label": "Overlay",
+            "required": false,
+            "type": "gradient"
+          },
+          {
+            "name": "aspect_ratio",
+            "label": "Aspect Ratio",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "help_text": "",
+            "choices": [
+              [
+                "1/1",
+                "1:1"
+              ],
+              [
+                "3/2",
+                "3:2"
+              ],
+              [
+                "4/2",
+                "4:2"
+              ],
+              [
+                "5/4",
+                "5:4"
+              ],
+              [
+                "4/5",
+                "4:5"
+              ],
+              [
+                "2/3",
+                "2:3"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": ""
+          },
+          {
+            "id": "radius",
+            "name": "radius",
+            "label": "Border Radius",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 0,
+            "suffix": "px",
+            "inherited_value": {
+              "default_value_path": "theme.global.borders.radius"
+            }
+          },
+          {
+            "name": "padding",
+            "label": "padding",
+            "required": false,
+            "type": "spacing",
+            "visibility": {
+              "hidden_subfields": {
+                "margin": true
+              }
+            },
+            "default": {
+              "padding": {
+                "top": {
+                  "value": 40,
+                  "units": "px"
+                },
+                "bottom": {
+                  "value": 40,
+                  "units": "px"
+                },
+                "left": {
+                  "value": 40,
+                  "units": "px"
+                },
+                "right": {
+                  "value": 40,
+                  "units": "px"
+                }
+              }
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "icons",
+        "label": "Icons",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "enclose",
+            "name": "enclose",
+            "label": "Enclose Icons?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "",
+            "help_text": "Adds padding and a background and/or border around the icons.",
+            "default": true
+          },
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "hover_color",
+            "label": "Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "bg_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "controlling_field": "enclose",
+              "operator": "EQUAL",
+              "controlling_value_regex": true,
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "bg_hover_color",
+            "label": "Background Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "controlling_field": "enclose",
+              "operator": "EQUAL",
+              "controlling_value_regex": true,
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "style",
+                "label": "Style",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "border",
+                "allow_custom_border_sides": false
+              },
+              {
+                "name": "hover_color",
+                "label": "Hover Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                }
+              },
+              {
+                "label": "Radius",
+                "name": "radius",
+                "type": "number",
+                "display": "number",
+                "suffix": "px",
+                "max": null,
+                "min": null
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "visibility": {
+              "controlling_field": "enclose",
+              "operator": "EQUAL",
+              "controlling_value_regex": true
+            },
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

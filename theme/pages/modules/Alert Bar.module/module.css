@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+@charset "UTF-8";@media (min-width:1024px){.alert-bar .module-wrapper__inner{display:flex;flex-wrap:wrap;gap:0 10px}.alert-bar__text--right{margin-left:auto}.alert-bar__text--mobile{display:none}.alert-bar__link{font-size:1em}}@media (min-width:1280px){.alert-bar .module-wrapper__inner{gap:0 40px}}@media not screen and (min-width:1024px){.alert-bar{text-align:center}.alert-bar__text--left,.alert-bar__text--right{display:none}}.alert-bar__text-item{display:inline-block;position:relative}.alert-bar__text-item:not(:last-child){padding-right:2ex}.alert-bar__text-item:not(:last-child)::after{content:"•";color:var(--base-color);position:absolute;right:.25ex;top:0}.alert-bar__link{text-decoration:none}.alert-bar__text *{margin:0}

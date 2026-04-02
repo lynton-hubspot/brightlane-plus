@@ -1,0 +1,161 @@
+@use "sass:map";
+
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/misc";
+@import "src/scss/variables/misc-variables";
+
+.ring-gallery {
+  $block: &;
+
+  --pi: 3.14159265;
+  --radius: calc(var(--diameter) / 2);
+  --circumference: calc(var(--diameter) * var(--pi));
+  --item-width: calc(var(--circumference) / var(--total-items) - var(--gap, 0px));
+
+  max-width: 100%;
+  overflow: hidden;
+
+  @include hover-state($focus-within: true) {
+    #{$block}__instructions {
+      opacity: 0;
+    }
+  }
+
+  .module-wrapper__inner {
+    position: relative;
+    margin: auto;
+    aspect-ratio: var(--aspect-ratio);
+    position: relative;
+    max-width: 100%;
+    width: var(--item-width);
+  }
+
+  &__wrapper {
+    perspective: var(--perspective-mobile);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    @include bp(tablet-portrait) {
+      perspective: var(--perspective);
+    }
+  }
+
+  &__track {
+    @include unlist;
+
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    cursor: grab;
+    transition: 0.6s transform ease-out;
+    transform: translateZ(var(--depth-mobile)) rotateY(var(--rotation, 0));
+
+    @include bp(tablet-portrait) {
+      transform: translateZ(var(--depth)) rotateY(var(--rotation, 0));
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      [data-current="true"] {
+        outline: var(--button-border-width) solid var(--accent-color);
+        outline-offset: 2px;
+        overflow: visible;
+      }
+    }
+  }
+
+  &__slide {
+    @include stick;
+
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    transform:
+      rotateY(calc((-360deg / var(--total-items)) * var(--index)))
+      translateZ(var(--radius))
+      rotateY(180deg);
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    perspective: 0;
+    user-select: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__instructions {
+    position: absolute;
+    padding: 30px 40px;
+    left: 50%;
+    right: 0;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90vw;
+    color: var(--instructions-text, var(--h5-color));
+    width: max-content;
+    margin: auto;
+    transition: 0.3s;
+    border-radius: 30px;
+    z-index: map.get($layers, top);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    &::before {
+      @include stick;
+
+      content: '';
+      background-color: var(--instructions-background, var(--background-color));
+      border-radius: inherit;
+      z-index: map.get($layers, behind);
+      opacity: 0.8;
+    }
+  }
+
+  &__arrow {
+    width: 40px;
+    position: relative;
+    display: block;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 0;
+      border-bottom: 1px solid currentColor;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: 0;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: triangle-side(13px);
+      height: triangle-side(13px);
+      border-bottom: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+
+    &--left {
+      transform: rotate(180deg);
+    }
+  }
+}

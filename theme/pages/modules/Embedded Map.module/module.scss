@@ -1,0 +1,50 @@
+@use "sass:map";
+
+@import "src/scss/variables/misc-variables";
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.embedded-map {
+  .module-wrapper__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    display: grid;
+  }
+
+  &__embed,
+  &__heading {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  &__heading {
+    position: relative;
+    z-index: map.get($layers, top);
+    background-color: var(--heading-background, var(--medium-light-bg));
+    margin-inline: var(--heading-margin);
+
+    @include bp(tablet-portrait) {
+      width: max-content;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    h2 {
+      margin-bottom: 0.6em;
+    }
+  }
+
+  &__embed {
+    position: relative;
+    z-index: map.get($layers, base);
+    border-radius: var(--radius, 0px);
+    overflow: hidden;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

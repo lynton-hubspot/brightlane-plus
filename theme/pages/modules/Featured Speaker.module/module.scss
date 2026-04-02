@@ -1,0 +1,33 @@
+@import "src/scss/mixins/responsive";
+
+.featured-speaker {
+  &__name {
+    padding-left: 30px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    position: relative;
+
+    @include bp(tablet-portrait) {
+      margin-top: 60px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3px;
+      border-radius: 3px;
+      background-color: var(--name-accent, var(--accent-hover-color))
+    }
+
+    * {
+      margin: 0;
+    }
+
+    .card-tag:not(:first-child) {
+      margin-top: 10px;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/TabbedSection.js"
+    }
+  ],
+  "icon": "../../../assets/icons/modules/tab-section.svg",
+  "label": "Tabbed Content",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "Tabular content that can contain text, CTAs, an image, and/or a form",
+  "categories": [
+    "body_content",
+    "design",
+    "forms_and_buttons"
+  ]
+}

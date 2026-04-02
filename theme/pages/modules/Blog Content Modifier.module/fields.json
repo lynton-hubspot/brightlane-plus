@@ -1,0 +1,123 @@
+[
+  {
+    "name": "share_toggle",
+    "label": "Hide Social Sharing",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "export_to_template_context": true,
+    "default": false
+  },
+  {
+    "name": "cta_toggle",
+    "label": "Hide Call to Action Box",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "export_to_template_context": true,
+    "default": false
+  },
+  {
+    "name": "author_toggle",
+    "label": "Hide Author Info",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "export_to_template_context": true,
+    "default": false
+  },
+  {
+    "name": "related_toggle",
+    "label": "Hide Related Posts",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "export_to_template_context": true,
+    "default": false
+  },
+  {
+    "id": "invert_blog_hero_light_mode",
+    "name": "invert_blog_hero_light_mode",
+    "label": "Invert light mode setting for post hero?",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "default": true,
+    "inline_help_text": "This only has an effect if the hero is set to the Boxed In style."
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "styles.quote",
+        "name": "quote",
+        "label": "Quote",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "id": "quote_accent",
+            "name": "quote_accent",
+            "label": "Add Quote Accent",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "id": "quote_accent_color",
+            "name": "quote_accent_color",
+            "label": "Quote Accent Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent_hover.color"
+              }
+            }
+          },
+          {
+            "id": "quote_accent_size",
+            "name": "quote_accent_size",
+            "label": "Quote Accent Size",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "default": 68,
+            "min": 10,
+            "max": 100,
+            "suffix": "px"
+          },
+          {
+            "id": "quote_accent_size_mobile",
+            "name": "quote_accent_size_mobile",
+            "label": "Quote Accent Size (Mobile)",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "default": 68,
+            "min": 10,
+            "max": 100,
+            "suffix": "px"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% set slides = [] %}
+
+{% set blog = 'default' %}
+{% if module.blog %}
+  {% set blog = module.blog %}
+{% endif %}
+{% set post_num = module.number_posts %}
+
+{% if module.post_source == "popular" %}
+  {% set posts = blog_popular_posts(blog, post_num, 'popular_past_year') %}
+{% elif module.post_source == "recent" %}
+  {% set posts = blog_recent_posts(blog, post_num) %}
+{% elif module.post_source == "tag" %}
+  {% set posts = blog_recent_tag_posts(blog, module.blog_tag, post_num) %}
+{% elif module.post_source == "author" %}
+  {% set posts = blog_recent_author_posts(blog, module.author_slug, post_num) %}
+{% elif module.post_source == "manual" %}
+  {% set posts = content_by_ids(module.pages) %}
+{% endif %}
+
+{%- for post in posts -%}
+  {% set tags = [] %}
+  {% if module.slides.show_tags %}
+    {% for tag in post.topic_list %}
+      {% if not module.slides.tag_limit or loop.index < module.slides.tag_limit %}
+        {% do tags.append(tag.name) %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if module.slides.show_author and post.blog_post_author.display_name %}
+    {% do tags.append(post.blog_post_author.display_name) %}
+  {% endif %}
+  {% if module.slides.show_date %}
+    {% do tags.append(post.publish_date_localized) %}
+  {% endif %}
+  {% if module.slides.show_read_time %}
+    {% set time = post.post_body|wordcount|divide(300)|round %}
+    {% do tags.append(module.strings.read_time|replace('%s', time)) %}
+  {% endif %}
+  {% set slide = {
+    image: {
+      src: post.featured_image,
+      alt: ""
+    },
+    light_mode: module.styles.slider.light_mode,
+    eyebrow: tags,
+    heading: '<a href="' ~ post.absolute_url ~ '" class="click-control-element">' ~ post.name ~ '</a>',
+    heading_level: module.slides.heading_level,
+    text: post[module.slides.summary_type] if module.slides.show_summary and post[module.slides.summary_type],
+    add_cta: module.slides.show_read_more and module.strings.read_more,
+    cta: [
+      {
+        color: module.slides.read_more_color,
+        text: module.strings.read_more
+      }
+    ]
+  } %}
+  {% do slides.append(slide) %}
+{%- endfor -%}
+
+{{ modules.showcase_slider(module, slides, true) }}

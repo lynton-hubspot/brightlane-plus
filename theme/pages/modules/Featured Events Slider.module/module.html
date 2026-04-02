@@ -1,0 +1,114 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/utility.html' as utility %}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "featured-events-slider",
+    "setting": true,
+  },
+  {
+    "class": "featured-events-slider--glow",
+    "setting": module.styles.slider.glow_on_hover,
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  {% call components.styles([
+    module.styles.slider.arrow_color.color,
+    module.styles.slider.arrow_color_hover.color,
+    module.styles.slider.active_shadow.color,
+    module.styles.slider.radius
+  ]) %}
+    .featured-events-slider {
+      {{ fields.variable(module.styles.slider.arrow_color.color, fields.field_color(module.styles.slider.arrow_color), 'arrows') }}
+      {{ fields.variable(module.styles.slider.arrow_color_hover.color, fields.field_color(module.styles.slider.arrow_color_hover), 'arrows-hover') }}
+      {{ fields.variable(module.styles.slider.slide_background_color.color, fields.field_color(module.styles.slider.slide_background_color), 'slide-background') }}
+      {% if module.styles.slider.active_shadow.color %}
+        --active-shadow: {{ '10px 10px 0 ' ~ fields.field_color(module.styles.slider.active_shadow) if module.styles.slider.active_shadow.color else 'none' }};
+      {% endif %}
+      --slide-border-radius: {{ module.styles.slider.radius or 0 }}px;
+    }
+  {% endcall %}
+
+  {{ modules.theme_text(module.heading, module.styles.heading, "featured-events-slider__heading heading heading--small") }}
+
+  {% if module.styles.slider.type == "rewind" %}
+    {% set slide_type = "slide" %}
+  {% else %}
+    {% set slide_type = module.styles.slider.type %}
+  {% endif %}
+
+  {% set data = {
+    type: slide_type,
+    rewind: true if module.styles.slider.type == "rewind" else false,
+    pagination: false,
+    arrows: true,
+    perPage: module.num_to_show.desktop,
+    gap: (module.styles.slider.spacing if module.styles.slider.spacing else "30px"),
+    perMove: 1,
+    i18n: {
+      prev: module.strings.prev,
+      first: module.strings.first,
+      next: module.strings.next,
+      last: module.strings.last,
+      pageX: module.strings.pagex
+    },
+    breakpoints: {
+      "1240": {
+        perPage: module.num_to_show.laptop
+      },
+      "1024": {
+        perPage: module.num_to_show.tablet
+      },
+      "600": {
+        perPage: module.num_to_show.mobile
+      }
+    }
+  } %}
+
+  {% call modules.splide(data) %}
+    {% for slide in module.slides %}
+      <div class="splide__slide">
+        <figure class="featured-events-slider__card click-control-item {{ 'module-wrapper--light' if module.styles.slider.light_mode else 'module-wrapper--base' }} {{ 'featured-events-slider__card--glow' if module.styles.slider.glow_on_hover }}">
+          <div class="featured-events-slider__image image-wrapper">
+            {% if slide.image_tag %}
+              <span class="featured-events-slider__image-tag"
+                style="
+                  {% if slide.image_tag_background_color.css %}
+                    --tag-background: {{ slide.image_tag_background_color.css }};
+                  {% endif %}
+                  {% if slide.image_tag_text_color.css %}
+                    --tag-text: {{ slide.image_tag_text_color.css }};
+                  {% endif %}
+                "
+              >
+                {{ slide.image_tag }}
+              </span>
+            {% endif %}
+            {{ fields.image_field(slide.image, args={class: "image-hover--image"}) }}
+          </div>
+
+          <figcaption class="featured-events-slider__text">
+            {% set details %}
+              {% for line in slide.detail_lines %}
+                <p class="featured-events-slider__details">
+                  {% for item in line.items %}
+                    <span class="featured-events-slider__detail-item">{{ item }}</span>
+                  {% endfor %}
+                </p>
+              {% endfor %}
+            {% endset %}
+            {% do slide.update({
+              slots: {
+                before_ctas: details
+              }
+            }) %}
+            {{ modules.theme_text(slide, click_control = true, full_click = true, show_socials = false) }}
+          </figcaption>
+        </figure>
+      </div>
+    {% endfor %}
+  {% endcall %}
+{% endcall %}

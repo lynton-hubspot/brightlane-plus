@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.agenda__heading{margin-bottom:40px}.agenda__events{padding-left:0;margin:0}.agenda__events>li{display:block;padding-left:0}.agenda__events>li+li{margin-top:0}.agenda__events>li::before{display:none}.agenda__events>li{padding:40px 0;border-top:1px solid}.agenda__events>li:last-child{border-bottom:1px solid}@media (min-width:768px){.agenda__events .theme-rich-text{display:-ms-grid;display:grid;-ms-grid-columns:1fr -webkit-max-content;-ms-grid-columns:1fr max-content;grid-template-columns:1fr -webkit-max-content;grid-template-columns:1fr max-content;align-items:center}.agenda__events .theme-rich-text>*{-ms-grid-column:1;grid-column:1}.agenda__events .theme-rich-text .theme-ctas{-ms-grid-column:2;grid-column:2;margin-top:0;margin-left:3rem;-ms-grid-row:1;grid-row:1}.agenda__events .theme-rich-text__speakers+.theme-ctas{-ms-grid-row-align:end;align-self:end}.tabs--vertical .agenda__events .theme-rich-text{display:block}.tabs--vertical .agenda__events .theme-rich-text .theme-ctas{margin-left:0;margin-top:3rem}}@media (min-width:1280px){.agenda__events .theme-rich-text .theme-ctas{margin-left:10rem}}.agenda__events .theme-rich-text__speakers{margin-top:1.25em}@media (min-width:768px){.agenda__events .person__avatar{margin-right:1em}}.agenda__events .person__name{font-size:1em}.agenda__events .person__bio>*{margin:0}

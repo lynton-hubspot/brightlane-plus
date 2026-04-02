@@ -1,0 +1,21 @@
+.resource-listing {
+  position: relative;
+
+  .skip-link {
+    top: -1.5em;
+    left: 0;
+  }
+
+  .thumbnail-link {
+    &__title {
+      font: var(--h4-font);
+      color: var(--h4-color);
+    }
+  }
+
+  &__heading {
+    padding-bottom: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: var(--borders);
+  }
+}

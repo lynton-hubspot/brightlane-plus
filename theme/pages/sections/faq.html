@@ -1,0 +1,20 @@
+<!--
+  templateType: section
+  label: FAQ
+  description: "Collapsible text for frequently asked questions."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/faq.png
+-->
+
+{% dnd_section max_width=800, padding={
+  'default': {
+    'top': 80,
+    'bottom': 160
+  },
+  'mobile': {
+    'top': 60,
+    'bottom': 60
+  }
+} %}
+  {% dnd_module path="../modules/Collapsible Text", section_id="{{ context.section_id || null }}" %}{% end_dnd_module %}
+{% end_dnd_section %}

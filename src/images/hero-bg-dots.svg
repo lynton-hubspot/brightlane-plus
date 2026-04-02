@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="500" viewBox="0 0 1920 500">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_6577" data-name="Rectangle 6577" width="1920" height="500" transform="translate(0 66)" fill="#fff"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="1.156" y1="1.664" x2="0.339" y2="0.283" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#0800ff"/>
+      <stop offset="1" stop-color="#ff00d4"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="0.555" y1="0.518" x2="0.465" y2="0.802" xlink:href="#linear-gradient"/>
+  </defs>
+  <g id="Mask_Group_2" data-name="Mask Group 2" transform="translate(0 -66)" clip-path="url(#clip-path)">
+    <g id="Group_13488" data-name="Group 13488" transform="translate(-13 -302)">
+      <circle id="Ellipse_1736" data-name="Ellipse 1736" cx="575" cy="575" r="575" transform="translate(-210 -322)" opacity="0.7" fill="url(#linear-gradient)"/>
+      <circle id="Ellipse_1740" data-name="Ellipse 1740" cx="218.5" cy="218.5" r="218.5" transform="translate(1577 181)" opacity="0.6" fill="url(#linear-gradient-2)"/>
+      <circle id="Ellipse_1744" data-name="Ellipse 1744" cx="182.5" cy="182.5" r="182.5" transform="translate(457 -230)" fill="#fff" opacity="0.3"/>
+      <circle id="Ellipse_1745" data-name="Ellipse 1745" cx="128" cy="128" r="128" transform="translate(-172 542)" fill="#fff" opacity="0.53"/>
+      <circle id="Ellipse_1748" data-name="Ellipse 1748" cx="128" cy="128" r="128" transform="translate(-17 420)" fill="#fff" opacity="0.34"/>
+      <circle id="Ellipse_1747" data-name="Ellipse 1747" cx="128" cy="128" r="128" transform="translate(973 285)" fill="#fff" opacity="0.2"/>
+      <circle id="Ellipse_1746" data-name="Ellipse 1746" cx="114" cy="114" r="114" transform="translate(1443 286)" fill="#fff" opacity="0.47"/>
+    </g>
+  </g>
+</svg>

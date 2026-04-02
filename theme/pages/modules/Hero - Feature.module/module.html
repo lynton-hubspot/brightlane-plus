@@ -1,0 +1,10 @@
+{% import '../../macros/modules.html' as modules %}
+
+
+{% call modules.module_wrapper(module, "fullwidth-hero") %}
+  <div class="container">
+    <div class="fullwidth-hero__text">
+      {{ modules.theme_text(module.text, module.styles.text) }}
+    </div>
+  </div>
+{% endcall %}

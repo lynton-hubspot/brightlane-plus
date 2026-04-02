@@ -1,0 +1,69 @@
+@import "src/scss/mixins/responsive";
+
+.image-gallery {
+  $block: &;
+
+  overflow-x: hidden;
+
+  .splide {
+    max-width: var(--slide-max-width);
+    margin-left: auto;
+    margin-right: auto;
+
+    &__slide {
+      &.is-active {
+        #{$block}__image {
+          img {
+            max-height: 100%;
+          }
+        }
+
+        #{$block}__caption {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  &__slide {
+    padding: 0 10px;
+  }
+
+  &__image {
+    display: flex;
+    transition: 0.2s height;
+    align-items: center;
+    justify-content: center;
+
+    @include bp(tablet-landscape) {
+      height: var(--slide-image-height-active, var(--slide-image-height));
+
+      img {
+        max-height: var(--slide-image-height);
+      }
+    }
+
+    img {
+      transition: 0.2s max-height;
+      width: auto;
+      height: auto;
+    }
+  }
+
+  &__caption {
+    margin-top: 1.5em;
+    opacity: 0;
+    transition: 0.2s opacity;
+  }
+
+  [class*="force-full-width-section"] & {
+    .splide {
+      width: 90%;
+      overflow: visible;
+
+      &__track {
+        overflow: visible;
+      }
+    }
+  }
+}

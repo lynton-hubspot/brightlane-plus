@@ -1,0 +1,16 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/back-to-top.svg",
+  "label": "Back to Top Button",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": false,
+  "inline_help_text": "A fixed button to return user to the top of the page.",
+  "categories": [
+    "functionality"
+  ]
+}

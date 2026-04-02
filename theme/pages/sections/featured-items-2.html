@@ -1,0 +1,77 @@
+<!--
+  templateType: section
+  label: Featured Items - Horizontal
+  description: "A list of items with icon, heading, and text arranged in a horizontal row."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/featured-items-2.png
+-->
+
+{% dnd_section
+  padding={{ context.padding || "{ 'default': {'top': 60, 'bottom': 60}, 'mobile': { 'top': 30, 'bottom': 30 } }" }},
+  background_image={{ context.bg_image }}
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Feature Items",
+        content=[
+          {
+            "icon": {
+              "name": "microphone",
+              "unicode": "f130",
+              "type": "SOLID"
+            },
+            "icon_type": "fontawesome",
+            "title": "Core Value Number One",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh.</p>",
+            "add_cta": false
+          },
+          {
+            "icon": {
+              "name": "handshake",
+              "unicode": "f2b5",
+              "type": "SOLID"
+            },
+            "icon_type": "fontawesome",
+            "title": "Core Value Number Two",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh.</p>",
+            "add_cta": false
+          },
+          {
+            "icon": {
+              "name": "glass-martini",
+              "unicode": "f000",
+              "type": "SOLID"
+            },
+            "icon_type": "fontawesome",
+            "title": "Core Value Number Three",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh.</p>",
+            "add_cta": false
+          }
+        ],
+        heading={
+          "heading": "Your Experience Awaits",
+          "subheading": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio.
+          Quisque volutpat mattis eros. Nullam malesuada erat ut turpis."
+        },
+        layout={
+          "heading_placement": "top",
+          "columns_per_row": 3,
+          "icon_placement": "top"
+        },
+        styles={
+          "module": {
+            "scanlines": true,
+          },
+          "heading": {
+            "alignment": "center"
+          },
+          "items": {
+            "icon_height": 47
+          }
+        },
+        section_id="{{ context.section_id || null }}"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

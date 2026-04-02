@@ -1,0 +1,104 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/landing.png
+  label: "Landing"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block header %}
+  {% dnd_area "header" %}
+    {% dnd_section padding={
+      "default": {
+        "top": 90,
+        "bottom": 100
+      },
+      "mobile": {
+        "top": 30,
+        "bottom": 30
+      }
+    } %}
+      {% dnd_column %}
+        {% dnd_row padding={ "bottom": 32 } %}
+          {% dnd_module path="@hubspot/logo", label="Logo", horizontal_alignment="CENTER" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Theme Rich Text",
+            eyebrow=[
+              "May 14-16, 2025",
+              "San Francisco, CA"
+            ],
+            heading="",
+            subheading="",
+            text="",
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-form.html', context={
+      "text": {
+        "eyebrow": [' '],
+        "heading": "Choose
+        Your Path",
+        "subheading": " ",
+        "text": "<p>&nbsp;</p><p>Brightlane is a versatile and easy-to-use theme that can transform your scaling business with little effort. Made with care by HubSpot experts, Brightlane is responsive and customizable for your specific business needs.</p><p>&nbsp;</p><h2 class='h4'>Lorem Ipsum Dolor Sit Amet</h2>",
+        "add_cta": false,
+        "questions": [
+          {
+            "question": "VIP Access ($599)",
+            "answer": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis.</p><ul><li>Lorem ipsum dolor sit amet, consectetuer erat elit</li><li>Donec odio quisque volutpat mattis eros viverra</li><li>Nullam malesuada erat ut turpis suspendisse urna</li></ul>"
+          },
+          {
+            "question": "All Access ($399)",
+            "answer": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis.</p><ul><li>Lorem ipsum dolor sit amet, consectetuer erat elit</li><li>Donec odio quisque volutpat mattis eros viverra</li><li>Nullam malesuada erat ut turpis suspendisse urna</li></ul>"
+          },
+          {
+            "question": "Virtual Access ($199)",
+            "answer": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis.</p><ul><li>Lorem ipsum dolor sit amet, consectetuer erat elit</li><li>Donec odio quisque volutpat mattis eros viverra</li><li>Nullam malesuada erat ut turpis suspendisse urna</li></ul>"
+          }
+        ]
+      },
+      "layout": {
+        "down_arrow_anchor": "",
+        "mobile_placement": "below"
+      },
+      "styles": {
+        "text": {
+          "lists": {
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": null,
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            },
+            "type": "image"
+          }
+        }
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/speakers-slider.html' %}
+
+    {% include_dnd_partial path='../sections/testimonial-slider.html' %}
+  {% end_dnd_area %}
+{% endblock %}

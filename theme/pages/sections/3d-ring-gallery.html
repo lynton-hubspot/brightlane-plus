@@ -1,0 +1,14 @@
+<!--
+  templateType: section
+  label: 3D Ring Gallery
+  description: "An image gallery with a 3D rotating ring effect."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/3d-ring-gallery.png
+-->
+
+{% dnd_section
+  full_width=true,
+  padding={'top': 60, 'bottom': 60}
+%}
+  {% dnd_module path="../modules/3D Ring Gallery", section_id="{{ context.section_id || null }}" %}{% end_dnd_module %}
+{% end_dnd_section %}

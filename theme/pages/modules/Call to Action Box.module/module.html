@@ -1,0 +1,75 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+
+{% set styles = module.styles %}
+{%- call components.styles([
+  styles.text.highlight_color.color,
+  styles.timer.numer_size,
+  styles.timer.numer_size_mobile
+])
+-%}
+  .module-wrapper {
+    --highlight-color: {{ fields.field_color(styles.text.highlight_color) }};
+    --highlight-decoration: {{ 'underline' if styles.text.highlight_color.color else 'none' }};
+    --timer-number-size: {{ styles.timer.number_size }}px;
+    {% if styles.timer.number_size_mobile %}
+      --timer-number-mobile-size: {{ styles.timer.number_size_mobile }}px;
+    {% endif %}
+  }
+{%- endcall -%}
+
+{% set box %}
+  {% call modules.module_wrapper(module, "cta-box") %}
+    {% set form %}
+      {% if module.form.form.form_id and not module.add_cta %}
+        {{ modules.theme_form(module.form, { simple: true }) }}
+      {% endif %}
+    {% endset %}
+    {% set countdown %}
+      {% if module.timer.target_time %}
+        {{ modules.countdown_timer(module.timer, 'cta-box__timer') }}
+      {% endif %}
+    {% endset %}
+    {% set classes = utility.set_classes([
+      {
+        "class": "row-fluid",
+        "setting": true
+      },
+      {
+        "class": "cta-box__cta-position--"~module.cta_position,
+        "setting": module.cta_position
+      }
+    ]) %}
+    {% do module.update({
+      slots: {
+        after: form,
+        after_heading: countdown
+      }
+    }) %}
+    {{ modules.theme_text(module, module.styles.text, classes) }}
+  {% endcall %}
+{% endset %}
+
+{% if module.box_type == 'static' or is_in_editor %}
+  {{ box }}
+{% else %}
+  <div
+    class="dialog-wrapper cta-box-dialog" id="{{ name }}"
+    data-type="{{ module.box_type }}"
+    {% if module.box_type == 'scroll' %}
+      data-scroll-threshold="{{ module.scroll_threshold }}"
+    {% endif %}
+    {% if module.box_type == 'delay' %}
+      data-delay="{{ module.delay * 1000 }}"
+    {% endif %}
+  >
+    <div class="dialog module-wrapper module-wrapper--{{ 'light' if module.styles.module.light_mode else 'base' }}" role="dialog" tabindex="0" aria-label="{{ module.heading }}">
+      <button class="dialog__close" aria-label="Close" type="button">&times;</button>
+      <div class="dialog__content" role="document">
+        {{ box }}
+      </div>
+    </div>
+  </div>
+{% endif %}

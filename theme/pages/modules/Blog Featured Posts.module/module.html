@@ -1,0 +1,187 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{% set style = module.styles.module.style %}
+{%- call components.styles([
+  module.styles.module.module_height and style == 'slider',
+  module.styles.module.module_height_mobile and style == 'slider',
+  module.styles.module.overlay_color.color,
+  module.styles.slider.pagination_active.color and style == 'slider',
+  module.styles.slider.pagination.color and style == 'slider',
+  module.styles.card.shadow.color.css and style == 'feature-card',
+  module.styles.card.border.radius is defined and style == 'feature-card'
+]) -%}
+  .featured-resources {
+    --overlay-color: {{ fields.field_color(module.styles.module.overlay_color) }};
+    {% if style == 'slider' %}
+      --height: {{ module.styles.module.module_height }}px;
+
+      {% if module.styles.slider.pagination_active.color %}
+        --pagination-active: {{ fields.field_color(module.styles.slider.pagination_active) }};
+      {% endif %}
+
+      {% if module.styles.slider.pagination.color %}
+        --pagination: {{ fields.field_color(module.styles.slider.pagination) }};
+      {% endif %}
+    {% else %}
+      {% if module.styles.card.border.radius %}
+        --featured-resource-border-radius: {{ module.styles.card.border.radius }}px;
+      {% endif %}
+      {{ fields.shadow(module.styles.card.shadow, "featured-resource-shadow") }}
+    {% endif %}
+  }
+{%- endcall -%}
+{% set style = module.styles.module.style %}
+{% set post_num = module.number_posts %}
+{% set blog = 'default' %}
+{% if module.blog %}
+  {% set blog = module.blog %}
+{% endif %}
+
+{% if module.featured_type == "popular" %}
+  {% set posts = blog_popular_posts(blog, post_num, 'popular_past_year') %}
+{% elif module.featured_type == "recent" %}
+  {% set posts = blog_recent_posts(blog, post_num) %}
+{% elif module.featured_type == "tag" %}
+  {% set posts = blog_recent_tag_posts(blog, module.blog_tag, post_num) %}
+{% elif module.featured_type == "manual" %}
+  {% set posts = content_by_ids(module.pages) %}
+{% endif %}
+{% set class = [
+  'featured-resources',
+  'featured-resources--content-' ~ (module.layout.position if posts|length > 1 or style == 'slider' else 'single'),
+  'featured-resources--style-' ~ style
+] %}
+{% call modules.module_wrapper(module, class|join(" ")) %}
+  {% macro featured_resource(resource, primary = true) %}
+    {% set resource_class = [
+      'featured-resource',
+      'featured-resource--' ~ style,
+      'click-control-item'
+    ] %}
+    {% if primary %}
+      {% do resource_class.append('featured-resource--primary') %}
+      {% if style == 'feature-card' %}
+        {% do resource_class.append('module-wrapper module-wrapper--' ~ ('light' if module.styles.card.light_mode else 'base')) %}
+        {% if module.styles.card.scanlines %}
+          {% do resource_class.append('scanline-background') %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+    {% set heading_tag = 'h2' %}
+    {% set heading_style = 'h3' %}
+    {% if style == 'slider' %}
+      {% set image_width = 0 %}
+      {% set image_height = module.styles.module.module_height %}
+    {% elif primary %}
+      {% set image_width = 960 %}
+      {% set image_height = null %}
+    {% else %}
+      {% set image_width = 0 %}
+      {% set image_height = 110 %}
+      {% set heading_style = 'h6' %}
+      {% set heading_tag = 'h3' %}
+    {% endif %}
+    {% set el = 'article' if primary else 'li' %}
+    <{{ el }} class="{{ resource_class|join(" ") }}">
+      {% if resource.featured_image %}
+        <div class="featured-resource__image">
+          <img src="{{ resize_image_url(resource.featured_image, image_width, image_height) }}"
+            alt=""
+            width="{{ image_width }}"
+            height="{{ image_height }}"
+            loading="lazy"/>
+        </div>
+      {% endif %}
+
+      {% set tags = [] %}
+      {% if module.layout.show_tags %}
+        {% for tag in resource.topic_list %}
+          {% if not module.layout.tag_limit or loop.index < module.layout.tag_limit %}
+            {% do tags.append(tag.name) %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      {% if module.layout.show_author and resource.blog_post_author.display_name %}
+        {% do tags.append(resource.blog_post_author.display_name) %}
+      {% endif %}
+      {% if module.layout.show_date %}
+        {% do tags.append(resource.publish_date_localized) %}
+      {% endif %}
+      {% if module.layout.show_read_time %}
+        {% set time = resource.post_body|wordcount|divide(300)|round %}
+        {% do tags.append(module.strings.read_time|replace('%s', time)) %}
+      {% endif %}
+      <div class="featured-resource__body">
+        <div class="featured-resource__top">
+          {% if tags|count > 0 %}
+            <p class="featured-resource__tag card-tag">
+              {% for tag in tags %}
+                <span class="card-tag__part">{{ tag }}</span>
+              {% endfor %}
+            </p>
+          {% endif %}
+
+          <{{ heading_tag }} class="featured-resource__title {{ heading_style }}">
+            {% if resource.absolute_url %}
+              {% set url = {"url": {"href": resource.absolute_url}} %}
+              {{ fields.link_field(url, resource.name, class = "click-control-element") }}
+            {% else %}
+              {{ resource.name }}
+            {% endif %}
+          </{{ heading_tag }}>
+
+          {% if module.layout.show_summary and resource[module.layout.summary_type] and primary %}
+            <div class="featured-resource__summary">
+              {{ resource[module.layout.summary_type]|truncatehtml(300) }}
+            </div>
+          {% endif %}
+
+          {% if primary %}
+            <span class="button button--{{ module.styles.module.button_color }}">{{ module.strings.read_more }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </{{ el }}>
+  {% endmacro %}
+
+  {% set data = {
+    type: "loop",
+    arrows: false,
+    pagination: true,
+    i18n: {
+      prev: module.strings.prev,
+      next: module.strings.next,
+      pageX: module.strings.pagex
+    }
+  } %}
+
+  {% if style == 'slider' %}
+    {% call modules.splide(data) %}
+      {% for post in posts %}
+        <div class="splide__slide">
+          {{ featured_resource(post) }}
+        </div>
+      {% endfor %}
+    {% endcall %}
+  {% else %}
+    {% if posts|count == 1 %}
+      <h2 class="h4">{{ module.strings.list_heading }}</h2>
+    {% endif %}
+    {{ featured_resource(posts|first) }}
+    {% if posts|count > 1 %}
+      <div class="featured-resources__list">
+        {% if module.strings.list_heading %}
+          <h2 class="h4">{{ module.strings.list_heading }}</h2>
+        {% endif %}
+
+        <ul>
+          {% for post in posts[1:] %}
+            {{ featured_resource(post, false) }}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  {% endif %}
+{% endcall %}

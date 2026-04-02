@@ -1,0 +1,19 @@
+<!--
+  templateType: section
+  label: Featured Events Slider
+  description: "A list of event cards with thumbnails displayed as a slider."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/featured-events-slider.png
+-->
+
+{% dnd_section
+  padding={{ context.padding || "{ 'default': {'top': 60, 'bottom': 60}, 'mobile': { 'top': 30, 'bottom': 30 } }" }},
+  background_image={{ context.bg_image }}
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Featured Events Slider", section_id="{{ context.section_id || null }}" %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

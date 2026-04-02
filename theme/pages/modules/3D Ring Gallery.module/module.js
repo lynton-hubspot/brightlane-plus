@@ -1,0 +1,8 @@
+/**
+ * This JavaScript was automatically generated from a source file.
+ * Editing this file directly isn't recommended; if you want to modify the functionality of this module,
+ * make a clone, contact the original developer for support, or make an external js file and attach it to the
+ * page or module.
+ */
+
+!function(e,t){"function"==typeof define&&define.amd?define([],t):"undefined"!=typeof exports?t():(t(),e.moduleSrc={})}("undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:this,function(){"use strict";document.querySelectorAll(".ring-gallery").forEach(function(e){function n(e){t+=e,r.style.setProperty("--rotation","".concat(t,"deg"));var n=Math.floor(t/360*c.length%c.length);c.forEach(function(e,t){e.dataset.current=n===t})}var i=!1,o=0,t=0,r=e.querySelector(".ring-gallery__track"),d=window.themeUtility.debounce(50,!1,function(){return e.style.setProperty("--diameter","".concat(e.clientWidth,"px"))}),c=r.querySelectorAll(".ring-gallery__slide"),u=360/c.length;d(),window.addEventListener("resize",d,{passive:!0}),e.addEventListener("mousedown",function(e){i=!0,o=e.clientX}),document.addEventListener("mouseup",function(){return i=!1}),document.addEventListener("mousemove",function(e){i&&(e=o-e.clientX,n(e/window.innerWidth*10))}),e.addEventListener("keyup",function(e){["ArrowLeft","ArrowRight"].includes(e.key)&&(e.preventDefault(),n("ArrowLeft"===e.key?-u:u))}),e.addEventListener("touchstart",function(e){i=!0,o=e.touches[0].clientX},{passive:!0}),document.addEventListener("touchend",function(){return i=!1}),document.addEventListener("touchmove",function(e){var t;i&&(t=o-e.touches[0].clientX,n(t/window.innerWidth*75),o=e.touches[0].clientX)},{passive:!0})})});

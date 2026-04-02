@@ -1,0 +1,49 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{% macro tab_id(loop) %}{{ name }}-{{ loop.index }}{% endmacro %}
+{% macro tab_content(tab) %}
+  <div class="agenda__content">
+    {% if tab.heading %}
+      <{{ tab.heading_level }} class="agenda__heading">{{ tab.heading }}</{{ tab.heading_level }}>
+    {% endif %}
+
+    <ol class="agenda__events">
+      {% for event in tab.events %}
+        <li>
+          {{ modules.theme_text(event) }}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+{% endmacro %}
+
+{% call modules.module_wrapper(module, 'agenda') %}
+  {% if module.tabs|count > 0 %}
+    <div class="tabs tabs--{{ module.orientation }} {% if module.orientation == 'horizontal' %}tabs--style-{{ module.styles.tabs.tab_style }}{% endif %}" data-direction="{{ module.orientation }}">
+      {% if module.tabs|count > 1 %}
+        <ul class="tabs__navigation tabs__navigation--desktop tabs__navigation--{{ module.orientation }}" role="tablist">
+          {% for tab in module.tabs %}
+            <li role="tab" data-label="{{ tab.title|escape }}" aria-controls="{{ tab_id(loop) }}" aria-selected="false" tabindex="0" class="tabs__navigation-item {{ 'button button--horizontal-tabs' if module.orientation == 'horizontal' and module.styles.tabs.tab_style == 'button' }}">
+              <span>{{ tab.title }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% for tab in module.tabs %}
+        <div class="tabs__navigation tabs__navigation--mobile">
+          <div role="tab" aria-selected="false" aria-controls="{{ tab_id(loop) }}" tabindex="0" class="tabs__navigation-item">
+            {{ tab.title }}
+          </div>
+        </div>
+        <section class="tabs__body" id="{{ tab_id(loop) }}" role="tabpanel" tabindex="0" aria-label="Tab {{ loop.index }} of {{ module.tabs|count }}">
+          {{ tab_content(tab) }}
+        </section>
+      {% endfor %}
+    </div>
+  {% else %}
+    {{ tab_content(module.tabs[0]) }}
+  {% endif %}
+{% endcall %}

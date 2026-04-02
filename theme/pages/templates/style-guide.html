@@ -1,0 +1,309 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: "Style Guide"
+-->
+
+{% set template_body_classes = 'style-guide' %}
+
+{% extends '../partials/layout/base.html' %}
+{% import '../macros/modules.html' as modules %}
+
+{% block body %}
+  {% dnd_area "body" %}
+    {% dnd_section padding={'top': 146, 'bottom': 30} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text", label="Theme Rich Text",
+              eyebrow=[],
+              heading="Style Guide",
+              heading_level="h1",
+              subheading="<p>This is a basic example page designed to demonstrate the site's global styles. It should not be used for any actual page.</p>",
+              text="<h1>H1: The Quick Brown Fox Jumps Over The Lazy Dog.</h1><h2>H2: The Quick Brown Fox Jumps Over The Lazy Dog.</h2><h3>H3: The Quick Brown Fox Jumps Over The Lazy Dog.</h3><h4>H4: The Quick Brown Fox Jumps Over The Lazy Dog.</h4><h5>H5: The Quick Brown Fox Jumps Over The Lazy Dog.</h5><h6>H6: The Quick Brown Fox Jumps Over The Lazy Dog.</h6>",
+              add_cta=true,
+              cta=[
+              {
+                "color": "primary",
+                "text": "Primary CTA"
+              },
+              {
+                "color": "secondary",
+                "text": "Secondary CTA"
+              },
+              {
+                "color": "text-link",
+                "text": "Text Link CTA"
+              }
+            ],
+            styles={
+              "module": {
+                "scanlines": true
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section background_color="{{ theme.global.colors.accent_hover.color }}", padding={'top': 0, 'bottom': 30} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text", label="Theme Rich Text",
+              eyebrow=[],
+              heading="",
+              subheading="",
+              text="",
+              add_cta=true,
+              cta=[
+              {
+                "color": "tertiary",
+                "text": "Tertiary CTA"
+              },
+              {
+                "color": "text-link",
+                "text": "Text Link Light"
+              }
+            ],
+            styles={
+              "text": {
+                "light_mode": true
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section
+      background_color="{{ theme.global.colors.background_medium_light.color }}",
+      padding={'top': 100, 'bottom': 100}
+    %}
+      {% dnd_column width=6 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text",
+            label="Theme Rich Text",
+            eyebrow=[
+              "Dark Background"
+            ],
+            add_cta=false,
+            styles={
+              "text": {
+                "lists": {
+                  "columns": true
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Form", label="Theme Form",
+            styles={
+              "light_mode": false,
+              "boxin": false
+            },
+            heading={
+              "heading": "",
+              "eyebrow": [],
+              "subheading": ""
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section
+        background_color="{{ theme.global.colors.background_light.color }}",
+        padding={'top': 100, 'bottom': 100}
+    %}
+      {% dnd_column width=6 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text",
+            label="Theme Rich Text",
+            eyebrow=[
+              "Light Background"
+            ],
+            add_cta=false,
+            styles={
+              "text": {
+                "light_mode": true,
+                "lists": {
+                  "columns": true
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Form", label="Theme Form",
+            styles={
+              "boxin": false,
+              "light_mode": true
+            },
+            heading={
+              "heading": "",
+              "eyebrow": [],
+              "subheading": ""
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-carousel-fullwidth.html', context={
+      section_id: 'hero-carousel-fullwidth'
+    } %}
+    {% include_dnd_partial path='../sections/hero-carousel.html', context={
+      section_id: 'hero-carousel'
+    } %}
+    {% include_dnd_partial path='../sections/hero-feature.html', context={
+      section_id: 'hero-feature'
+    } %}
+    {% include_dnd_partial path='../sections/hero-speaker-detail.html', context={
+      section_id: 'hero-speaker-detail'
+    } %}
+    {% include_dnd_partial path='../sections/3d-ring-gallery.html', context={
+      section_id: 'three-d-ring-gallery'
+    } %}
+    {% include_dnd_partial path='../sections/agenda.html', context={
+      section_id: 'agenda'
+    } %}
+    {% include_dnd_partial path='../sections/comparison-table.html', context={
+      section_id: 'comparison-table'
+    } %}
+    {% include_dnd_partial path='../sections/embedded-map.html', context={
+      section_id: 'embedded-map'
+    } %}
+    {% include_dnd_partial path='../sections/featured-events-slider.html', context={
+      section_id: 'featured-events-slider'
+    } %}
+    {% include_dnd_partial path='../sections/featured-items-2.html', context={
+      section_id: 'featured-items-2'
+    } %}
+    {% include_dnd_partial path='../sections/tabs-horizontal.html', context={
+      section_id: 'tabs-horizontal'
+    } %}
+    {% include_dnd_partial path='../sections/testimonial-showcase-slider.html', context={
+      section_id: 'testimonial-showcase-slider'
+    } %}
+    {% include_dnd_partial path='../sections/two-col-text-and-form.html', context={
+      section_id: 'two-col-text-and-form'
+    } %}
+    {% include_dnd_partial path='../sections/upcoming-events.html', context={
+      section_id: 'upcoming-events'
+    } %}
+
+    {% include_dnd_partial path='../sections/hero-form.html', context={
+      section_id: 'hero-form',
+      padding: {
+        top: 100
+      }
+    } %}
+    {% include_dnd_partial path='../sections/hero-two-col.html', context={
+      section_id: 'hero-two-col'
+    } %}
+    {% include_dnd_partial path='../sections/hero-speaker.html', context={
+      section_id: 'hero-speaker'
+    } %}
+    {% include_dnd_partial path='../sections/hero-countdown.html', context={
+      section_id: 'hero-countdown'
+    } %}
+    {% include_dnd_partial path='../sections/hero-video.html', context={
+      section_id: 'hero-video'
+    } %}
+    {% include_dnd_partial path='../sections/hero-simple.html', context={
+      section_id: 'hero-simple'
+    } %}
+    {% include_dnd_partial path='../sections/hero-simple-scanline.html', context={
+      section_id: 'hero-simple-scanline'
+    } %}
+    {% include_dnd_partial path='../sections/page-navigation.html', context={
+      section_id: 'page-navigation'
+    } %}
+    {% include_dnd_partial path='../sections/tabs.html', context={
+      section_id: 'tabs'
+    } %}
+    {% include_dnd_partial path='../sections/testimonial-slider.html', context={
+      section_id: 'testimonial-slider'
+    } %}
+    {% include_dnd_partial path='../sections/two-col-image-left.html', context={
+      section_id: 'two-col-image-left'
+    } %}
+    {% include_dnd_partial path='../sections/two-col-image-right.html', context={
+      section_id: 'two-col-image-right'
+    } %}
+    {% include_dnd_partial path='../sections/simple-form.html', context={
+      section_id: 'simple-form'
+    } %}
+    {% include_dnd_partial path='../sections/simple-text.html', context={
+      section_id: 'simple-text'
+    } %}
+    {% include_dnd_partial path='../sections/simple-text-with-image.html', context={
+      section_id: 'simple-text-with-image'
+    } %}
+    {% include_dnd_partial path='../sections/button.html', context={
+      section_id: 'button'
+    } %}
+    {% include_dnd_partial path='../sections/social-follow.html', context={
+      section_id: 'social-follow'
+    } %}
+    {% include_dnd_partial path='../sections/social-sharing.html', context={
+      section_id: 'button'
+    } %}
+    {% include_dnd_partial path='../sections/counter.html', context={
+      section_id: 'counter'
+    } %}
+    {% include_dnd_partial path='../sections/faq.html', context={
+      section_id: 'faq'
+    } %}
+    {% include_dnd_partial path='../sections/cta-box.html', context={
+      section_id: 'cta-box'
+    } %}
+    {% include_dnd_partial path='../sections/timeline.html', context={
+      section_id: 'timeline'
+    } %}
+    {% include_dnd_partial path='../sections/logos.html', context={
+      section_id: 'logos'
+    } %}
+    {% include_dnd_partial path='../sections/masonry-gallery.html', context={
+      section_id: 'masonry-gallery'
+    } %}
+    {% include_dnd_partial path='../sections/team-listing.html', context={
+      section_id: 'team-listing'
+    } %}
+    {% include_dnd_partial path='../sections/pricing-boxes.html', context={
+      section_id: 'pricing-boxes'
+    } %}
+    {% include_dnd_partial path='../sections/featured-items.html', context={
+      section_id: 'featured-items'
+    } %}
+    {% include_dnd_partial path='../sections/featured-speaker.html', context={
+      section_id: 'featured-speaker'
+    } %}
+    {% include_dnd_partial path='../sections/image-gallery.html', context={
+      section_id: 'image-gallery'
+    } %}
+    {% include_dnd_partial path='../sections/keynotes-slider.html', context={
+      section_id: 'keynotes-slider'
+    } %}
+    {% include_dnd_partial path='../sections/speakers-slider.html', context={
+      section_id: 'speakers-slider'
+    } %}
+    {% include_dnd_partial path='../sections/blog-slider.html', context={
+      section_id: 'blog-slider'
+    } %}
+    {% include_dnd_partial path='../sections/related-blogs.html', context={
+      section_id: 'related-blogs'
+    } %}
+    {% include_dnd_partial path='../sections/two-col-text-only.html', context={
+      section_id: 'two-col-text-only'
+    } %}
+  {% end_dnd_area %}
+{% endblock %}

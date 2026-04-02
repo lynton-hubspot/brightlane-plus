@@ -1,0 +1,72 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/components.html' as components %}
+
+{% call modules.module_wrapper(module, "person") %}
+  {% set author = blog_author || content.blog_author %}
+
+  {% if author.avatar %}
+    <div class="person__avatar">
+      {{ fields.image_field({
+        src: author.avatar,
+        loading: 'lazy',
+        width: 116,
+        height: 116
+      }) }}
+    </div>
+  {% endif %}
+
+  {% if author.display_name || author.bio || author.has_social_profiles %}
+    {% call modules.theme_text(module, module.styles.text, "person__bio", custom_text = true) %}
+      {% if author.display_name %}
+        <h2 class="h5">{{ author.display_name }}</h2>
+      {% endif %}
+
+      {% if author.bio %}
+        <p>{{ author.bio|replace('\n', '<br>') }}</p>
+      {% endif %}
+
+      {% if author.has_social_profiles %}
+        {% set socials = [
+          {
+            "platform": "email",
+            "link": {
+              "href": author.email,
+              "type": "EMAIL_ADDRESS"
+            },
+            "aria": "Email " + content.blog_author.display_name
+          },
+          {
+            "platform": "facebook",
+            "link": {
+              "href": author.facebook
+            },
+            "aria": content.blog_author.display_name + "'s " + "Facebook"
+          },
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": author.linkedin
+            },
+            "aria": content.blog_author.display_name + "'s " + "Linkedin"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": author.twitter
+            },
+            "aria": content.blog_author.display_name + "'s " + "Twitter"
+          },
+          {
+            "platform": "website",
+            "link": {
+              "href": author.website
+            },
+            "aria": content.blog_author.display_name + "'s " + "Website"
+          }
+        ] %}
+
+        {{ modules.socials(socials, 'person__social', module.styles.icons) }}
+      {% endif %}
+    {% endcall %}
+  {% endif %}
+{% endcall %}

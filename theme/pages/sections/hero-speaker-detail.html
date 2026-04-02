@@ -1,0 +1,63 @@
+<!--
+  templateType: section
+  label: Hero - Speaker Detail
+  description: "A two column hero with text and a speaker on the left and image on the right."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-speaker-detail.png
+-->
+
+{% dnd_section full_width=true, padding={ "mobile": { "bottom": 60 } } %}
+  {% dnd_module path="../modules/Hero"
+  layout={
+    "down_arrow_anchor": "",
+    "vertical_alignment": "middle"
+  },
+  media={
+    "type": "image",
+    "image": {
+      "src": "{{ get_asset_url('../../assets/images/hero-session-img.png') }}",
+      "width": 862,
+      "height": 937,
+      "alt": "",
+      "loading": "eager"
+    }
+  },
+  text={
+    "eyebrow": [],
+    "heading": "James T. Kirk",
+    "heading_level": "h1",
+    "subheading": "Company Name
+VP of Statistical Analysis + Data Reconfiguration",
+    "add_cta": false,
+    "back_link": {
+      "url": {
+        "type": "EXTERNAL",
+        "href": "https://www.example.com"
+      }
+    },
+    "back_link_text": "Back to All Speakers",
+    "socials": [
+      {
+        "platform": "linkedin",
+        "link": {
+          "href": "https://linkedin.com"
+        },
+        "aria": "Visit me on LinkedIn"
+      },
+      {
+        "platform": "twitter",
+        "link": {
+          "href": "https://twitter.com"
+        },
+        "aria": "Visit me on Twitter"
+      }
+    ]
+  },
+  styles={
+    "text": {
+      "heading_size": 70
+    }
+  },
+  section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

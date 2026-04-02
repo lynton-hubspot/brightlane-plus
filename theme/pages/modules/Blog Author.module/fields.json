@@ -1,0 +1,292 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "padding",
+            "label": "Padding",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "desktop",
+                "label": "Desktop",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": 4,
+                      "units": "rem"
+                    },
+                    "bottom": {
+                      "value": 4,
+                      "units": "rem"
+                    },
+                    "left": {
+                      "value": 0,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": 0,
+                      "units": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "mobile",
+                "label": "Mobile",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": 4,
+                      "units": "rem"
+                    },
+                    "bottom": {
+                      "value": 2,
+                      "units": "rem"
+                    },
+                    "left": {
+                      "value": 0,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": 0,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check this if the text appears against a light background.",
+            "default": false
+          },
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "icons",
+        "label": "Icons",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "enclose",
+            "name": "enclose",
+            "label": "Enclose Icons?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "",
+            "help_text": "Adds a background and padding around the icons.",
+            "default": true
+          },
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "hover_color",
+            "label": "Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "bg_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "controlling_field": "enclose",
+              "operator": "EQUAL",
+              "controlling_value_regex": true,
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "bg_hover_color",
+            "label": "Background Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "controlling_field": "enclose",
+              "operator": "EQUAL",
+              "controlling_value_regex": true,
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "style",
+                "label": "Style",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "border",
+                "allow_custom_border_sides": false
+              },
+              {
+                "name": "hover_color",
+                "label": "Hover Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                }
+              },
+              {
+                "label": "Radius",
+                "name": "radius",
+                "type": "number",
+                "display": "number",
+                "suffix": "px",
+                "max": null,
+                "min": null,
+                "inherited_value": {
+                  "default_value_path": "theme.icons.enclosed.radius"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "visibility": {
+              "controlling_field": "enclose",
+              "operator": "EQUAL",
+              "controlling_value_regex": true
+            },
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

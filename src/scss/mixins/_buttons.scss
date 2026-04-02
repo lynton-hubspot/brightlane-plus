@@ -1,0 +1,86 @@
+@use "sass:map";
+
+// When writing button styles, keep in mind that they are likely to be used on a, button, and input[type="submit"] elements (and probably other things,
+// depending on the project). You're going to want to make sure they look consistent on each of these types of elements (the button and input element are also going
+// to have different default looks on different platforms).
+@mixin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: var(--button-font);
+  letter-spacing: var(--button-letter-spacing);
+  text-transform: var(--button-transform);
+  border-width: var(--button-border-width);
+  border-style: solid;
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  text-align: center;
+  background-clip: padding-box;
+
+  @include bp(tablet, true) {
+    font-size: var(--button-mobile-size);
+  }
+
+  @each $slug in primary, secondary, tertiary, text-link, horizontal-tabs {
+    &.button--#{$slug} {
+      text-transform: var(--button-#{$slug}-transform, var(--button-transform));
+
+      @if $slug == text-link {
+        padding: 0;
+        border-radius: 0;
+        background-color: transparent;
+        background-image: none;
+        border: none;
+        color: var(--button-text-link-text);
+        text-decoration-color: var(--button-text-link-underline);
+        text-align: inherit;
+      } @else {
+        color: var(--button-#{$slug}-text);
+        border-color: var(--button-#{$slug}-border);
+        background-color: var(--button-#{$slug}-bg);
+        background-image: var(--button-#{$slug}-bg-image);
+        text-decoration-color: transparent;
+
+        .button--play {
+          color: var(--button-#{$slug}-text-hover);
+        }
+      }
+
+      @include hover-state('&.active') {
+        @if $slug == text-link {
+          color: var(--button-text-link-text-hover);
+          text-decoration-color: var(--button-text-link-underline-hover);
+        } @else {
+          color: var(--button-#{$slug}-text-hover);
+          text-decoration-color: var(--button-#{$slug}-underline, transparent);
+          border-color: var(--button-#{$slug}-border-hover, var(--button-#{$slug}-bg-hover));
+          background-color: var(--button-#{$slug}-bg-hover);
+          background-image: var(--button-#{$slug}-bg-image-hover);
+          box-shadow: var(--button-#{$slug}-glow-hover);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--button-border-width) solid var(--button-#{$slug}-border);
+        outline-offset: 4px;
+      }
+
+      h3:focus-within ~ .theme-ctas &,
+      h4:focus-within ~ .theme-ctas & {
+        color: var(--button-#{$slug}-text);
+        border-color: var(--button-#{$slug}-border);
+        background-color: var(--button-#{$slug}-bg);
+        outline: var(--button-border-width) solid var(--button-#{$slug}-border);
+        outline-offset: 4px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: all 0.3s ease-in-out;
+  }
+}

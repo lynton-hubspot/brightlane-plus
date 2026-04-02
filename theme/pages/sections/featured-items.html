@@ -1,0 +1,19 @@
+<!--
+  templateType: section
+  label: Featured Items - Vertical
+  description: "A list of items with icon, heading, and text."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/featured-items.png
+-->
+
+{% dnd_section
+  padding={{ context.padding || "{ 'default': {'top': 60, 'bottom': 60}, 'mobile': { 'top': 30, 'bottom': 30 } }" }},
+  background_image={{ context.bg_image }}
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Feature Items", section_id="{{ context.section_id || null }}" %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

@@ -1,0 +1,659 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "Eyebrow Lorem"
+        ],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 1
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "A Versatile and Easy-To-Use Theme"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros."
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "content",
+    "label": "Content",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "title",
+      "default": 6
+    },
+    "children": [
+      {
+        "id": "icon_type",
+        "name": "icon_type",
+        "label": "Icon Type",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "fontawesome",
+            "FontAwesome"
+          ],
+          [
+            "custom",
+            "Custom"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "fontawesome"
+      },
+      {
+        "id": "icon",
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "visibility": {
+          "controlling_field": "icon_type",
+          "operator": "EQUAL",
+          "controlling_value_regex": "fontawesome"
+        },
+        "default": {
+          "name": "laptop",
+          "unicode": "f109",
+          "type": "SOLID"
+        }
+      },
+      {
+        "name": "custom_icon",
+        "label": "Custom Icon",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": false,
+        "resizable": true,
+        "show_loading" : false,
+        "type": "image",
+        "visibility": {
+          "controlling_field": "icon_type",
+          "operator": "EQUAL",
+          "controlling_value_regex": "custom"
+        },
+        "default": {
+          "alt": null,
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Benefits Name"
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "richtext",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis elit dolor eros.</p>"
+      },
+      {
+        "label": "Add CTA",
+        "id": "add_cta",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": "add_cta",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "occurrence": {
+          "min": null,
+          "max": 1,
+          "sorting_label_field": null,
+          "default": 1
+        },
+        "children": [
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "text-link"
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Learn More"
+          },
+          {
+            "name" : "link",
+            "label" : "Link",
+            "required" : false,
+            "locked" : false,
+            "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+            "type" : "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : {
+              "url" : {
+                "content_id" : null,
+                "type" : "EXTERNAL",
+                "href" : "https://www.example.com"
+              },
+              "open_in_new_tab" : false,
+              "no_follow" : false
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          {
+            "color": "text-link",
+            "text": "Learn More",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "icon": {
+          "name": "heart",
+          "unicode": "f004",
+          "type": "SOLID"
+        },
+        "icon_type": "fontawesome",
+        "title": "Core Value Number One",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh.</p>",
+        "add_cta": false
+      },
+      {
+        "icon": {
+          "name": "rocket",
+          "unicode": "f135",
+          "type": "SOLID"
+        },
+        "icon_type": "fontawesome",
+        "title": "Core Value Number Two",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh.</p>",
+        "add_cta": false
+      },
+      {
+        "icon": {
+          "name": "star",
+          "unicode": "f005",
+          "type": "SOLID"
+        },
+        "icon_type": "fontawesome",
+        "title": "Core Value Number Three",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh.</p>",
+        "add_cta": false
+      },
+      {
+        "icon": {
+          "name": "smile",
+          "unicode": "f118",
+          "type": "SOLID"
+        },
+        "icon_type": "fontawesome",
+        "title": "Core Value Number Four",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh.</p>",
+        "add_cta": false
+      }
+    ]
+  },
+  {
+    "name": "layout",
+    "label": "Layout",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name" : "columns_per_row",
+        "label" : "Columns Per Row",
+        "required" : true,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "min" : 1,
+        "max" : 6,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : 1
+      },
+      {
+        "id": "heading_placement",
+        "name": "heading_placement",
+        "label": "Heading Placement",
+        "required": true,
+        "display": "select",
+        "choices": [
+          [
+            "top",
+            "Top"
+          ],
+          [
+            "left",
+            "Left"
+          ],
+          [
+            "right",
+            "Right"
+          ]
+        ],
+        "type": "choice",
+        "default": "left"
+      },
+      {
+        "id": "heading_width",
+        "name": "heading_width",
+        "label": "Heading Width",
+        "required": true,
+        "locked": false,
+        "type": "choice",
+        "default": "6",
+        "choices": [
+          [
+            "6",
+            "Half"
+          ],
+          [
+            "4",
+            "Third"
+          ],
+          [
+            "3",
+            "Quarter"
+          ]
+        ],
+        "visibility": {
+          "controlling_field": "heading_placement",
+          "controlling_value_regex": "top",
+          "operator": "NOT_EQUAL"
+        }
+      },
+      {
+        "id": "icon_placement",
+        "name": "icon_placement",
+        "label": "Icon Placement",
+        "required": true,
+        "display": "select",
+        "choices": [
+          [
+            "top",
+            "Top"
+          ],
+          [
+            "right",
+            "Right"
+          ],
+          [
+            "left",
+            "Left"
+          ],
+          [
+            "heading",
+            "In Heading"
+          ]
+        ],
+        "type": "choice",
+        "default": "left"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "Change heading/icon placement and columns per row.",
+    "default": {}
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears against a light background.",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "items",
+        "label": "Featured Items",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          },
+          {
+            "name": "icon_alignment",
+            "label": "Icon Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left",
+            "visibility": {
+              "controlling_field": "icon_placement",
+              "controlling_value_regex": "top",
+              "operator": "NOT_EQUAL"
+            }
+          },
+          {
+            "name" : "icon_height",
+            "label" : "Icon Height",
+            "required" : true,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "min" : 20,
+            "max" : 100,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 24
+          },
+          {
+            "name": "icon_color",
+            "label": "Icon Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "Only applicapble to FontAwesome icons.",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.global.colors.accent"
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="countdown-hero" transform="translate(-233 -305)">
+    <g id="Group_196" data-name="Group 196" transform="translate(88 -10)">
+      <path id="Subtraction_1" data-name="Subtraction 1" d="M-1185,19h-34a1,1,0,0,1-1-1V2a1,1,0,0,1,1-1h34a1,1,0,0,1,1,1V18A1,1,0,0,1-1185,19Zm-16.927-14A5.078,5.078,0,0,0-1207,10.072a5.078,5.078,0,0,0,5.072,5.072,5.078,5.078,0,0,0,5.072-5.072A5.078,5.078,0,0,0-1201.927,5Zm1.519,7.779a.734.734,0,0,1-.487-.184l-1.915-1.687a.739.739,0,0,1-.25-.561V7.19a.739.739,0,0,1,.738-.738.738.738,0,0,1,.737.738v2.831l1.665,1.466a.739.739,0,0,1,.067,1.041A.739.739,0,0,1-1200.408,12.779Z" transform="translate(1367 330)" fill="#383e47" stroke="rgba(0,0,0,0)" stroke-miterlimit="10" stroke-width="1"/>
+      <rect id="Rectangle_175" data-name="Rectangle 175" width="34.5" height="5.5" rx="0.25" transform="translate(147.75 322)" fill="none" stroke="#383e47" stroke-width="1.5"/>
+    </g>
+    <g id="progress-bar" transform="translate(-218 80)">
+      <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 225)" fill="none"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<!--
+  templateType: section
+  label: Hero - Two Column
+  description: "A two column hero with text on the left and image on the right."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-two-col.png
+-->
+
+{% dnd_section full_width=true, padding={ "mobile": { "bottom": 60 } } %}
+  {% dnd_module path="../modules/Hero" styles={
+      "module": context.module,
+      "text": context.text_styles
+    },
+    text={
+    "cta": [
+      {
+        "color": "primary",
+        "text": "Register Now",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "color": "secondary",
+        "text": "Watch Video",
+        "trigger_video": true,
+        "video": {
+          "video": {
+            "source_type": "html",
+            "embed_html": "<iframe width='560' height='315' src='https://www.youtube.com/embed/SE7qrW6DA1g' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen></iframe>"
+          },
+          "description": "<p><a href='#' target='_blank'>Open video transcript in new window.</a></p>"
+        }
+      }
+    ]
+  },
+  section_id="{{ context.section_id || null }}" %}{% end_dnd_module %}
+{% end_dnd_section %}

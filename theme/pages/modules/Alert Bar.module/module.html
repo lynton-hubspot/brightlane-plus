@@ -1,0 +1,30 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{% call modules.module_wrapper(module, "alert-bar") %}
+  <div class="alert-bar__text alert-bar__text--left">
+    {% for text in module.text_left %}
+      <span class="alert-bar__text-item">{{ text }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="alert-bar__text alert-bar__text--right">
+    {% for text in module.text_right %}
+      <span class="alert-bar__text-item">{{ text }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="alert-bar__text alert-bar__text--mobile">
+    {% for text in module.text_mobile %}
+      <span class="alert-bar__text-item">{{ text }}</span>
+    {% endfor %}
+  </div>
+
+  {% if module.link.url.href %}
+    {% set link_text %}
+      <span>{{ module.link_text }}</span>
+      <span class="button--arrow"></span>
+    {% endset %}
+    {{ fields.link_field(module.link, link_text, 'alert-bar__link button button--text-link') }}
+  {% endif %}
+{% endcall %}

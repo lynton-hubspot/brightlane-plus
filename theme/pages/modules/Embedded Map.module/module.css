@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.embedded-map .module-wrapper__inner{-ms-grid-columns:1fr;grid-template-columns:1fr;-ms-grid-rows:1fr;grid-template-rows:1fr;display:-ms-grid;display:grid}.embedded-map .module-wrapper__inner > *:nth-child(1){-ms-grid-row:1;-ms-grid-column:1}.embedded-map__embed,.embedded-map__heading{-ms-grid-row:1;grid-row:1;-ms-grid-column:1;grid-column:1}.embedded-map__heading{position:relative;z-index:100;background-color:var(--heading-background,var(--medium-light-bg));margin-inline:var(--heading-margin)}@media (min-width:768px){.embedded-map__heading{width:-webkit-max-content;width:-moz-max-content;width:max-content}}.embedded-map__heading p{margin:0}.embedded-map__heading h2{margin-bottom:.6em}.embedded-map__embed{position:relative;z-index:0;border-radius:var(--radius,0);overflow:hidden}.embedded-map__embed iframe{width:100%;height:100%}

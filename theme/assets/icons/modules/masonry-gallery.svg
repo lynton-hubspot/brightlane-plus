@@ -1,0 +1,16 @@
+<svg id="masonry-gallery" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="Group_67" data-name="Group 67" transform="translate(-135 -163)">
+    <g id="Group_11" data-name="Group 11" transform="translate(137.247 178.172)">
+      <rect id="Rectangle_2" data-name="Rectangle 2" width="10" height="10" rx="1" transform="translate(-0.247 -0.172)" fill="#383e47"/>
+      <rect id="Rectangle_172" data-name="Rectangle 172" width="23" height="10" rx="1" transform="translate(12.753 -0.172)" fill="#383e47"/>
+    </g>
+    <g id="Group_12" data-name="Group 12" transform="translate(137.247 191.462)">
+      <rect id="Rectangle_2-2" data-name="Rectangle 2" width="10" height="10" rx="1" transform="translate(25.753 -0.462)" fill="#383e47"/>
+      <rect id="Rectangle_173" data-name="Rectangle 173" width="23" height="10" rx="1" transform="translate(-0.247 -0.462)" fill="#383e47"/>
+    </g>
+    <g id="Group_192" data-name="Group 192" transform="translate(137.247 165.462)">
+      <rect id="Rectangle_2-3" data-name="Rectangle 2" width="10" height="10" rx="1" transform="translate(25.753 -0.462)" fill="#383e47"/>
+      <rect id="Rectangle_173-2" data-name="Rectangle 173" width="23" height="10" rx="1" transform="translate(-0.247 -0.462)" fill="#383e47"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,171 @@
+@import "src/scss/mixins/responsive";
+
+.timeline-wrapper {
+  .module-wrapper__inner {
+    > .theme-ctas {
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+.timeline {
+  --animation-interval: 0.4s;
+
+  display: block;
+
+  @include bp(tablet-portrait) {
+    --timeline-gap: 50px;
+    --timeline-line-width: 2px;
+
+    display: grid;
+    grid-template-columns: 1fr var(--timeline-line-width) 1fr;
+    grid-template-rows: repeat(calc(var(--items) + 1), auto);
+    gap: var(--timeline-gap);
+
+    &::before {
+      content: '';
+      height: 100%;
+      grid-column: 2;
+      grid-row: 1 / -1;
+      background-image: linear-gradient(to bottom, var(--line-color, currentColor) 90%, transparent);
+    }
+
+    .timeline-event {
+      --timeline-initial-transform: translateX(10%);
+      --connector-offset: calc(100% + 10px + var(--event-border-width, 0px));
+      --connector-right: auto;
+      --connector-left: var(--connector-offset);
+      --connector-origin: center left;
+
+      grid-column: 1;
+      margin: 0;
+      grid-row: calc(var(--index) + 1) / span 2;
+      align-self: start;
+      position: relative;
+
+      &:nth-child(even) {
+        --connector-left: auto;
+        --connector-right: var(--connector-offset);
+        --connector-origin: center right;
+
+        grid-column: 3;
+      }
+
+      &:last-child {
+        margin-bottom: 4rem;
+      }
+
+      &::before,
+      &::after {
+        content: '';
+        display: block;
+        position: absolute;
+        left: var(--connector-left);
+        right: var(--connector-right);
+        top: 0;
+        bottom: 0;
+        margin: auto;
+        transition: var(--animation-interval);
+      }
+
+      &::before {
+        color: inherit;
+        border-top: 1px solid var(--line-color, currentColor);
+        width: calc(var(--timeline-gap) - 20px);
+        transform: scaleX(0);
+        height: 0;
+        transform-origin: var(--connector-origin);
+      }
+
+      &::after {
+        --size: 18px;
+
+        border: 4px solid var(--background-color);
+        margin: auto calc(var(--timeline-gap) + var(--timeline-line-width) / 2 - var(--size) / 2 - 9px);
+        border-radius: 1000px;
+        background-color: var(--dot-color, var(--bullet-color));
+        width: var(--size);
+        height: var(--size);
+        transform: scale(0);
+      }
+
+      &.visible,
+      &:hover,
+      &:focus-within {
+        &::before,
+        &::after {
+          transform: none;
+          transition-property: all, transform;
+        }
+
+        &::after {
+          transition-delay: 0s, calc(var(--animation-interval) * 2);
+        }
+
+        &::before {
+          transition-delay: 0s, var(--animation-interval);
+        }
+      }
+    }
+  }
+}
+
+.timeline-event {
+  padding: 40px;
+  background-color: var(--event-color, var(--medium-light-bg));
+  border-radius: var(--event-radius, 10px);
+  border: var(--event-border, 1px solid transparent);
+  transition: var(--animation-interval);
+  opacity: 0;
+  filter: blur(2px);
+  display: block;
+
+  @include bp(tablet-portrait) {
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateX(-10%);
+
+      &:nth-child(even) {
+        transform: translate(10%);
+      }
+    }
+  }
+
+  &.visible,
+  &:hover,
+  &:focus-within {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  &::before {
+    display: none;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+
+    &::marker {
+      display: none;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__details {
+    padding-top: 1.75rem;
+  }
+}
+
+.tabs--timeline {
+  @include bp(tablet-portrait, true) {
+    .tabs__body {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}

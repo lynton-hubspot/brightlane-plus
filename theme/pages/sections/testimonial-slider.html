@@ -1,0 +1,22 @@
+<!--
+  templateType: section
+  label: Testimonial Slider
+  description: "A testimonial slider."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/testimonial-slider.png
+-->
+
+{% dnd_section
+  max_width=830,
+  margin={
+    "default": {
+      "top": 100,
+      "bottom": 100
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 60
+    }
+  } %}
+  {% dnd_module path="../modules/Testimonials Slider", section_id="{{ context.section_id || null }}" %}{% end_dnd_module %}
+{% end_dnd_section %}

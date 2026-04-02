@@ -1,0 +1,144 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "default": 1,
+    "display": "text",
+    "display_width": null,
+    "id": "f25c7200-c134-2cd0-ebac-2f2e7152c0a9",
+    "label": "Height",
+    "locked": false,
+    "max": 8,
+    "min": 1,
+    "name": "height",
+    "required": true,
+    "step": 1,
+    "suffix": "px",
+    "type": "number"
+  },
+  {
+    "default": 100,
+    "display": "slider",
+    "display_width": null,
+    "help_text": "Percentage of the area the divider is placed into.",
+    "id": "69957b03-2442-9cc8-3666-c67e96f37645",
+    "label": "Width",
+    "locked": false,
+    "max": 100,
+    "min": 1,
+    "name": "divider_width",
+    "required": true,
+    "step": 1,
+    "suffix": "%",
+    "type": "number"
+  },
+  {
+    "choices": [
+      ["solid", "Solid"],
+      ["dotted", "Dotted"],
+      ["dashed", "Dashed"]
+    ],
+    "default": "solid",
+    "display": "select",
+    "display_width": null,
+    "id": "5dfe1bf6-99b3-5339-3a05-db1aee413317",
+    "label": "Line type",
+    "locked": false,
+    "multiple": false,
+    "name": "line_type",
+    "preset": null,
+    "reordering_enabled": true,
+    "required": true,
+    "type": "choice"
+  },
+  {
+    "choices": [
+      ["left", "Left"],
+      ["center", "Center"],
+      ["right", "Right"]
+    ],
+    "default": "center",
+    "display": "select",
+    "display_width": null,
+    "id": "2919e8d6-68f4-9cfc-5253-8e36d3f54807",
+    "label": "Alignment",
+    "locked": false,
+    "multiple": false,
+    "name": "alignment",
+    "preset": null,
+    "reordering_enabled": true,
+    "required": true,
+    "type": "choice"
+  },
+  {
+    "default": false,
+    "display": "checkbox",
+    "display_width": null,
+    "id": "c2849a01-3d7b-a5b7-8d80-969f2a3e65f0",
+    "label": "Show padding?",
+    "locked": false,
+    "name": "show_padding",
+    "required": false,
+    "type": "boolean"
+  },
+  {
+    "default": 5,
+    "display": "text",
+    "display_width": null,
+    "id": "14154310-667e-8128-0394-96c83342c964",
+    "inline_help_text": "Max of 20 pixels",
+    "label": "Padding",
+    "locked": false,
+    "max": 20,
+    "min": 1,
+    "name": "padding",
+    "required": true,
+    "step": 1,
+    "suffix": "px",
+    "type": "number",
+    "visibility": {
+      "controlling_field": "c2849a01-3d7b-a5b7-8d80-969f2a3e65f0",
+      "controlling_value_regex": "true",
+      "operator": "EQUAL"
+    }
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "default": {
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.borders.style.top.color"
+          }
+        },
+        "display_width": null,
+        "id": "a3f3e26c-5bca-611e-ea99-c91d4f1c88bb",
+        "label": "Color",
+        "locked": false,
+        "name": "color",
+        "required": true,
+        "type": "color"
+      }
+    ]
+  }
+]

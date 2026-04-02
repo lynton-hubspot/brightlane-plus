@@ -1,0 +1,100 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+
+{% set classes = "hero-blog-post" %}
+{% if module.styles.module.boxin %}
+  {% set classes = classes ~ " hero-blog-post--boxin" %}
+{% endif %}
+{% set include_featured = module.hero_content is containing "featured_image" and content.featured_image %}
+
+{%- call components.styles([
+  module.styles.image.shadow.color.css,
+  module.styles.image.border.radius,
+  (module.styles.image.border.style.css && settings.image.border.style.css is not string_containing "border: ;"),
+  module.styles.text.heading_size,
+  module.styles.text.heading_size_mobile,
+  include_featured and module.styles.module.boxin
+])
+-%}
+  .hero-blog-post {
+    {{ fields.borders(module.styles.image.border.style, "featured-image-border", radius = module.styles.image.border.radius, radius_variable = "featured-image-border-radius") }}
+    {{ fields.shadow(module.styles.image.shadow, "featured-image-shadow") }}
+    {{ fields.variable(module.styles.text.heading_size, module.styles.text.heading_size ~ 'px', 'h1-size') }}
+    {{ fields.variable(module.styles.module.boxin, module.styles.module.bg_overlay, 'boxin-overlay-opacity') }}
+  }
+
+  {% if include_featured and module.styles.module.boxin %}
+    .hero-blog-post .module-wrapper__background {
+      background-image: url({{ content.featured_image }});
+    }
+  {% endif %}
+
+  {% if module.styles.text.heading_size_mobile %}
+    @media not screen and (min-width: 768px) {
+      .hero-blog-post {
+        {{ fields.variable(module.styles.text.heading_size_mobile, module.styles.text.heading_size_mobile ~ 'px', 'h1-size') }}
+      }
+    }
+  {% endif %}
+{%- endcall -%}
+
+{% if content.widgets.modifier.body.invert_blog_hero_light_mode %}
+  {% do module.styles.module.update({
+    light_mode: !module.styles.module.light_mode
+  }) %}
+{% endif %}
+
+{% call modules.module_wrapper(module, classes, settings = module.styles.module) %}
+  <div class="hero-blog-post__content text--{{ module.styles.text.alignment }}">
+    {% if module.hero_content is containing "back_link" %}
+      <p><a href="{{ blog.absolute_url }}" class="hero-blog-post__back">{{ module.strings.back_link_text }}</a></p>
+    {% endif %}
+
+    <h1>{{ content.name }}</h1>
+
+    {% set tags = [] %}
+
+    {% if module.hero_content is containing "tag" %}
+      {% for tag in content.topic_list %}
+        {% if not module.tag_limit or loop.index < module.tag_limit %}
+          {% do tags.append("<a href='" ~ blog_tag_url(group.id, tag.slug) ~ "'>" ~ tag.name ~ "</a>") %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% if module.hero_content is containing "date" %}
+      {% do tags.append(content.publish_date_localized) %}
+    {% endif %}
+
+    {% if module.hero_content is containing "author" and content.blog_post_author.slug %}
+      {% set author_text = module.strings.author_text + " " if module.strings.author_text else "" %}
+
+      {% do tags.append(module.strings.author_text ~ " <a href='" ~ blog_author_url(group.id, content.blog_post_author.slug) ~ "'>" ~ content.blog_author.display_name ~ "</a>") %}
+    {% endif %}
+
+    {% if module.hero_content is containing "read_time" %}
+      {% set time = content.post_body|wordcount|divide(300)|round %}
+      {% do tags.append(module.strings.read_time|replace('%s', time)) %}
+    {% endif %}
+
+    <p class="card-tag">
+      {% for tag in tags %}
+        <span class="card-tag__part">{{ tag }}</span>
+      {% endfor %}
+    </p>
+  </div>
+
+  {% if include_featured and not module.styles.module.boxin %}
+    <div class="hero-blog-post__media">
+      <div class="hero-blog-post__media-wrapper">
+        {{ fields.image_field({
+          src: content.featured_image,
+          alt: content.featured_image_alt_Text,
+          loading: 'eager',
+          width: 1000
+        }, args={animation: module.styles.image.animation}) }}
+      </div>
+    </div>
+  {% endif %}
+{% endcall %}

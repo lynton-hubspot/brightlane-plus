@@ -1,0 +1,23 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/hero-two-col-01.svg",
+  "label": "Hero - 2 Columns",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/Accordion.js"
+    }
+  ],
+  "inline_help_text": "Two column hero with options to add text, speakers, and collapsible text to one side and an image, form, or video on the other side. <strong>Set this module's section's Content Alignment to Full Width</strong>",
+  "categories": [
+    "body_content",
+    "design",
+    "media"
+  ]
+}

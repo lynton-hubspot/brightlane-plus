@@ -1,0 +1,82 @@
+@import "src/scss/mixins/responsive";
+
+.testimonials-slider {
+  .splide {
+    position: relative;
+    padding-bottom: 0;
+
+    &__slide {
+      &-meta {
+        margin-top: 3rem;
+
+        img {
+          display: block;
+          margin: auto;
+          margin-bottom: 1.2rem;
+          max-width: 60px;
+          height: auto;
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .theme-icon--quote {
+    color: var(--quote-accent-color, var(--accent-hover-color));
+    height: var(--quote-accent-size);
+    width: auto;
+    display: block;
+    margin: auto;
+    margin-bottom: 60px;
+  }
+
+  &__stars {
+    .theme-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  &.services-slider {
+    .splide {
+      &__slide {
+        @include responsive-padding(60px, all);
+
+        background-color: var(--background-color);
+        transition: 0.2s;
+
+        .theme-icon {
+          transition: 0.2s;
+        }
+
+        &:not(.is-active):not(:hover):not(:focus-within) {
+          color: var(--inactive-slide-color, var(--base-color));
+
+          .theme-icon {
+            color: inherit;
+          }
+        }
+
+        &.module-wrapper--light {
+          background-color: var(--light-bg, var(--quote-accent-color, var(--accent-hover-color)));
+        }
+
+        .theme-icon {
+          margin-left: 0;
+          margin-bottom: 2rem;
+        }
+
+        &-meta {
+          margin-top: 2rem;
+        }
+      }
+    }
+
+    blockquote {
+      font-size: 1rem;
+    }
+  }
+}

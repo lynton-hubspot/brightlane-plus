@@ -1,0 +1,42 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/modules.html' as modules %}
+
+{% if module.anchors|count > 0 %}
+  {% set link_classes = 'button button--' ~ module.styles.text.button_color if module.styles.text.button_color %}
+  {% call modules.module_wrapper(module, 'page-nav') %}
+    {% if module.anchors|count > 2 %}
+      <a href="#{{ name }}-after-page-nav" class="skip-link skip-link--page-nav">{{ module.strings.skip_navigation }}</a>
+    {% endif %}
+    <ul class="page-nav__links page-nav__links--desktop">
+      {% for anchor in module.anchors %}
+        <li>
+          {% if anchor.type == 'anchor' %}
+            <a href="#{{ anchor.anchor }}" class="{{ link_classes }}">{{ anchor.anchor_label }}</a>
+          {% else %}
+            {{ fields.link_field(anchor.link, anchor.anchor_label, link_classes) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="page-nav__links page-nav__links--mobile hs-form-field hs-fieldtype-select">
+      <label for="{{ name }}-mobile" class="screen-reader-text">{{ module.strings.mobile_placeholder }}</label>
+      <select class="hs-input" id="{{ name }}-mobile">
+        <option value="" selected>{{ module.strings.mobile_placeholder }}</option>
+        {% for anchor in module.anchors %}
+          {% if anchor.type == 'anchor' %}
+            <option value="#{{ anchor.anchor }}" data-type="{{ anchor.type }}">{{ anchor.anchor_label }}</option>
+          {% else %}
+            <option data-type="{{ anchor.type }}" value="{{ 'mailto:' if anchor.link.url.type == 'EMAIL_ADDRESS' }}{{ anchor.link.url.href }}"
+              {% if anchor.link.open_in_new_tab %}data-target="_blank"{% endif %}
+            >
+              {{ anchor.anchor_label }}
+            </option>
+          {% endif %}
+      {% endfor %}
+      </select>
+    </div>
+  {% endcall %}
+  {% if module.anchors|count > 2 %}
+    <a id="{{ name }}-after-page-nav"></a>
+  {% endif %}
+{% endif %}

@@ -1,0 +1,657 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "Eyebrow Lorem"
+        ],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 1
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Jam-Packed Agenda"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio.\nQuisque volutpat mattis eros. Nullam malesuada erat ut turpis."
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "event_heading_level",
+    "label": "Event Heading Level",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "inline_help_text": "",
+    "help_text": "",
+    "choices": [
+      [
+        "h1",
+        "H1"
+      ],
+      [
+        "h2",
+        "H2"
+      ],
+      [
+        "h3",
+        "H3"
+      ],
+      [
+        "h4",
+        "H4"
+      ],
+      [
+        "h5",
+        "H5"
+      ],
+      [
+        "h6",
+        "H6"
+      ]
+    ],
+    "type": "choice",
+    "placeholder": "",
+    "default": "h3"
+  },
+  {
+    "id": "tabs",
+    "name": "tabs",
+    "label": "Tabs",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "tabs.title",
+      "default": 2
+    },
+    "children": [
+      {
+        "id": "tabs.title",
+        "name": "title",
+        "label": "Tab Label",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Tab Label"
+      },
+      {
+        "id": "events",
+        "name": "events",
+        "label": "Events",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "occurrence": {
+          "min": 1,
+          "max": null,
+          "sorting_label_field": "tabs.events.event_title",
+          "default": 4
+        },
+        "children": [
+          {
+            "id": "tabs.events.event_title",
+            "name": "event_title",
+            "label": "Event Title",
+            "required": true,
+            "locked": false,
+            "type": "text",
+            "default": "Event Title"
+          },
+          {
+            "id": "tabs.events.eyebrow",
+            "name": "eyebrow",
+            "label": "Eyebrow",
+            "required": false,
+            "locked": false,
+            "type": "text",
+            "default": [
+              "Event Time",
+              "Event Location"
+            ],
+            "occurrence": {
+              "min": 0,
+              "max": null,
+              "default": 2
+            }
+          },
+          {
+            "id": "tabs.events.preview_text",
+            "name": "preview_text",
+            "label": "Preview Text",
+            "required": false,
+            "locked": false,
+            "type": "richtext",
+            "default": "<p><strong>James T. Kirk</strong><br>VP of Statistical Analysis + Data Reconfiguration</p>"
+          },
+          {
+            "id": "tabs.events.details_text",
+            "name": "details_text",
+            "label": "Details Text",
+            "required": false,
+            "locked": false,
+            "type": "richtext",
+            "default": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Lorem ispum dolor sit amet.</p>"
+          },
+          {
+            "label": "Add CTA",
+            "id": "tabs.events.add_cta",
+            "name": "add_cta",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "label": "CTA",
+            "name": "cta",
+            "required": false,
+            "locked": false,
+            "visibility": {
+              "controlling_field": "tabs.events.add_cta",
+              "operator": "EQUAL",
+              "controlling_value_regex": true
+            },
+            "occurrence": {
+              "min": null,
+              "max": 2,
+              "sorting_label_field": null,
+              "default": 1
+            },
+            "children": [
+              {
+                "name": "color",
+                "label": "Color",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "primary",
+                    "Primary"
+                  ],
+                  [
+                    "secondary",
+                    "Secondary"
+                  ],
+                  [
+                    "tertiary",
+                    "Tertiary"
+                  ],
+                  [
+                    "text-link",
+                    "Text Link"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "text-link"
+              },
+              {
+                "name": "text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Read More About This Session"
+              },
+              {
+                "name": "link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "supported_types": [
+                  "EXTERNAL",
+                  "CONTENT",
+                  "FILE",
+                  "EMAIL_ADDRESS",
+                  "BLOG"
+                ],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                  "url": {
+                    "content_id": null,
+                    "type": "EXTERNAL",
+                    "href": "https://www.example.com"
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": [
+              {
+                "color": "text-link",
+                "text": "Read More About This Session",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hide_details",
+            "name": "hide_details",
+            "label": "Hide details?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true,
+            "visibility_rules": "ADVANCED",
+            "advanced_visibility": {
+              "boolean_operator": "OR",
+              "criteria": [
+                {
+                  "controlling_field": "tabs.events.add_cta",
+                  "controlling_value_regex": "true",
+                  "operator": "EQUAL"
+                },
+                {
+                  "controlling_field": "tabs.events.details_text",
+                  "operator": "NOT_EMPTY"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "type": "group"
+  },
+  {
+    "label": "Add CTA",
+    "id": "add_cta",
+    "name": "add_cta",
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "label": "CTA",
+    "name": "cta",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field": "add_cta",
+      "operator": "EQUAL",
+      "controlling_value_regex": true
+    },
+    "occurrence": {
+      "min": null,
+      "max": 2,
+      "sorting_label_field": null,
+      "default": 1
+    },
+    "children": [
+      {
+        "name": "color",
+        "label": "Color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "primary",
+            "Primary"
+          ],
+          [
+            "secondary",
+            "Secondary"
+          ],
+          [
+            "tertiary",
+            "Tertiary"
+          ],
+          [
+            "text-link",
+            "Text Link"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "primary"
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "View the Full Agenda"
+      },
+      {
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG"
+        ],
+        "type": "link",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "color": "primary",
+        "text": "View the Full Agenda",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "tab": "STYLE",
+    "type": "group",
+    "default": {
+      "light_mode": false
+    },
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears on a light background.",
+            "help_text": "",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "events",
+        "label": "Events",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check this if the events appear on a light background.",
+            "help_text": "",
+            "default": false
+          },
+          {
+            "id": "add_glow_on_active_events",
+            "name": "add_glow_on_active_events",
+            "label": "Add glow on active events?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "id": "background_color",
+            "name": "background_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "id": "line_color",
+            "name": "line_color",
+            "label": "Line Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "id": "dot_color",
+            "name": "dot_color",
+            "label": "Dot Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "id": "radius",
+            "name": "radius",
+            "label": "Border Radius",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 0,
+            "suffix": "px",
+            "inherited_value": {
+              "default_value_path": "theme.global.borders.radius"
+            }
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "border",
+            "allow_custom_border_sides": false
+          }
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

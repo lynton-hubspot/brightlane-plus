@@ -1,0 +1,602 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": null
+  },
+  {
+    "name" : "columns_per_row",
+    "label" : "Boxes Per Row",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "min" : 1,
+    "max" : 3,
+    "inline_help_text": "",
+    "help_text": "",
+    "default" : 3
+  },
+  {
+    "name": "boxes",
+    "label": "Boxes",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": null,
+      "default": 3
+    },
+    "children": [
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Starter"
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "<p>Lorem ipsum dolor sit amet dolor, elit consectetuer adipiscing elit.</p>"
+      },
+      {
+        "name": "symbol",
+        "label": "Symbol",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "$"
+      },
+      {
+        "name": "symbol_placement",
+        "label": "Symbol Placement",
+        "required": false,
+        "locked": false,
+        "display": "radio",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "before",
+            "Before Number"
+          ],
+          [
+            "after",
+            "After Number"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "before"
+      },
+      {
+        "name": "price",
+        "label": "Price",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "29"
+      },
+      {
+        "name": "time",
+        "label": "Time Period",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": ""
+      },
+      {
+        "label": "Add CTA",
+        "id": "add_cta",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+          "min": null,
+          "max": 2,
+          "sorting_label_field": null,
+          "default": 1
+        },
+        "children": [
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "primary"
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Register Now"
+          },
+          {
+            "name": "link",
+            "label": "Link",
+            "required": false,
+            "locked": false,
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG"
+            ],
+            "type": "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          {
+            "color": "primary",
+            "text": "Register Now",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "additional_info",
+        "label": "Additional Info",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "<p><strong>What's Included</strong></p><ul><li>Lorem ipsum amet</li><li>Consetetur adipscing elit</li><li>Sed diam nonumy</li><li>Lorem ipsum</li></ul>"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "heading": "Virtual Access",
+        "text": "<p>Lorem ipsum dolor sit amet dolor, elit consectetuer adipiscing elit.</p><p style='margin-bottom:0;'><strong>Lorem ipsum dolor sit amet:</strong></p><ul><li>Lorem ipsum amet</li><li>Consetetur adipscing elit</li><li>Sed diam nonumy</li><li>Lorem ipsum</li></ul>",
+        "symbol": "$",
+        "symbol_placement": "before",
+        "price": "199",
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "primary",
+            "text": "Register Now",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "heading": "VIP Access",
+        "text": "<p>Lorem ipsum dolor sit amet dolor, elit consectetuer adipiscing elit.</p><p style='margin-bottom:0;'><strong>Lorem ipsum dolor sit amet:</strong></p><ul><li>Lorem ipsum amet</li><li>Consetetur adipscing elit</li><li>Sed diam nonumy</li><li>Lorem ipsum amet</li><li>Consetetur adipscing elit</li></ul>",
+        "symbol": "$",
+        "symbol_placement": "before",
+        "price": "599",
+        "time": "",
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "primary",
+            "text": "Register Now",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "heading": "All Access",
+        "text": "<p>Lorem ipsum dolor sit amet dolor, elit consectetuer adipiscing elit.</p><p style='margin-bottom:0;'><strong>Lorem ipsum dolor sit amet:</strong></p><ul><li>Lorem ipsum amet</li><li>Consetetur adipscing elit</li><li>Sed diam nonumy</li><li>Lorem ipsum</li></ul>",
+        "symbol": "$",
+        "symbol_placement": "before",
+        "price": "399",
+        "time": "",
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "primary",
+            "text": "Register Now",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "box",
+        "label": "Box",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "bg_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "default": {
+              "color": null,
+              "opacity": 100
+            }
+          },
+          {
+            "id": "glow_on_hover",
+            "name": "glow_on_hover",
+            "label": "Glow on Hover",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "borders",
+            "label": "Borders",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "style",
+                "label": "Style",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "border",
+                "allow_custom_border_sides": false
+              },
+              {
+                "name" : "radius",
+                "label" : "Radius",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "suffix": "px",
+                "type" : "number",
+                "min" : null,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "inherited_value": {
+                  "default_value_path": "theme.global.borders.radius"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if the text appears against a light background.",
+            "default": true
+          },
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "Change alignment of all text in the module.",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          },
+          {
+            "name": "lists",
+            "label": "Lists",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "lists.columns",
+                "name": "columns",
+                "label": "Columned List",
+                "type": "boolean",
+                "inline_help_text": "Split lists into two columns.",
+                "default": false
+              },
+              {
+                "id": "lists.spacing",
+                "name" : "spacing",
+                "label" : "Space between list items",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "suffix": "px",
+                "type" : "number",
+                "min" : null,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : null
+              },
+              {
+                "id": "lists.type",
+                "name": "type",
+                "label": "Bullet Type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "Change the bullet design for unordered lists (ul).",
+                "help_text": "",
+                "choices": [
+                  [
+                    "25CF",
+                    "Disc"
+                  ],
+                  [
+                    "25CB",
+                    "Circle"
+                  ],
+                  [
+                    "25A0",
+                    "Square"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ],
+                  [
+                    "fontawesome",
+                    "FontAwesome Icon"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "image"
+              },
+              {
+                "name": "size",
+                "label": "Bullet Size",
+                "type": "number",
+                "min": 0,
+                "step": 0.5,
+                "suffix": "em",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                }
+              },
+              {
+                "name": "offset",
+                "label": "Bullet Offset",
+                "type": "number",
+                "inline_help_text": "Bullets not of the same size as your text may not align correctly. Add an offset to adjust the alignment.",
+                "suffix": "em",
+                "step": 0.1
+              },
+              {
+                "id": "lists.icon",
+                "name": "icon",
+                "label": "Bullet Icon",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "icon",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "fontawesome"
+                },
+                "default": {}
+              },
+              {
+                "id": "lists.color",
+                "name": "color",
+                "label": "Bullet Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "color": null,
+                  "opacity": 100
+                }
+              },
+              {
+                "id": "lists.image",
+                "name": "image",
+                "label": "Bullet Image",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": false,
+                "resizable": true,
+                "show_loading" : false,
+                "type": "image",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+                  "alt": null,
+                  "loading": "disabled",
+                  "width": 25,
+                  "height": 25
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

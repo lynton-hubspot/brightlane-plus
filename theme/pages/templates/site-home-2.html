@@ -1,0 +1,40 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/home-2.png
+  label: "Home - Multi-Event"
+-->
+
+{% set template_body_classes = 'template-site-home' %}
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-carousel.html', context={
+      "text_styles": {
+        "heading_size": 120,
+        "heading_size_mobile": 65
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/two-col-image-right.html' %}
+
+    {% include_dnd_partial path='../sections/featured-events-slider.html' %}
+
+    {% include_dnd_partial path='../sections/featured-items-2.html' %}
+
+    {% include_dnd_partial path='../sections/3d-ring-gallery.html' %}
+
+    {% include_dnd_partial path='../sections/comparison-table.html' %}
+
+    {% include_dnd_partial path='../sections/cta-box.html', context={
+      type: 'scroll'
+    } %}
+  {% end_dnd_area %}
+{% endblock %}

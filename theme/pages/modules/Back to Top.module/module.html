@@ -1,0 +1,16 @@
+{% import '../../macros/components.html' as components %}
+
+{% unless module.remove %}
+  {%- call components.styles([module.styles.text_color.color, module.styles.bg_color.color]) -%}
+    .button--to-top,
+    .button--to-top .button--arrow::after {
+      {{ fields.variable(module.styles.text_color.color, module.styles.text_color.color, "text-color") }}
+      {{ fields.variable(module.styles.bg_color, fields.field_color(module.styles.bg_color), "bg-color") }}
+    }
+  {%- endcall -%}
+
+  <a href="#top" class="button--to-top button button--text-link">
+    <span class="button--arrow"></span>
+    <span>{{ module.text }}</span>
+  </a>
+{% endunless %}

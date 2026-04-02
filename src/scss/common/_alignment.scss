@@ -1,0 +1,113 @@
+[class*="vertical-align"] {
+  @include bp(tablet) {
+    display: flex;
+  }
+}
+
+.vertical-align {
+  @include bp(tablet) {
+    &--top {
+      align-items: flex-start;
+
+      .module-wrapper__inner {
+        align-items: flex-start;
+      }
+    }
+
+    &--middle {
+      align-items: center;
+
+      .module-wrapper__inner {
+        align-items: center;
+      }
+    }
+
+    &--bottom {
+      align-items: flex-end;
+
+      .module-wrapper__inner {
+        align-items: flex-end;
+      }
+    }
+  }
+}
+
+.placement {
+  @include bp(tablet) {
+    &--right,
+    &--left {
+      .module-wrapper__inner {
+        display: flex;
+        width: 100%;
+      }
+    }
+
+    &--right {
+      .module-wrapper__inner,
+      & {
+        flex-direction: row-reverse;
+
+        > .widget-span {
+          &:last-child {
+            margin-left: 0;
+          }
+
+          &:first-child {
+            margin-left: var(--gutter);
+          }
+        }
+      }
+    }
+  }
+
+
+  &-mobile {
+    @include bp(tablet, true) {
+      &--above {
+        .module-wrapper__inner,
+        & {
+          > .widget-span {
+            margin-left: 0;
+            margin-right: 0;
+
+            &:last-child {
+              margin-top: 2rem;
+            }
+          }
+        }
+      }
+
+      &--below {
+        .module-wrapper__inner,
+        & {
+          display: flex;
+          flex-direction: column;
+
+          > .widget-span {
+            &:first-child {
+              order: 2;
+              margin-top: 2rem;
+            }
+
+            &:last-child {
+              order: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &--no-margin {
+    .module-wrapper__inner,
+    & {
+      > .widget-span {
+        &:first-child,
+        &:last-child {
+          margin-left: 0;
+          margin-top: 0;
+        }
+      }
+    }
+  }
+}

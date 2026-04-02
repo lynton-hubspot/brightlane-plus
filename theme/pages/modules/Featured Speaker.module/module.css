@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.featured-speaker__name{padding-left:30px;margin-top:30px;margin-bottom:30px;position:relative}@media (min-width:768px){.featured-speaker__name{margin-top:60px}}.featured-speaker__name::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;border-radius:3px;background-color:var(--name-accent,var(--accent-hover-color))}.featured-speaker__name *{margin:0}.featured-speaker__name .card-tag:not(:first-child){margin-top:10px}

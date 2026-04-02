@@ -1,0 +1,1319 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "orientation",
+    "label": "Navigation Orientation",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "inline_help_text": "",
+    "help_text": "",
+    "choices": [
+      [
+        "vertical",
+        "Vertical"
+      ],
+      [
+        "horizontal",
+        "Horizontal"
+      ]
+    ],
+    "type": "choice",
+    "placeholder": "",
+    "default": "horizontal"
+  },
+  {
+    "id": "tabs",
+    "name": "tabs",
+    "label": "Tabs",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "tabs.title",
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "tabs.title",
+        "name": "title",
+        "label": "Tab Label",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Day One"
+      },
+      {
+        "id": "heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Day One: May 14"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2",
+        "visibility": {
+          "controlling_field": "tabs.heading",
+          "operator": "NOT_EMPTY"
+        }
+      },
+      {
+        "id": "events",
+        "name": "events",
+        "label": "Events",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "default": [
+          {
+            "eyebrow": [
+              "8AM-9AM",
+              "Networking Breakfast"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "8AM-10AM",
+              "Opening Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "11AM-1PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "2PM-4PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "4PM-5PM",
+              "Closing Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "occurrence": {
+          "min": 1,
+          "max": null,
+          "sorting_label_field": "tabs.events.heading",
+          "default": 5
+        },
+        "children": [
+          {
+            "name": "eyebrow",
+            "label": "Eyebrow",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": [
+              "8AM-9AM",
+              "Event Type"
+            ],
+            "occurrence": {
+              "min": 0,
+              "default": 1
+            }
+          },
+          {
+            "name": "heading",
+            "label": "Heading",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": true,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Session Title Lorem Ipsum Dolor Sit Amet"
+          },
+          {
+            "name": "heading_level",
+            "label": "Heading Level",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "h1",
+                "H1"
+              ],
+              [
+                "h2",
+                "H2"
+              ],
+              [
+                "h3",
+                "H3"
+              ],
+              [
+                "h4",
+                "H4"
+              ],
+              [
+                "h5",
+                "H5"
+              ],
+              [
+                "h6",
+                "H6"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "h3"
+          },
+          {
+            "name": "subheading",
+            "label": "Sub-Heading",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": true,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": null
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "type": "richtext",
+            "default": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>"
+          },
+          {
+            "id": "speakers",
+            "name": "speakers",
+            "label": "Speakers",
+            "required": false,
+            "locked": false,
+            "type": "group",
+            "default": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "occurrence": {
+              "min": 0,
+              "max": null,
+              "sorting_label_field": "tabs.events.speakers.speaker_name",
+              "default": 1
+            },
+            "children": [
+              {
+                "name": "speaker_name",
+                "label": "Name",
+                "required": true,
+                "locked": false,
+                "type": "text",
+                "default": "James T. Kirk"
+              },
+              {
+                "name": "portrait",
+                "label": "portrait",
+                "required": false,
+                "locked": false,
+                "type": "image",
+                "resizable": true,
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                }
+              },
+              {
+                "name": "text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "default": "<p>VP of Statistical Analysis + Data Reconfiguration</p>"
+              },
+              {
+                "name": "socials",
+                "label": "Socials",
+                "occurrence": {
+                  "min": null,
+                  "max": null,
+                  "sorting_label_field": "platform",
+                  "default": 0
+                },
+                "children": [
+                  {
+                    "id": "platform",
+                    "name": "platform",
+                    "label": "Platform",
+                    "required": true,
+                    "display": "select",
+                    "choices": [
+                      [
+                        "facebook",
+                        "Facebook"
+                      ],
+                      [
+                        "twitter",
+                        "Twitter"
+                      ],
+                      [
+                        "linkedin",
+                        "LinkedIn"
+                      ],
+                      [
+                        "instagram",
+                        "Instagram"
+                      ],
+                      [
+                        "pinterest",
+                        "Pinterest"
+                      ],
+                      [
+                        "youtube",
+                        "YouTube"
+                      ],
+                      [
+                        "blog",
+                        "Blog"
+                      ],
+                      [
+                        "other",
+                        "Other"
+                      ]
+                    ],
+                    "type": "choice",
+                    "default": "facebook"
+                  },
+                  {
+                    "name": "icon",
+                    "label": "Icon",
+                    "required": false,
+                    "locked": false,
+                    "inline_help_text": "",
+                    "help_text": "",
+                    "type": "icon",
+                    "visibility": {
+                      "controlling_field": "platform",
+                      "operator": "EQUAL",
+                      "controlling_value_regex": "other"
+                    },
+                    "default": {
+                      "name": "tumblr",
+                      "unicode": "f173",
+                      "type": "REGULAR"
+                    }
+                  },
+                  {
+                    "name": "link",
+                    "label": "Link",
+                    "required": true,
+                    "supported_types": [
+                      "EXTERNAL"
+                    ],
+                    "type": "url",
+                    "default": {
+                      "type": "EXTERNAL",
+                      "href": "https://www.facebook.com"
+                    }
+                  },
+                  {
+                    "name": "aria",
+                    "label": "Link Title",
+                    "required": false,
+                    "locked": false,
+                    "validation_regex": "",
+                    "allow_new_line": false,
+                    "show_emoji_picker": false,
+                    "type": "text",
+                    "placeholder": "",
+                    "help_text": "Accessible text to let screen reader users know where the link leads.",
+                    "default": "Visit us on Facebook"
+                  }
+                ],
+                "tab": "CONTENT",
+                "type": "group",
+                "default": [
+                  {
+                    "platform": "linkedin",
+                    "link": {
+                      "href": "https://linkedin.com"
+                    },
+                    "aria": "Visit me on LinkedIn"
+                  },
+                  {
+                    "platform": "twitter",
+                    "link": {
+                      "href": "https://twitter.com"
+                    },
+                    "aria": "Visit me on Twitter"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Add CTA",
+            "id": "add_cta",
+            "name": "add_cta",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "label": "CTA",
+            "name": "cta",
+            "required": false,
+            "locked": false,
+            "visibility": {
+              "controlling_field": "add_cta",
+              "operator": "EQUAL",
+              "controlling_value_regex": true
+            },
+            "occurrence": {
+              "min": null,
+              "max": 2,
+              "sorting_label_field": null,
+              "default": 1
+            },
+            "children": [
+              {
+                "name": "color",
+                "label": "Color",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "primary",
+                    "Primary"
+                  ],
+                  [
+                    "secondary",
+                    "Secondary"
+                  ],
+                  [
+                    "tertiary",
+                    "Tertiary"
+                  ],
+                  [
+                    "text-link",
+                    "Text Link"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "text-link"
+              },
+              {
+                "name": "text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "View Event Details"
+              },
+              {
+                "name": "link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "supported_types": [
+                  "EXTERNAL",
+                  "CONTENT",
+                  "FILE",
+                  "EMAIL_ADDRESS",
+                  "BLOG"
+                ],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                  "url": {
+                    "content_id": null,
+                    "type": "EXTERNAL",
+                    "href": "https://www.example.com"
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "type": "group",
+    "default": [
+      {
+        "title": "Day One",
+        "heading": "Day One: May 14",
+        "heading_level": "h2",
+        "events": [
+          {
+            "eyebrow": [
+              "8AM-9AM",
+              "Networking Breakfast"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "8AM-10AM",
+              "Opening Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "11AM-1PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "2PM-4PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "4PM-5PM",
+              "Closing Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Day Two",
+        "heading": "Day Two: May 15",
+        "heading_level": "h2",
+        "events": [
+          {
+            "eyebrow": [
+              "8AM-9AM",
+              "Networking Breakfast"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "8AM-10AM",
+              "Opening Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "11AM-1PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "2PM-4PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "4PM-5PM",
+              "Closing Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Day Three",
+        "heading": "Day Three: May 16",
+        "heading_level": "h2",
+        "events": [
+          {
+            "eyebrow": [
+              "8AM-9AM",
+              "Networking Breakfast"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "8AM-10AM",
+              "Opening Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "11AM-1PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "2PM-4PM",
+              "Breakout Session"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "eyebrow": [
+              "4PM-5PM",
+              "Closing Keynote"
+            ],
+            "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+            "heading_level": "h3",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p>",
+            "speakers": [
+              {
+                "speaker_name": "James T. Kirk",
+                "portrait": {
+                  "src": "{{ get_asset_url('../../assets/images/speaker-portrait-small.jpg') }}",
+                  "width": 60,
+                  "height": 60,
+                  "alt": "",
+                  "loading": "eager"
+                },
+                "text": "<p>VP of Statistical Analysis + Data Reconfiguration</p>",
+                "socials": []
+              }
+            ],
+            "add_cta": true,
+            "cta": [
+              {
+                "color": "secondary",
+                "text": "View Event Details",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "tab": "STYLE",
+    "type": "group",
+    "default": {
+      "light_mode": false
+    },
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears on a light background.",
+            "help_text": "",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "styles.tabs",
+        "name": "tabs",
+        "label": "Tabs",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "visibility": {
+          "controlling_field": "orientation",
+          "controlling_value_regex": "horizontal",
+          "operator": "EQUAL"
+        },
+        "children": [
+          {
+            "id": "styles.tabs.tab_style",
+            "name": "tab_style",
+            "label": "Tab Style",
+            "required": true,
+            "locked": false,
+            "type": "choice",
+            "default": "button",
+            "choices": [
+              [
+                "button",
+                "Button"
+              ],
+              [
+                "link",
+                "Link"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

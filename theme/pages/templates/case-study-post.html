@@ -1,0 +1,60 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/case-study-post.png
+  label: "Blog Post - Case Study"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top", no_wrapper=true %}
+{% endblock %}
+
+{% block body %}
+  {% module "modifier"
+    path="../modules/Blog Content Modifier",
+    no_wrapper=true,
+    related_toggle=false
+  %}
+
+  <article class="blog-post blog-post--case-study">
+    {% global_partial path="{{ '../partials/case-study-post-hero.html' }}" %}
+    <div class="container blog-post__inner">
+      {% if !content.widgets.modifier.body.share_toggle %}
+        {% module "sharing" path="../modules/Social Sharing" %}
+      {% endif %}
+
+      <div class="blog-post__body">
+        <div class="blog-post__content">
+          {{ content.post_body }}
+        </div>
+
+        {% if !content.widgets.modifier.body.author_toggle %}
+          {% module "blog_author" path="../modules/Blog Author "%}
+        {% endif %}
+      </div>
+    </div>
+
+    {% if !content.widgets.modifier.body.cta_toggle %}
+      <div class="blog-post__cta container">
+        {% module "cta_box" path="../modules/Call to Action Box" %}
+      </div>
+    {% endif %}
+
+    {% if !content.widgets.modifier.body.related_toggle %}
+      <footer class="blog-post__footer">
+        <div class="container">
+          {% module "related_posts" path="../modules/Related Blog Posts",
+            heading={
+              "eyebrow": "You May Like These",
+              "heading": "Related Articles",
+              "add_cta": false
+            }
+          %}
+        </div>
+      </footer>
+    {% endif %}
+  </article>
+{% endblock %}

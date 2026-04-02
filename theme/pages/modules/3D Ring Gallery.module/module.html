@@ -1,0 +1,70 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+
+{%- if module.gallery_type == 'links-and-images' -%}
+  {%- set images = module.links_and_images -%}
+{%- else -%}
+  {%- set images = [] -%}
+  {%- for image in module.images -%}
+    {%- do images.append({
+      image: image
+    }) -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- call components.styles([
+  module.styles.instructions_background.color,
+  module.styles.instructions_text.color,
+  module.styles.depth,
+  module.styles.depth_mobile,
+  module.styles.height,
+  module.styles.height_mobile,
+  module.styles.width,
+  module.styles.width_mobile
+])
+-%}
+  .ring-gallery {
+    {% if module.styles.instructions_background.color %}
+      --instructions-background: {{ fields.field_color(module.styles.instructions_background) }};
+    {% endif %}
+    {% if module.styles.instructions_text.color %}
+      --instructions-text: {{ fields.field_color(module.styles.instructions_text) }};
+    {% endif %}
+    --perspective: {{ module.styles.perspective }}px;
+    --perspective-mobile: {{ module.styles.perspective_mobile }}px;
+    --depth: {{ module.styles.depth }}px;
+    --depth-mobile: {{ module.styles.depth_mobile }}px;
+    --height: {{ module.styles.height }}px;
+    --height-mobile: {{ module.styles.height_mobile }}px;
+    --total-items: {{ images|count }};
+    --gap: {{ module.styles.gap }}px;
+    --gap-mobile: {{ module.styles.gap_mobile }}px;
+    --aspect-ratio: {{ images[0].image.width }} / {{ images[0].image.height }};
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, 'ring-gallery') %}
+  <div class="ring-gallery__wrapper">
+    <ul class="ring-gallery__track" tabindex="0">
+      {%- for image in images -%}
+        <li style="--index: {{ loop.index0 - images|count / 2 }};" class="ring-gallery__slide" data-current="{{ loop.first|tojson }}">
+          {% set image_html = fields.image_field(image.image, { attrs: { draggable: false } }) %}
+          {% if image.link.url.href %}
+            {{ fields.link_field(image.link, image_html, '', { draggable: false }) }}
+          {% else %}
+            {{ image_html }}
+          {% endif %}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {% if module.strings.instructions %}
+    <p class="ring-gallery__instructions ring-gallery__instructions--mouse h5">
+      <span class="ring-gallery__arrow ring-gallery__arrow--left"></span>
+      <span>{{ module.strings.instructions }}</span>
+      <span class="ring-gallery__arrow ring-gallery__arrow--right"></span>
+    </p>
+  {% endif %}
+{% endcall %}

@@ -1,0 +1,25 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/call-to-action-box.svg",
+  "label": "CTA Box",
+  "is_available_for_new_content": true,
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/CountdownTimer.js"
+    },
+    {
+      "path": "../../../assets/js/components/ModalDialog.js"
+    }
+  ],
+  "inline_help_text": "A styled box that includes call to action text and button.",
+  "categories": [
+    "body_content",
+    "commerce",
+    "forms_and_buttons"
+  ]
+}

@@ -1,0 +1,64 @@
+@import "src/scss/mixins/responsive";
+
+.masonry-gallery {
+  $block: &;
+
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(var(--mobile-columns), minmax(0, 1fr));
+    gap: var(--gap);
+
+    @include bp(tablet-portrait) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  &__item {
+    @include bp(tablet-portrait) {
+      &:first-child {
+        grid-column: 1 / span 2;
+        grid-row: 1 / span var(--feature-spans, 2);
+
+        #{$block}--feature-right & {
+          grid-column: -3 / span 2;
+        }
+      }
+
+      &:nth-child(3n - 1) {
+        grid-column-end: span 2;
+      }
+    }
+
+    @include bp(tablet-portrait, true) {
+      &:first-child,
+      &--form {
+        grid-column: 1 / span var(--mobile-columns);
+      }
+    }
+
+    &--image {
+      img {
+        border-radius: var(--image-border-radius);
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &--video {
+      .theme-video {
+        border-radius: var(--image-border-radius);
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+
+        &__image,
+        img {
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+}

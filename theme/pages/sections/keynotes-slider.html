@@ -1,0 +1,203 @@
+<!--
+  templateType: section
+  label: Keynotes Slider
+  description: "A full width slider to display events such as keynotes."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/keynotes-slider.png
+-->
+
+{% dnd_section
+  full_width=true,
+  background_color="{{ theme.global.colors.background_medium_light.color }}",
+  padding={
+    "default": {
+      "top": 90,
+      "bottom": 90
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 60
+    }
+  },
+  margin={{ context.margin || {
+    "default": {
+      "top": 160,
+      "bottom": 160
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 90
+    }
+  } }}
+%}
+  {% dnd_module path="../modules/Showcase Slider"
+    heading={{ context.heading || {
+      "eyebrow": [
+        "Eyebrow Lorem"
+      ],
+      "heading": "Other Amazing Sessions",
+      "add_cta": true,
+      "cta": [
+        {
+          "color": "text-link",
+          "text": "View The Full Agenda",
+          "link": {
+            "url": {
+              "content_id": null,
+              "type": "EXTERNAL",
+              "href": "https://www.example.com"
+            },
+            "open_in_new_tab": false,
+            "no_follow": false
+          }
+        }
+      ]
+    } }},
+    slides=[
+      {
+        "image": {
+          "size_type" : "exact",
+          "src": "{{ get_asset_url('../../assets/images/img-session-01.jpg') }}",
+          "alt": null,
+          "width": 660,
+          "height": 400,
+          "loading": "disabled"
+        },
+        "eyebrow": [
+          "9am-10am",
+          "Opening Keynote"
+        ],
+        "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+        "heading_level": "h3",
+        "text": "<p><strong>James T. Kirk</strong><br>VP of Statistical Analysis + Data Reconfiguration</p>",
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "text-link",
+            "text": "Read More About this Session",
+            "link": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      },
+      {
+        "image": {
+          "size_type" : "exact",
+          "src": "{{ get_asset_url('../../assets/images/img-session-01.jpg') }}",
+          "alt": null,
+          "width": 660,
+          "height": 400,
+          "loading": "disabled"
+        },
+        "eyebrow": [
+          "9am-10am",
+          "Opening Keynote"
+        ],
+        "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+        "heading_level": "h3",
+        "text": "<p><strong>James T. Kirk</strong><br>VP of Statistical Analysis + Data Reconfiguration</p>",
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "text-link",
+            "text": "Read More About this Session",
+            "link": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      },
+      {
+        "image": {
+          "size_type" : "exact",
+          "src": "{{ get_asset_url('../../assets/images/img-session-01.jpg') }}",
+          "alt": null,
+          "width": 660,
+          "height": 400,
+          "loading": "disabled"
+        },
+        "eyebrow": [
+          "9am-10am",
+          "Opening Keynote"
+        ],
+        "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+        "heading_level": "h3",
+        "text": "<p><strong>James T. Kirk</strong><br>VP of Statistical Analysis + Data Reconfiguration</p>",
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "text-link",
+            "text": "Read More About this Session",
+            "link": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      },
+      {
+        "image": {
+          "size_type" : "exact",
+          "src": "{{ get_asset_url('../../assets/images/img-session-01.jpg') }}",
+          "alt": null,
+          "width": 660,
+          "height": 400,
+          "loading": "disabled"
+        },
+        "eyebrow": [
+          "9am-10am",
+          "Opening Keynote"
+        ],
+        "heading": "Session Title Lorem Ipsum Dolor Sit Amet",
+        "heading_level": "h3",
+        "text": "<p><strong>James T. Kirk</strong><br>VP of Statistical Analysis + Data Reconfiguration</p>",
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "text-link",
+            "text": "Read More About this Session",
+            "link": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      }
+    ],
+    num_to_show={{ context.num_to_show || {
+      "desktop": 2,
+      "laptop": 2,
+      "tablet": 1,
+      "mobile": 1
+    } }},
+    styles={{ context.styles || {
+      "slider": {
+        "hide_inactive_slide_text": false
+      }
+    } }},
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

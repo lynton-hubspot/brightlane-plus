@@ -1,0 +1,196 @@
+@use "sass:map";
+
+@import "~@splidejs/splide/dist/css/themes/splide-default.min";
+
+.splide {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  &__list {
+    @include unlist;
+  }
+
+  &__slide {
+    padding-left: 0;
+
+    &:focus-visible {
+      outline: 5px auto Highlight;
+      outline: 5px auto -webkit-focus-ring-color;
+    }
+  }
+
+  &__arrows {
+    order: 1;
+    display: flex;
+    align-items: center;
+    margin-left: -1 * triangle-side(13px);
+    margin-top: 30px;
+  }
+
+  &__arrow {
+    position: static;
+    opacity: 1;
+    transform: none;
+    width: auto;
+    height: 30px;
+    border: none;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+
+    svg {
+      display: none;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      display: block;
+      transition: 0.2s border-color;
+      flex-shrink: 0;
+      position: static;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 40px;
+      border-top: 2px solid var(--arrows, var(--base-color));
+    }
+
+    &::before {
+      width: triangle-side(13px);
+      height: triangle-side(13px);
+      transform: translateX(100%) rotate(-135deg);
+      flex-shrink: 0;
+      border-right: 2px solid var(--arrows, var(--base-color));
+      border-top: 2px solid var(--arrows, var(--base-color));
+    }
+
+    &--next {
+      flex-direction: row-reverse;
+
+      &::before {
+        transform: translateX(-100%) rotate(45deg);
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      &:not(:disabled) {
+        &::after,
+        &::before {
+          border-color: var(--arrows-hover, var(--base-color));
+        }
+      }
+    }
+  }
+
+  &__toggle {
+    @include un-button;
+
+    position: absolute;
+    top: 1em;
+    left: 1em;
+    width: 1.5em;
+    height: 1.5em;
+    opacity: 0.7;
+
+    @include hover-state {
+      opacity: 1;
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-block: 0.75em solid transparent;
+      border-left: 1em solid;
+      margin: auto;
+    }
+
+    &.is-active {
+      &::before {
+        width: 80%;
+        height: 100%;
+        border-block: none;
+        border-inline: 4px solid;
+      }
+    }
+
+    > span {
+      @include visually-hidden;
+    }
+  }
+
+  &__pagination {
+    $block: &;
+
+    @include unlist;
+    @include center-container;
+
+    padding-left: 0;
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+    position: static;
+
+    li {
+      padding-left: 0;
+      width: 66px;
+      margin: 0 5px;
+
+      #{$block}__page {
+        opacity: 1;;
+        width: 100%;
+        height: 10px;
+        border-radius: 0;
+        cursor: pointer;
+        position: relative;
+        background-color: transparent;
+
+        @include hover-state('&.is-active') {
+          &::after {
+            background-color: var(--pagination-active, var(--accent-color));
+            transform: scaleY(2);
+          }
+        }
+
+        &::after {
+          content: '';
+          height: 2px;
+          border-radius: 10px;
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          width: 100%;
+          margin: auto;
+          background-color: var(--pagination, var(--base-color));
+          transition: 0.2s;
+          left: 0;
+        }
+
+        &:focus-visible {
+          outline: unset;
+        }
+
+        &.is-active,
+        &.prev-active {
+          transform: none;
+
+          &::after {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

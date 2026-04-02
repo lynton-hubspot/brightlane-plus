@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.page-nav{position:relative}.page-nav__links{padding-left:0;margin:0;margin:0;padding:0}.page-nav__links>li{display:block;padding-left:0}.page-nav__links>li+li{margin-top:0}.page-nav__links>li::before{display:none}@media (min-width:768px){.page-nav__links--mobile{display:none}}@media not screen and (min-width:768px){.page-nav__links--desktop{display:none}}.page-nav__links li{display:inline-block;margin:.25em 1em}.page-nav-wrapper{position:sticky;top:calc(var(--header-height) + var(--page-nav-offset,0px));z-index:150}.hs-inline-edit .page-nav-wrapper{position:static}

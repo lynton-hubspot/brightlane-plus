@@ -1,0 +1,15 @@
+<!--
+  templateType: section
+  label: Call to Action Box
+  description: "A call to action with text and button."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/cta-box.png
+-->
+
+{% dnd_section %}
+  {% dnd_module
+    path="../modules/Call to Action Box",
+    box_type="{{ context.type }}",
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

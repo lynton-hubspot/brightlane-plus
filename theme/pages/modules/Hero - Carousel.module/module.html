@@ -1,0 +1,125 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/utility.html' as utility %}
+
+{% call components.styles([
+  module.styles.slider.pagination_color.color,
+  module.styles.slider.pagination_color_active.color,
+  module.styles.slider.active_shadow.color,
+  module.styles.slider.padding.desktop.css,
+  module.styles.slider.padding.mobile.css,
+  module.styles.boxin_styles.bg_color.color,
+  module.styles.boxin_styles.shadow.color.css,
+  module.styles.boxin_styles.shadow.offset_x,
+  module.styles.boxin_styles.shadow.offset_y,
+  module.styles.boxin_styles.border.radius,
+  (module.styles.boxin_styles.border.style.css && module.styles.boxin_styles.border.style.css is not string_containing "border: ;")
+]) %}
+  .hero-carousel {
+    {{ fields.variable(module.styles.slider.pagination_color.color, fields.field_color(module.styles.slider.pagination_color), 'pagination') }}
+    {{ fields.variable(module.styles.slider.pagination_color_active.color, fields.field_color(module.styles.slider.pagination_color_active), 'pagination-active') }}
+    {{ fields.borders(module.styles.boxin_styles.border.style, "boxin-border", radius = module.styles.boxin_styles.border.radius) }}
+    {{ fields.background(module.styles.boxin_styles, "color") }}
+    {{ fields.shadow(module.styles.boxin_styles.shadow, "boxin-shadow") }}
+  }
+
+  .hero-carousel__slide.module-wrapper {
+    {{ fields.padding(module.styles.slider.padding.desktop, "desktop") }}
+    {{ fields.padding(module.styles.slider.padding.mobile, "mobile") }}
+  }
+{% endcall %}
+
+{% if module.styles.slider.type == "rewind" %}
+  {% set slide_type = "slide" %}
+{% else %}
+  {% set slide_type = module.styles.slider.type %}
+{% endif %}
+{% set data = {
+  type: slide_type,
+  rewind: true if module.styles.slider.type == "rewind" else false,
+  pagination: true,
+  arrows: false,
+  perPage: 1,
+  perMove: 1,
+  autoplay: module.styles.slider.autoplay_speed > 0,
+  interval: module.styles.slider.autoplay_speed|default(0) * 1000,
+  i18n: {
+    prev: module.strings.prev,
+    first: module.strings.first,
+    next: module.strings.next,
+    last: module.strings.last,
+    pageX: module.strings.pagex,
+    play: module.strings.play,
+    pause: module.strings.pause
+  }
+} %}
+
+{% set module_settings = [
+  {
+    "class": "hero-carousel",
+    "setting": true
+  },
+  {
+    "class": "hero-carousel--boxin",
+    "setting": module.styles.boxin
+  }
+] %}
+
+{% call modules.module_wrapper(module, utility.set_classes(module_settings)) %}
+  {% call modules.splide(data) %}
+    {% for slide in module.slides %}
+      {%- set slide_settings = [
+        {
+          "class": "hero-carousel__slide",
+          "setting": true
+        },
+        {
+          "class": "module-wrapper module-wrapper--light",
+          "setting": slide.styles.light_mode
+        },
+        {
+          "class": "scanline-background",
+          "setting": slide.styles.scanlines
+        },
+        {
+          "class": "has-background-base-layer",
+          "setting": slide.styles.background_base.src
+        },
+        {
+          "class": "has-background-base-layer--blurred",
+          "setting": slide.styles.background_base.src and slide.styles.blur_background_base
+        },
+        {
+          "class": "text--" ~ slide.styles.alignment,
+          "setting": slide.styles.alignment
+        }
+      ]
+    -%}
+      <div class="hero-carousel__slide module-wrapper splide__slide {{ utility.set_classes(slide_settings) }}"
+        style="
+          {% if slide.styles.background_base.src %}
+            --background-base: url('{{ slide.styles.background_base.src }}');
+          {% endif %}
+          {% if slide.styles.bg_image.src %}
+            --background-image: url('{{ slide.styles.bg_image.src }}');
+          {% endif %}
+          {% if slide.styles.bg_image_mobile.src %}
+            --background-image-mobile: url('{{ slide.styles.bg_image_mobile.src }}');
+          {% endif %}
+          {% if slide.styles.background_color.css %}
+            background-color: {{ slide.styles.background_color.css }};
+          {% endif %}
+          {% if slide.styles.background_overlay.css %}
+            --background-overlay: {{ slide.styles.background_overlay.css }};
+          {% endif %}
+        "
+      >
+        <div class="module-wrapper__background"></div>
+        <div class="module-wrapper__inner">
+          {{ modules.theme_text(slide.text, module.styles.text) }}
+        </div>
+      </div>
+    {% endfor %}
+  {% endcall %}
+{% endcall %}

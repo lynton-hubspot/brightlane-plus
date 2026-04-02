@@ -1,0 +1,16 @@
+<!--
+  templateType: section
+  label: Social Sharing
+  description: "A set of social media share links, defaulting to the current page."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/social-sharing.png
+-->
+
+{% dnd_section
+  padding={
+    top: 20,
+    bottom: 20
+  }
+%}
+{% dnd_module path="../modules/Social Sharing", section_id="{{ context.section_id || null }}" %}{% end_dnd_module %}
+{% end_dnd_section %}

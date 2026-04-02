@@ -1,0 +1,81 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/utility.html' as utility %}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "theme-text-and-image-wrapper",
+    "setting": true
+  },
+  {
+    "class": "placement--"~module.layout.placement,
+    "setting": module.layout.placement
+  },
+  {
+    "class": "placement-mobile--"~module.layout.mobile_placement,
+    "setting": module.layout.mobile_placement
+  },
+  {
+    "class": "vertical-align--"~module.layout.vertical_alignment,
+    "setting": module.layout.vertical_alignment
+  },
+  {
+    "class": "has-arrow",
+    "setting": module.layout.down_arrow_anchor
+  },
+  {
+    "class": "has-back",
+    "setting": module.text.back_link.url.href and module.text.back_link_text
+  },
+  {
+    "class": "has-text",
+    "setting": module.text.text
+  }
+]) %}
+
+{% set arrow %}
+  {% if module.layout.down_arrow_anchor %}
+    <a href="#{{ module.layout.down_arrow_anchor }}" class="hero__down-arrow">
+      <span class="screen-reader-text">{{ module.layout.down_arrow_text }}</span>
+    </a>
+  {% endif %}
+{% endset %}
+
+{% do module.text.update({
+  slots: {}
+}) %}
+{% if arrow|trim %}
+  {% do module.text.slots.update({
+    after: arrow
+  }) %}
+{% endif %}
+
+{%- call components.styles([
+  module.styles.module.down_arrow_color.color
+]) -%}
+  .hero {
+    {{ fields.variable(module.styles.module.down_arrow_color.color, fields.field_color(module.styles.module.down_arrow_color), 'down-arrow-color') }}
+  }
+{% endcall %}
+
+{% call modules.module_wrapper(module, "hero") %}
+  <div class="row-fluid {{ classes }}">
+    {% set media_animation = "animate animate--fade-"~module.styles.media.animation if (module.styles.media.animation && module.styles.media.animation != 'none') %}
+
+    <div class="hero__media hero__media--{{ module.media.type }} widget-span span6">
+      {{ modules.media(module.media, animation = media_animation) }}
+    </div>
+
+    {% set has_video = module.media.type == 'video' %}
+    <div class="hero__text widget-span span6">
+      {% if module.text.back_link.url.href and module.text.back_link_text %}
+        {% set link = fields.link_field(module.text.back_link, module.text.back_link_text, 'hero__back eyebrow') %}
+        {% do module.text.slots.update({
+          before_heading: link
+        }) %}
+      {% endif %}
+      {{ modules.theme_text(module.text, module.styles.text, has_video = has_video) }}
+    </div>
+  </div>
+{% endcall %}

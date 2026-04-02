@@ -1,0 +1,12 @@
+<!--
+  templateType: section
+  label: Timeline
+  description: "An animated list of events."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/timeline.png
+-->
+
+{% dnd_section %}
+  {% dnd_module path="../modules/Timeline", section_id="{{ context.section_id || null }}" %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

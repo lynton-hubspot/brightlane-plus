@@ -1,0 +1,39 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/utility.html' as utility %}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "featured-speaker",
+    "setting": true
+  },
+  {
+    "class": "placement--"~module.layout.placement,
+    "setting": module.layout.placement
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  <div class="theme-image widget-span span6 featured-speaker__image">
+    {{ fields.image_field(module.image.image, args={animation: module.styles.image.animation}) }}
+  </div>
+
+  {% if module.text.speaker_name or module.text.speaker_title %}
+    {% set heading_level = "h" ~ (module.text.heading_level|replace("h", "")|int + 1) %}
+    {% set speaker_name %}
+      <div class="featured-speaker__name">
+        {% if module.text.speaker_name %}<{{ heading_level }}>{{ module.text.speaker_name }}</{{ heading_level }}>{% endif %}
+        {% if module.text.speaker_title %}<p class="card-tag">{{ module.text.speaker_title }}</p>{% endif %}
+      </div>
+    {% endset %}
+
+    {% do module.text.update({
+      slots: {
+        after_heading: speaker_name
+      }
+    }) %}
+  {% endif %}
+
+
+  {{ modules.theme_text(module.text, module.styles.text, "widget-span span6") }}
+{% endcall %}

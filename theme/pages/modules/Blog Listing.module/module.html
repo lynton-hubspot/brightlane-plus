@@ -1,0 +1,132 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/fields.html' as fields %}
+
+{% set style = module.styles.resource.style %}
+{%- call components.styles([
+  style == 'large-card' and module.styles.resource.background_color.color,
+  module.styles.resource.radius,
+  style == 'thumbnail'
+]) -%}
+  .thumbnail-link {
+    {% if module.styles.resource.background_color.color %}
+      --thumbnail-link-background: {{ fields.field_color(module.styles.resource.background_color) }};
+    {% endif %}
+    {% if module.styles.resource.radius %}
+      --thumbnail-link-radius: {{ module.styles.resource.radius }}px;
+    {% endif %}
+    {% if style == 'thumbnail' %}
+      --thumbnail-aspect-ratio: {{ module.styles.resource.image_aspect_ratio }};
+    {% endif %}
+  }
+  {% if style == 'thumbnail' %}
+    .thumbnail-links-wrapper__items {
+      --items-per-row: {{ module.styles.resource.items_per_row }};
+
+      {% if module.styles.resource.gap is defined %}
+        --gap: {{ module.styles.resource.gap }}px;
+      {% endif %}
+    }
+
+    @media not screen and (min-width: 1024px) {
+      .thumbnail-links-wrapper__items {
+        --items-per-row: {{ module.styles.resource.items_per_row_tablet }};
+      }
+    }
+  {% endif %}
+{%- endcall -%}
+
+{% set resources = [] %}
+{% set filters = [] %}
+
+{% for content in contents %}
+  {% set resource = {} %}
+
+  {% set thumbnail_width = 600 if style == 'large-card' else 460 %}
+  {% set thumbnail_height = (content.featured_image.height / content.featured_image.width) * thumbnail_width %}
+  {% set thumbnail_url = resize_image_url(content.featured_image, thumbnail_width) %}
+  {% set publish_date_localized = content.publish_date_localized %}
+  {% set time = content.post_body|wordcount|divide(300)|round %}
+  {% set read_time = module.strings.read_time|replace('%s', time) %}
+  {% set post_summary = content.post_summary|striptags %}
+  {% if module.truncate_summary > 0 %}
+    {% set post_summary = post_summary|truncate(module.truncate_summary) %}
+  {% endif %}
+
+  {% do resource.update({
+    image: {
+      url: thumbnail_url,
+      width: thumbnail_width|round,
+      height: thumbnail_height|round
+    },
+    name: content.name,
+    url: content.absolute_url,
+    publish_date: content.publish_date,
+    publish_date_localized: publish_date_localized,
+    tags: [],
+    description: post_summary if group.show_summary_in_listing and module.show_summary,
+    read_time: read_time,
+    author: content.blog_post_author.display_name,
+  }) %}
+
+  {% for tag in content.topic_list %}
+    {% do resource.tags.append({name: tag.name}) %}
+  {% endfor %}
+
+  {% do resources.append(resource) %}
+{% endfor %}
+
+{% if module.filter_tags.include_tag_filter %}
+  {% set filter = {} %}
+  {% set options = [] %}
+
+  {% if module.filter_tags.picklist|length > 0 %}
+    {% for tag in contents_topics %}
+      {% if tag.slug is within module.filter_tags.picklist %}
+        {% do options.append({name: tag.name}) %}
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    {% for tag in contents_topics %}
+      {% do options.append({name: tag.name}) %}
+    {% endfor %}
+  {% endif %}
+
+  {% do filters.append({
+    id: filter.id,
+    name: "tags",
+    label: module.filter_tags.filter_label,
+    type: "MULTISELECT",
+    options: options,
+    display_in_thumbnail: true
+  }) -%}
+{% endif %}
+
+<div id="resource-listing"></div>
+
+{% if module.styles.resource.use_masonry_layout %}
+  <script src="{{ get_asset_url('../../../assets/vendor/macy.js') }}"></script>
+{% endif %}
+
+<script>
+  window.resourceListingMixins = {
+    data: function () {
+      return {
+        resources: {{ resources|tojson }},
+        filters: {{ filters|tojson }},
+        showTags: {{ module.show_tags|tojson }},
+        showAuthor: {{ module.show_author|tojson }},
+        showDate: {{ module.show_date|tojson }},
+        showReadTime: {{ module.show_read_time|tojson }},
+        showReadMore: {{ module.show_read_more|tojson }},
+        tagLimit: {{ module.tag_limit|tojson }},
+        hideFilters: {{ true if tag else false }},
+        perPage: {{ module.items_per_page|tojson }},
+        strings: {{ module.strings|tojson }},
+        dropdowns: {{ module.filter_tags.dropdown_filters|tojson }},
+        multiselect: {{ module.filter_tags.multiselect_filters|tojson }},
+        dropdownIcon: {{ components.inline_svg('chevron-down')|tojson }},
+        styles: {{ module.styles|tojson }}
+      };
+    }
+  };
+</script>

@@ -1,0 +1,125 @@
+@use "sass:map";
+
+@import "src/scss/variables/misc-variables";
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.hero-blog-post {
+  $block: &;
+
+  &__content,
+  &__media {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__content {
+    max-width: 900px;
+
+    h1 {
+      margin-bottom: 0.5em;
+      font-size: var(--h1-size);
+    }
+  }
+
+  &__media {
+    max-width: 1000px;
+    margin-top: 3rem;
+    position: relative;
+    border-radius: var(--boxin-radius);
+
+    &::after {
+      content: '';
+      z-index: map.get($layers, behind);
+      background-image: var(--featured-image-shadow-image, var(--boxin-shadow-image));
+      background-color: var(--featured-image-shadow-color, var(--boxin-shadow-color));
+      border-radius: var(--featured-image-border-radius, var(--boxin-radius));
+      position: absolute;
+      top: var(--featured-image-shadow-offset-y, var(--boxin-shadow-offset-y));
+      left: var(--featured-image-shadow-offset-x, var(--boxin-shadow-offset-x));
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: var(--featured-image-border-radius, var(--boxin-radius));
+    }
+  }
+
+  &__back {
+    color: var(--base-color);
+
+    &::before {
+      content: "\2039";
+      margin-right: 3px;
+    }
+  }
+
+  &.scanline-background {
+    &::before {
+      @include bp(tablet-portrait) {
+        --offset: 125px;
+
+        left: calc(-1 * var(--offset));
+        width: calc(100% + var(--offset) * 2);
+      }
+    }
+  }
+
+  &--boxin {
+    position: relative;
+    border-radius: var(--featured-image-border-radius, var(--boxin-radius));
+
+    &::after {
+      content: '';
+      z-index: map.get($layers, behind);
+      background-image: var(--featured-image-shadow-image, var(--boxin-shadow-image));
+      background-color: var(--featured-image-shadow-color, var(--boxin-shadow-color));
+      border-radius: var(--featured-image-border-radius, var(--boxin-radius));
+      position: absolute;
+      top: var(--featured-image-shadow-offset-y, var(--boxin-shadow-offset-y));
+      left: var(--featured-image-shadow-offset-x, var(--boxin-shadow-offset-x));
+      width: 100%;
+      height: 100%;
+    }
+
+    .module-wrapper__background {
+      background-position: center;
+      background-size: cover;
+      border-radius: var(--featured-image-border-radius, var(--boxin-radius));
+      background-color: var(--boxin-bg);
+    }
+
+    &::before {
+      @include stick;
+
+      content: '';
+      border-radius: var(--featured-image-border-radius, var(--boxin-radius));
+      background-color: rgba(var(--background-color-rgb), var(--boxin-overlay-opacity));
+    }
+
+    &.scanline-background {
+      &::before {
+        --offset: 0px;
+
+        background-image: repeating-linear-gradient(to bottom, var(--background-color), var(--background-color) 1px, transparent 1px, transparent 5px);
+        mask-image: none;
+      }
+    }
+
+    &.module-wrapper--light {
+      &::before {
+        background-color: rgba(var(--light-bg-rgb), var(--boxin-overlay-opacity));
+      }
+
+      &.scanline-background {
+        &::before {
+          background-image: repeating-linear-gradient(to bottom, var(--light-bg), var(--light-bg) 1px, transparent 1px, transparent 5px);
+        }
+      }
+    }
+  }
+}

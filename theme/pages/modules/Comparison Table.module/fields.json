@@ -1,0 +1,789 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "Eyebrow Lorem"
+        ],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 1
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Get Your Front Row Seat"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio.\nQuisque volutpat mattis eros. Nullam malesuada erat ut turpis."
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "id": "columns",
+    "name": "columns",
+    "label": "Columns",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "default": [
+      {
+        "column_label": "Virtual Access",
+        "footer": "$199"
+      },
+      {
+        "column_label": "All Access",
+        "footer": "$399",
+        "highlight_column": true,
+        "scratch_footer": true,
+        "footer_callout_text": "Early Bird Discount: $199",
+        "footer_callout_link": {
+          "url": {
+            "href": "https://www.example.com",
+            "type": "EXTERNAL"
+          }
+        }
+      },
+      {
+        "column_label": "VIP Access",
+        "footer": "$599"
+      }
+    ],
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "columns.column_label",
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "columns.column_label",
+        "name": "column_label",
+        "label": "Label",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "All Access"
+      },
+      {
+        "id": "columns.footer",
+        "name": "footer",
+        "label": "Footer",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "$199"
+      },
+      {
+        "id": "columns.highlight_column",
+        "name": "highlight_column",
+        "label": "Highlight Column",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "id": "columns.scratch_footer",
+        "name": "scratch_footer",
+        "label": "Scratch out footer text?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": false,
+        "visibility": {
+          "controlling_field": "columns.footer",
+          "operator": "EMPTY"
+        }
+      },
+      {
+        "id": "columns.footer_callout_text",
+        "name": "footer_callout_text",
+        "label": "Footer Callout Text",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "columns.footer_callout_link",
+        "name": "footer_callout_link",
+        "label": "Footer Callout Link",
+        "required": false,
+        "locked": false,
+        "type": "link",
+        "default": {
+          "url": {
+            "href": "https://www.example.com",
+            "type": "EXTERNAL"
+          }
+        },
+        "visibility": {
+          "controlling_field": "columns.footer_callout_text",
+          "operator": "NOT_EMPTY"
+        }
+      },
+      {
+        "id": "columns.footer_callout_background_color",
+        "name": "footer_callout_background_color",
+        "label": "Footer Callout Background Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "visibility": {
+          "controlling_field": "columns.footer_callout_text",
+          "operator": "NOT_EMPTY"
+        }
+      },
+      {
+        "id": "columns.footer_callout_text_color",
+        "name": "footer_callout_text_color",
+        "label": "Footer Callout Text Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "visibility": {
+          "controlling_field": "columns.footer_callout_text",
+          "operator": "NOT_EMPTY"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rows",
+    "name": "rows",
+    "label": "Rows",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "default": [
+      {
+        "row_label": "Lorem ipsum dolor sit amet consectetuer",
+        "columns": [
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          }
+        ]
+      },
+      {
+        "row_label": "Donec odio quisque volutpat mattist diam",
+        "columns": [
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          }
+        ]
+      },
+      {
+        "row_label": "Nullam malesuada erat ut turpist malesuada",
+        "columns": [
+          {
+            "column_type": null
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          }
+        ]
+      },
+      {
+        "row_label": "Donec odio quisque volutpat mattist odio",
+        "columns": [
+          {
+            "column_type": null
+          },
+          {
+            "column_type": null
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          }
+        ]
+      },
+      {
+        "row_label": "Quisque volutpat mattis eros nullam erat",
+        "columns": [
+          {
+            "column_type": null
+          },
+          {
+            "column_type": null
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          }
+        ]
+      }
+    ],
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "rows.row_label",
+      "default": 5
+    },
+    "children": [
+      {
+        "id": "rows.row_label",
+        "name": "row_label",
+        "label": "Label",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "rows.columns",
+        "name": "columns",
+        "label": "Columns",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "default": [
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "column_type": "image",
+            "image": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          }
+        ],
+        "occurrence": {
+          "min": 1,
+          "max": null,
+          "sorting_label_field": "rows.columns.column_type",
+          "default": 3
+        },
+        "children": [
+          {
+            "id": "rows.columns.column_type",
+            "name": "column_type",
+            "label": "Type",
+            "required": false,
+            "locked": false,
+            "type": "choice",
+            "default": "image",
+            "choices": [
+              [
+                "fontawesome",
+                "FontAwesome Icon"
+              ],
+              [
+                "image",
+                "Image"
+              ],
+              [
+                "text",
+                "Text"
+              ]
+            ]
+          },
+          {
+            "id": "rows.columns.icon",
+            "name": "icon",
+            "label": "Icon",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "icon",
+            "visibility": {
+              "controlling_field": "rows.columns.column_type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "fontawesome"
+            },
+            "default": {}
+          },
+          {
+            "id": "icon_aria_text",
+            "name": "icon_aria_text",
+            "label": "Icon ARIA Text",
+            "required": true,
+            "locked": false,
+            "type": "text",
+            "visibility": {
+              "controlling_field": "rows.columns.column_type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "fontawesome"
+            },
+            "default": "Included",
+            "inline_help_text": "This visually-hidden text should convey the same information as the icon. For example, for a checkmark icon, you might want the text to be something like \"Included\"."
+          },
+          {
+            "name": "icon_color",
+            "label": "Icon Color",
+            "required": false,
+            "locked": false,
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "controlling_field": "rows.columns.column_type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "fontawesome"
+            }
+          },
+          {
+            "name": "icon_height",
+            "label": "Icon Height",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "visibility": {
+              "controlling_field": "rows.columns.column_type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "fontawesome"
+            }
+          },
+          {
+            "id": "rows.columns.image",
+            "name": "image",
+            "label": "Bullet Image",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "responsive": false,
+            "resizable": true,
+            "show_loading" : false,
+            "type": "image",
+            "visibility": {
+              "controlling_field": "rows.columns.column_type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "image"
+            },
+            "inline_help_text": "Ensure that the alt text of this image conveys the same information as the image itself. For example, for an image of a checkmark, you might want it to be something like \"Included\".",
+            "default": {
+              "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+              "alt": "Included",
+              "loading": "disabled",
+              "width": 25,
+              "height": 25
+            }
+          },
+          {
+            "id": "rows.columns.text",
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "type": "richtext",
+            "default": "<p>Lorem Ipsum</p>",
+            "visibility": {
+              "controlling_field": "rows.columns.column_type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "text"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "first_column_label",
+        "name": "first_column_label",
+        "label": "First Column Label ARIA Text",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Features"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears against a light background.",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "table",
+        "name": "table",
+        "label": "Table",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "id": "highlight_column_color",
+            "name": "highlight_column_color",
+            "label": "Highlight Column Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            },
+            "inherited_value": {
+              "default_value_path": "theme.global.colors.background_medium_light"
+            }
+          },
+          {
+            "id": "highlight_border_radius",
+            "name": "highlight_border_radius",
+            "label": "Highlight Border Radius",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 0,
+            "suffix": "px",
+            "inherited_value": {
+              "default_value_path": "theme.global.borders.radius"
+            }
+          },
+          {
+            "name": "row_border_style",
+            "label": "Row Border Style",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "border",
+            "allow_custom_border_sides": true,
+            "default": {
+              "top": null,
+              "right": null,
+              "bottom": {
+                "width": { "value": 1, "units": "px" },
+                "opacity": 20,
+                "style": "solid",
+                "color": "#ffffff"
+              },
+              "left": null
+            }
+          },
+          {
+            "id": "scratch_through_image",
+            "name": "scratch_through_image",
+            "label": "Scratch Through Image",
+            "required": true,
+            "locked": false,
+            "type": "image",
+            "default": {
+              "width": 94,
+              "height": 14,
+              "alt": "",
+              "src": "{{ get_asset_url('../../assets/images/scratch-through.svg') }}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "icons",
+        "label": "Icons",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "icon_color",
+            "label": "Icon Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "Only applicable to FontAwesome icons.",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.global.colors.accent"
+            }
+          },
+          {
+            "name": "icon_height",
+            "label": "Icon Height",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 10,
+            "suffix": "px"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

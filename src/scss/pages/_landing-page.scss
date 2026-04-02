@@ -1,0 +1,11 @@
+.landing-page-template {
+  padding-top: 0;
+}
+
+.hero-section--landing {
+  p {
+    + h1 {
+      margin-top: -1rem;
+    }
+  }
+}

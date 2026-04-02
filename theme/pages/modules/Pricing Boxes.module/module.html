@@ -1,0 +1,59 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{% call components.styles([module.styles.box.glow_on_hover, module.styles.box.bg_color.color, module.styles.box.borders.style.css, module.styles.box.borders.radius]) %}
+  .pricing-boxes {
+    --box-hover: {{ 'var(--glow)' if module.styles.box.glow_on_hover else 'none' }};
+    {{ fields.variable(module.styles.box.bg_color.color, fields.field_color(module.styles.box.bg_color), "pricing-bg-color") }}
+    {{ fields.borders(module.styles.box.borders.style, "pricing-borders", radius = module.styles.box.borders.radius, radius_variable = "radius") }}
+
+    {{ fields.borders(module.styles.box.featured.borders.style, "pricing-featured-borders") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "pricing-boxes") %}
+  {% for row in module.boxes|slice(module.columns_per_row) %}
+    <div class="row-fluid">
+      {% for box in row %}
+        <div class="pricing-box widget-span span{{ 12 // module.columns_per_row }}">
+
+          {% call modules.theme_text(box, module.styles.text, "pricing-box__main", custom_text=true) %}
+            {% if box.price %}
+              <div class="pricing-box__price h2">
+                <p class="pricing-box__price-wrapper">
+                  {% if box.symbol_placement == "before" %}
+                    <span class="pricing-box__price-symbol">{{ box.symbol }}</span>
+                  {% endif %}
+
+                  <span class="pricing-box__price-num">{{ box.price }}</span>
+
+                  {% if box.symbol_placement == "after" %}
+                    <span class="pricing-box__price-symbol">{{ box.symbol }}</span>
+                  {% endif %}
+                </p>
+                <p class="pricing-box__price-time">{{ box.time }}</p>
+              </div>
+            {% endif %}
+
+            {% if box.heading || box.text %}
+              <div class="pricing-box__heading">
+                {% if box.heading %}
+                  <h3>{{ box.heading }}</h3>
+                {% endif %}
+
+                {{ box.text }}
+              </div>
+            {% endif %}
+          {% endcall %}
+
+          {% if box.additional_info %}
+            {% call modules.theme_text(box.additional_info, module.styles.text, "pricing-box__footer", custom_text=true, ctas=false) %}
+              {{ box.additional_info }}
+            {% endcall %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endcall %}

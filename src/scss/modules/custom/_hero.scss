@@ -1,0 +1,35 @@
+@use "sass:map";
+
+.hero {
+  .container {
+    @include bp(tablet) {
+      display: flex;
+    }
+  }
+}
+
+.hero-scanline {
+  position: relative;
+
+  &::before,
+  &::after {
+    @include stick;
+
+    content: '';
+  }
+
+  &::before {
+    backdrop-filter: blur(50px) brightness(66%);
+    z-index: map.get($layers, base);
+  }
+
+  &::after {
+    z-index: map.get($layers, middle);
+    background-image: repeating-linear-gradient(to bottom, var(--background-color), var(--background-color) 1px, transparent 1px, transparent 5px);
+  }
+
+  > .row-fluid {
+    position: relative;
+    z-index: map.get($layers, top);
+  }
+}

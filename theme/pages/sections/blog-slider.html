@@ -1,0 +1,41 @@
+<!--
+  templateType: section
+  label: Blog Slider
+  description: "A full width slider to showcase blog posts."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/blog-slider.png
+-->
+
+{% dnd_section
+  full_width=true,
+  background_color="{{ context.bg_color or theme.global.colors.background_medium_light.color }}",
+  padding={{ context.padding || {
+    "default": {
+      "top": 90,
+      "bottom": 90
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 60
+    }
+  } }},
+  margin={{ context.margin || {
+    "default": {
+      "top": 160,
+      "bottom": 160
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 90
+    }
+  } }}
+%}
+  {% dnd_module path="../modules/Blog Slider"
+    heading={{ context.heading || null }},
+    slides={{ context.slides || null }},
+    strings={{ context.strings || null }},
+    num_to_show={{ context.num_to_show || null }},
+    styles={{ context.styles || null }},
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

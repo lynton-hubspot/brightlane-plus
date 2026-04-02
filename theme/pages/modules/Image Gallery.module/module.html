@@ -1,0 +1,62 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{%- call components.styles([
+  module.styles.gallery.bg_color.color,
+  module.styles.gallery.pagination.color,
+  module.styles.gallery.pagination_active.color,
+  module.styles.gallery.slide_max_width,
+  module.styles.gallery.slide_image_height,
+  module.styles.gallery.slide_image_height_active,
+  module.styles.gallery.slide_image_height_mobile
+]) -%}
+  .image-gallery {
+    {{ fields.variable( module.styles.gallery.slide_max_width,  module.styles.gallery.slide_max_width ~ 'px', "slide-max-width") }}
+    {{ fields.variable( module.styles.gallery.slide_image_height,  module.styles.gallery.slide_image_height ~ 'px', "slide-image-height") }}
+    {{ fields.variable( module.styles.gallery.slide_image_height_active,  module.styles.gallery.slide_image_height_active ~ 'px', "slide-image-height-active") }}
+  }
+
+  @media not screen and (min-width: 768px) {
+    .image-gallery {
+      {{ fields.variable( module.styles.gallery.slide_image_height_mobile,  module.styles.gallery.slide_image_height_mobile ~ 'px', "slide-image-height") }}
+      {{ fields.variable( module.styles.gallery.slide_image_height_mobile,  module.styles.gallery.slide_image_height_mobile ~ 'px', "slide-image-height-active") }}
+    }
+  }
+
+  .image-gallery .splide {
+    {{ fields.variable(module.styles.gallery.pagination.color, fields.field_color(module.styles.gallery.pagination), "pagination") }}
+    {{ fields.variable(module.styles.gallery.pagination_active.color, fields.field_color(module.styles.gallery.pagination_active), "pagination-active") }}
+  }
+{%- endcall -%}
+
+{% set data = {
+    type: "loop",
+    perPage: 1,
+    perMove: 1,
+    arrows: false,
+    pagination: true
+  }
+%}
+
+{% call modules.module_wrapper(module, "image-gallery") %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading heading--small") }}
+
+  {% set dark = "module-wrapper--light" if module.styles.gallery.light_mode %}
+
+  {% call modules.splide(data, dark) %}
+    {% for slide in module.slides %}
+      <div class="splide__slide">
+        <div class="image-gallery__slide">
+          <div class="image-gallery__image">
+            {{ fields.image_field(slide.image) }}
+          </div>
+
+          {% if slide.text or slide.heading or slide.eyebrow|count > 0 or slide.add_cta %}
+            {{ modules.theme_text(slide, {}, "image-gallery__caption") }}
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% endcall %}
+{% endcall %}

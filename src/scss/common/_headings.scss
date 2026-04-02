@@ -1,0 +1,145 @@
+@include heading-elements {
+  margin-top: 0;
+  margin-bottom: 0;
+
+  * + * {
+    margin-top: 0.25em;
+  }
+
+  * + & {
+    margin-top: 0.5em;
+  }
+
+  & + & {
+    margin-top: 0;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  em {
+    @include eyebrow;
+
+    display: block;
+    font-style: normal;
+  }
+}
+
+$i: 1;
+
+@each $level in h1, h2, h3, h4, h5, h6 {
+  #{$level},
+  .#{$level} {
+    @include font($level);
+  }
+}
+
+.cta-box {
+  h1,
+  .h1,
+  h2,
+  .h2 {
+    @include font(cta-headline);
+  }
+}
+
+.eyebrow,
+.card-tag {
+  &__part {
+    display: inline-block;
+
+    &:not(:last-child) {
+      &::after {
+        content: '•';
+        color: var(--eyebrow-accent-color);
+        margin: 0 0.5ex;
+      }
+    }
+
+    a {
+      &:not(:focus-visible):not(:hover) {
+        color: inherit;
+      }
+    }
+  }
+}
+
+.eyebrow {
+  display: flex;
+  font: var(--eyebrow-font);
+  text-transform: var(--eyebrow-transform);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  color: var(--eyebrow-color);
+  margin-bottom: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+
+  @include bp(tablet-landscape, true) {
+    display: block;
+    font-size: var(--eyebrow-mobile-size);
+    line-height: var(--subheadline-mobile-line-height);
+  }
+
+  .text--center & {
+    justify-content: center;
+  }
+
+  .text--right & {
+    justify-content: flex-end;
+  }
+
+  + h1,
+  + h2,
+  + h3,
+  + h4,
+  + h5,
+  + h6 {
+    margin-top: 0.125em;
+  }
+
+  &__part {
+    @include bp(tablet-portrait, true) {
+      display: block;
+    }
+
+    &:not(:last-child) {
+      @include bp(tablet-portrait, true) {
+        &::after {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.body-wrapper {
+  .subheading {
+    font: var(--subheadline-font);
+    text-transform: var(--subheadline-transform);
+    letter-spacing: var(--subheadline-letter-spacing);
+    color: var(--subheadline-color);
+    margin-top: 1.5rem;
+
+    @include bp(tablet-landscape, true) {
+      font-size: var(--subheadline-mobile-size);
+      line-height: var(--subheadline-mobile-line-height);
+    }
+
+    p {
+      + ol,
+      + ul {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.heading {
+  margin-bottom: 3rem;
+
+  &--small {
+    margin-bottom: 2rem;
+  }
+}

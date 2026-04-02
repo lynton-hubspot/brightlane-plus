@@ -1,0 +1,26 @@
+<!--
+  templateType: section
+  label: Hero - Feature
+  description: "A full-width hero."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-feature.png
+-->
+
+{% dnd_section full_width=true %}
+  {% dnd_module path="../modules/Hero - Feature"
+    text={
+      "cta": [
+        {
+          "color": "primary",
+          "text": "Buy Tickets",
+          "link": {
+            "url": {
+              "href": "https://www.example.com"
+            }
+          }
+        }
+      ]
+    },
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "id": "timer",
+    "name": "timer",
+    "label": "Timer",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "target_time",
+        "name": "target_time",
+        "label": "Target Time",
+        "required": true,
+        "locked": false,
+        "type": "datetime",
+        "default": 1747224000000
+      },
+      {
+        "id": "smallest_unit",
+        "name": "smallest_unit",
+        "label": "Smallest Unit",
+        "required": true,
+        "locked": false,
+        "type": "choice",
+        "default": "minutes",
+        "choices": [
+          [
+            "days",
+            "Days"
+          ],
+          [
+            "hours",
+            "Hours"
+          ],
+          [
+            "minutes",
+            "Minutes"
+          ],
+          [
+            "seconds",
+            "Seconds"
+          ]
+        ]
+      },
+      {
+        "id": "complete_action",
+        "name": "complete_action",
+        "label": "Complete Action",
+        "required": true,
+        "locked": false,
+        "type": "choice",
+        "default": "none",
+        "inline_help_text": "Choose an action to occur when the countdown finishes. These actions will also occur when a user visits this page after your target time.",
+        "choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "redirect",
+            "Redirect"
+          ],
+          [
+            "text",
+            "Display Text"
+          ]
+        ]
+      },
+      {
+        "id": "redirect",
+        "name": "redirect",
+        "label": "Redirect",
+        "required": false,
+        "locked": false,
+        "type": "url",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "BLOG"
+        ],
+        "default": {
+          "type": "EXTERNAL",
+          "href": "https://www.example.com"
+        },
+        "visibility": {
+          "controlling_field": "complete_action",
+          "controlling_value_regex": "redirect",
+          "operator": "EQUAL"
+        },
+        "inline_help_text": "At the end of the countdown, the user will be redirected to this address."
+      },
+      {
+        "id": "complete_text",
+        "name": "complete_text",
+        "label": "Complete Text",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "visibility": {
+          "controlling_field": "complete_action",
+          "controlling_value_regex": "text",
+          "operator": "EQUAL"
+        },
+        "inline_help_text": "This text will display above the main heading at the end of the countdown.",
+        "default": "<p>Lorem ipsum dolor sit amet!</p>"
+      },
+      {
+        "id": "hide_empty_units",
+        "name": "hide_empty_units",
+        "label": "Hide Empty Units?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": false,
+        "help_text": "Check this if you want empty units to be removed from display (eg, after there is less than 1 day remaining, the \"days\" column will disappear instead of displaying as 0)."
+      }
+    ]
+  },
+  {
+    "name": "text",
+    "label": "Text",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "May 14-16, 2025",
+          "San Francisco, CA"
+        ],
+        "occurrence": {
+          "min": 0,
+          "default": 2
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Are You Ready?"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h1"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit.\nDonec odio. Quisque volutpat mattis eros."
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      },
+      {
+        "label": "Add CTA",
+        "id": "add_cta",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": "add_cta",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "occurrence": {
+          "min": 0,
+          "max": 2,
+          "sorting_label_field": null,
+          "default": 2
+        },
+        "default": [
+          {
+            "color": "primary",
+            "text": "Register Now",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          },
+          {
+            "color": "secondary",
+            "text": "View The Agenda",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "primary"
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Register Now"
+          },
+          {
+            "id": "trigger_video",
+            "name": "trigger_video",
+            "label": "Trigger video?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "link",
+            "label": "Link",
+            "required": false,
+            "locked": false,
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG"
+            ],
+            "type": "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "visibility": {
+              "controlling_field": "trigger_video",
+              "controlling_value_regex": "false",
+              "operator": "EQUAL"
+            }
+          },
+          {
+            "name": "video",
+            "label": "Video",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "ctas.video.url",
+                "name": "video",
+                "label": "Video",
+                "required": false,
+                "locked": false,
+                "type": "embed",
+                "supported_source_types": [
+                  "oembed",
+                  "html"
+                ],
+                "supported_oembed_types": [
+                  "video"
+                ],
+                "default": {
+                  "source_type": "html",
+                  "embed_html": "<iframe width='560' height='315' src='https://www.youtube.com/embed/SE7qrW6DA1g' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen></iframe>"
+                }
+              },
+              {
+                "id": "ctas.video.description",
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "inline_help_text": "This text displays inside the popup dialog. If there's a link to a video transcript or text equivalent of the information presented, include it here.",
+                "default": "<p><a href='#' target='_blank'>Open video transcript in new window.</a></p>"
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "visibility": {
+              "controlling_field": "trigger_video",
+              "operator": "EQUAL",
+              "controlling_value_regex": "true"
+            },
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": ""
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": ""
+  },
+  {
+    "id": "strings",
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "days",
+        "name": "days",
+        "label": "Days",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Days"
+      },
+      {
+        "id": "hours",
+        "name": "hours",
+        "label": "Hours",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Hours"
+      },
+      {
+        "id": "minutes",
+        "name": "minutes",
+        "label": "Minutes",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Minutes"
+      },
+      {
+        "id": "seconds",
+        "name": "seconds",
+        "label": "Seconds",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Seconds"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears on a light background.",
+            "help_text": "",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "Change alignment of all text in the module.",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          },
+          {
+            "id": "background_base",
+            "name": "background_base",
+            "label": "Background Base Layer",
+            "required": false,
+            "locked": false,
+            "type": "backgroundimage",
+            "default": {
+              "src": "{{ get_asset_url('../../assets/images/hero-bg-dots-large.svg') }}",
+              "background_position": "TOP_CENTER",
+              "background_size": "cover"
+            },
+            "inline_help_text": "The background base layer will be visible behind background images with transparency."
+          },
+          {
+            "id": "blur_background_base",
+            "name": "blur_background_base",
+            "label": "Blur Background Base Layer",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "background",
+            "label": "Desktop Background",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "desktop_bg.type",
+                "name": "bg_type",
+                "label": "Background Type",
+                "required": true,
+                "locked": false,
+                "display": "select",
+                "help_text": "",
+                "choices": [
+                  [
+                    "none",
+                    "None"
+                  ],
+                  [
+                    "color",
+                    "Color"
+                  ],
+                  [
+                    "gradient",
+                    "Gradient"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "image"
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "helptext": "Sets a color behind the content",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "desktop_bg.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "color"
+                },
+                "default": {
+                  "color": null,
+                  "opacity": 100
+                }
+              },
+              {
+                "name": "bg_gradient",
+                "label": "Background Gradient",
+                "helptext": "Sets a gradient behind the content",
+                "required": false,
+                "type": "gradient",
+                "visibility": {
+                  "controlling_field": "desktop_bg.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "gradient"
+                },
+                "default": {
+                  "colors": [
+                    {
+                      "color": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      }
+                    },
+                    {
+                      "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "side_or_corner": {
+                    "verticalSide": "BOTTOM",
+                    "horizontalSide": null
+                  }
+                }
+              },
+              {
+                "name": "bg_image",
+                "label": "Background Image",
+                "helptext": "Sets an image behind the content",
+                "required": false,
+                "type": "backgroundimage",
+                "visibility": {
+                  "controlling_field": "desktop_bg.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/images/hero-countdown-img.png') }}",
+                  "background_position": "MIDDLE_CENTER",
+                  "background_size": "cover"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "id": "mobile_background",
+            "name": "mobile_background",
+            "label": "Mobile Background",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "mobile_bg.type",
+                "name": "bg_type",
+                "label": "Background Type",
+                "required": true,
+                "locked": false,
+                "display": "select",
+                "help_text": "",
+                "choices": [
+                  [
+                    "none",
+                    "None"
+                  ],
+                  [
+                    "desktop",
+                    "Same as Desktop"
+                  ],
+                  [
+                    "color",
+                    "Color"
+                  ],
+                  [
+                    "gradient",
+                    "Gradient"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "image"
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "helptext": "Sets a color behind the content",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "mobile_bg.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "color"
+                },
+                "default": {
+                  "color": null,
+                  "opacity": 100
+                }
+              },
+              {
+                "name": "bg_gradient",
+                "label": "Background Gradient",
+                "helptext": "Sets a gradient behind the content",
+                "required": false,
+                "type": "gradient",
+                "visibility": {
+                  "controlling_field": "mobile_bg.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "gradient"
+                },
+                "default": {
+                  "colors": [
+                    {
+                      "color": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      }
+                    },
+                    {
+                      "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "side_or_corner": {
+                    "verticalSide": "BOTTOM",
+                    "horizontalSide": null
+                  }
+                }
+              },
+              {
+                "name": "bg_image",
+                "label": "Background Image",
+                "helptext": "Sets an image behind the content",
+                "required": false,
+                "type": "backgroundimage",
+                "visibility": {
+                  "controlling_field": "mobile_bg.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/images/hero-countdown-img.png') }}",
+                  "background_position": "MIDDLE_CENTER",
+                  "background_size": "cover"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "padding",
+            "label": "Padding",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "desktop",
+                "label": "Desktop",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": 220,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": 270,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": 0,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": 0,
+                      "units": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "mobile",
+                "label": "Mobile",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": 120,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": 60,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": 0,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": 0,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "timer",
+        "label": "Timer",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "id": "divider_color",
+            "name": "divider_color",
+            "label": "Divider Color",
+            "required": false,
+            "locked": false,
+            "type": "color"
+          },
+          {
+            "id": "number_size",
+            "name": "number_size",
+            "label": "Number Size",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "default": 70,
+            "suffix": "px",
+            "min": 20,
+            "max": 100
+          },
+          {
+            "id": "number_size_mobile",
+            "name": "number_size_mobile",
+            "label": "Number Size (Mobile)",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "default": 48,
+            "suffix": "px",
+            "min": 20,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if this module appears against a light background.",
+            "default": false
+          },
+          {
+            "name": "heading_size",
+            "label": "Heading Size",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "min": 16,
+            "max": 180,
+            "default": 120
+          },
+          {
+            "name": "heading_size_mobile",
+            "label": "Heading Size (Mobile)",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "min": 12,
+            "max": 100,
+            "default": 65
+          },
+          {
+            "name": "lists",
+            "label": "Lists",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "lists.columns",
+                "name": "columns",
+                "label": "Columned List",
+                "type": "boolean",
+                "inline_help_text": "Split lists into two columns.",
+                "default": false
+              },
+              {
+                "id": "lists.spacing",
+                "name" : "spacing",
+                "label" : "Space between list items",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "suffix": "px",
+                "type" : "number",
+                "min" : null,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : null
+              },
+              {
+                "id": "lists.type",
+                "name": "type",
+                "label": "Bullet Type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "Change the bullet design for unordered lists (ul).",
+                "help_text": "",
+                "choices": [
+                  [
+                    "25CF",
+                    "Disc"
+                  ],
+                  [
+                    "25CB",
+                    "Circle"
+                  ],
+                  [
+                    "25A0",
+                    "Square"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ],
+                  [
+                    "fontawesome",
+                    "FontAwesome Icon"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": null
+              },
+              {
+                "name": "size",
+                "label": "Bullet Size",
+                "type": "number",
+                "min": 0,
+                "step": 0.5,
+                "suffix": "em",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                }
+              },
+              {
+                "name": "offset",
+                "label": "Bullet Offset",
+                "type": "number",
+                "inline_help_text": "Bullets not of the same size as your text may not align correctly. Add an offset to adjust the alignment.",
+                "suffix": "em",
+                "step": 0.1
+              },
+              {
+                "id": "lists.icon",
+                "name": "icon",
+                "label": "Bullet Icon",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "icon",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "fontawesome"
+                },
+                "default": {}
+              },
+              {
+                "id": "lists.color",
+                "name": "color",
+                "label": "Bullet Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "color": null,
+                  "opacity": 100
+                }
+              },
+              {
+                "id": "lists.image",
+                "name": "image",
+                "label": "Bullet Image",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": false,
+                "resizable": true,
+                "show_loading" : false,
+                "type": "image",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+                  "alt": null,
+                  "loading": "disabled",
+                  "width": 25,
+                  "height": 25
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

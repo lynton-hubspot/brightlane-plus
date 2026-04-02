@@ -1,0 +1,25 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/timeline.svg",
+  "label": "Timeline",
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/TabbedSection.js"
+    },
+    {
+      "path": "../../../assets/js/components/Accordion.js"
+    }
+  ],
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "An animated listing of events.",
+  "categories": [
+    "design",
+    "text"
+  ]
+}

@@ -1,0 +1,31 @@
+<!--
+  templateType: email_backup_unsubscribe_page
+  isAvailableForNewContent: true
+  label: Email Backup Unsubscribe
+-->
+
+{% set template_body_classes = "system-page system-page--unsubscribe" %}
+
+{% extends '../../partials/layout/base.html' %}
+
+{% block body %}
+  <div class="system-page-content">
+    {% module 'backup_unsubscribe'
+      extra_classes='backup-unsubscribe',
+      path='@hubspot/email_simple_subscription'
+    %}
+  </div>
+
+  <script>
+    var form = document.querySelector('#email-prefs-form');
+    var formHeading = form.querySelector('h3');
+    var input = form.querySelector('.email-edit');
+    var inputId = 'unsubscribe-edit-email';
+    var label = document.createElement('label');
+    label.innerText = formHeading.innerText;
+    label.setAttribute('for', inputId);
+    input.setAttribute('id', inputId);
+    formHeading.insertAdjacentElement('afterend', label);
+    formHeading.remove();
+  </script>
+{% endblock body %}

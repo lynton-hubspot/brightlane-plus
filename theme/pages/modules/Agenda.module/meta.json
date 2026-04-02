@@ -1,0 +1,26 @@
+{
+  "label": "Agenda",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "",
+  "host_template_types": [
+    "PAGE",
+    "BLOG_LISTING"
+  ],
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/TabbedSection.js"
+    }
+  ],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true,
+  "icon": "../../../assets/icons/modules/agenda.svg",
+  "inline_help_text": "Display a list of events, optionally organized into tabs.",
+  "categories": [
+    "text",
+    "body_content"
+  ]
+}

@@ -1,0 +1,62 @@
+@use "sass:map";
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/variables/misc-variables";
+
+.pricing-boxes {
+  padding: 1.5rem 0;
+
+  .row-fluid {
+    --gutter: 20px;
+
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .pricing-box {
+    background-color: var(--pricing-bg-color, white);
+    border-radius: var(--radius);
+    box-shadow: var(--box-shadow);
+    border: var(--pricing-borders);
+    padding-top: 3.4rem;
+    padding-bottom: 3.4rem;
+    transition: 0.2s box-shadow;
+
+    @include hover-state('&:focus-within') {
+      box-shadow: var(--box-hover);
+    }
+
+    @include bp(tablet-landscape, true) {
+      margin-top: 1em;
+      margin-bottom: 1em;
+      margin-left: 0;
+      width: 100%;
+    }
+
+    &__main,
+    &__footer {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+
+    &__price {
+      display: flex;
+      font-size: 4.375rem;
+      margin-bottom: 6px;
+
+      * {
+        margin: 0;
+      }
+    }
+
+    .theme-ctas {
+      margin-top: 2.5rem;
+      clear: both;
+    }
+
+    &__footer {
+      margin-top: 2.75rem;
+    }
+  }
+}

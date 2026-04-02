@@ -1,0 +1,91 @@
+<!--
+  templateType: section
+  label: Simple Text with Image
+  description: "Simple one column of text with image."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/simple-text-with-image.png
+-->
+
+{% dnd_section
+  max_width=1000,
+  padding={'bottom': 60},
+  background_image={{ context.bg_image || null }}
+%}
+  {% dnd_column %}
+    {% dnd_row
+      padding={
+        "bottom": 60
+      }
+    %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        eyebrow=[
+          "Eyebrow Lorem"
+        ],
+        heading="Centered Image + Text",
+        heading_level="h2",
+        subheading="Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio.\nQuisque volutpat mattis eros. Nullam malesuada erat ut turpis.",
+        text="",
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        },
+        section_id="{{ context.section_id || null }}"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row
+      padding={
+        "bottom": 60
+      }
+    %}
+      {% dnd_module
+        path="../modules/Theme Image",
+        image={
+          "src": "{{ get_asset_url('../../assets/images/placeholder-gaming.png') }}",
+          "width": 1000,
+          "height": 625,
+          "alt": ""
+        },
+        styles={
+          "image": {
+            "animation": "down"
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row
+      padding={
+        "default": {
+          "right": 125,
+          "left": 125
+        },
+        "mobile": {
+          "right": 0,
+          "left": 0
+        }
+      }
+    %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        eyebrow=[],
+        heading="Lorem Ipsum Dolor Sit Amet",
+        heading_level="h4",
+        subheading=""
+      %}
+        {% module_attribute "text" %}
+          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Phasellus hendrerit. Pellentesque aliquet nibh nec urna. In nisi neque, aliquet vel, dapibus id, mattis vel, nisi. Sed pretium, ligula sollicitudin laoreet viverra, tortor libero sodales leo, eget blandit nunc tortor eu nibh. Nullam mollis. Ut justo. Suspendisse potenti. Sed egestas, ante et vulputate volutpat, eros pede semper est, vitae luctus metus libero eu augue. Morbi purus libero, faucibus adipiscing, commodo quis, gravida id, est. Sed lectus. Praesent elementum hendrerit tortor.</p>
+          <h6>Lorem ipsum dolor sit amet:</h6>
+          <ul>
+            <li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li>
+            <li>Donec odio quisque volutpat mattis eros viverra</li>
+            <li>Nullam malesuada erat ut turpis suspendisse urna nibh</li>
+          </ul>
+          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum.</p>
+        {% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

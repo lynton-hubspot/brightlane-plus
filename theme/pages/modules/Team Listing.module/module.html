@@ -1,0 +1,59 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{%- call components.styles([
+  module.styles.image.aspect_ratio,
+  module.styles.image.radius,
+  (module.styles.image.padding.css && module.styles.image.padding.css is not string_containing "padding: 0px")
+]) -%}
+  .team-listing {
+    {{ fields.variable(module.styles.image.aspect_ratio, module.styles.image.aspect_ratio, "aspect-ratio") }}
+    {{ fields.variable(module.styles.image.radius, module.styles.image.radius, "border-radius") }}
+    {{ fields.padding(module.styles.image.padding, "card") }}
+    {{ fields.variable(module.styles.image.overlay.css, module.styles.image.overlay.css, "overlay") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "team-listing") %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+
+  {% set per_row = module.layout.per_row %}
+
+  {% for row in module.members|slice(per_row, "") %}
+    <div class="row-fluid">
+      {% for member in row %}
+        <div class="team-listing__member widget-span span{{ 12 if per_row == 1 else (12 // per_row) }} module-wrapper--{{ 'light' if member.light_mode else 'base' }}">
+          <div class="team-listing__member-image">
+            {{ fields.image_field(member.image) }}
+          </div>
+
+          <div class="team-listing__member-info">
+            {% if member.member_name || member.member_title %}
+              <div class="team-listing__member-info-text">
+                {% if member.member_name %}
+                  <h3 class="h5 team-listing__member-title">
+                    {% if member.member_link.url.href %}
+                      <a href="{{ member.member_link.url.href }}" {% if member.member_link.target %}target="{{ member.member_link.target }}"{% endif %} {% if member.member_link.rel %}rel="{{ member.member_link.rel }}"{% endif %}>
+                        {{ member.member_name }}
+                      </a>
+                    {% else %}
+                      {{ member.member_name }}
+                    {% endif %}
+                  </h3>
+                {% endif %}
+                {% if member.member_title %}<p class="card-tag">{{ member.member_title }}</p>{% endif %}
+              </div>
+            {% endif %}
+
+            {% if member.socials|length > 0 %}
+              {{ modules.socials(member.socials, "team-listing__member-info-socials", module.styles.icons) }}
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  {{ modules.ctas(module) }}
+{% endcall %}

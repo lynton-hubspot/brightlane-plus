@@ -1,0 +1,54 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/flex.png
+  label: "Flex"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-simple-scanline.html', context={
+      "heading": "A Flexible Interior Page",
+      "styles": {
+        "text": {
+          "alignment": "center"
+        }
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/page-navigation.html' %}
+
+    {% include_dnd_partial path='../sections/two-col-image-right.html', context={
+      "section_id": "anchor-1"
+    } %}
+
+    {% include_dnd_partial path='../sections/two-col-image-left.html' %}
+
+    {% include_dnd_partial path='../sections/tabs.html', context={
+      "section_id": "anchor-2"
+    } %}
+
+    {% include_dnd_partial path='../sections/masonry-gallery.html', context={
+      "section_id": "anchor-3"
+    } %}
+
+    {% include_dnd_partial path='../sections/simple-text-with-image.html' %}
+
+    {% include_dnd_partial path='../sections/cta-box.html' %}
+
+    {% include_dnd_partial path='../sections/faq.html', context={
+      "section_id": "anchor-4"
+    } %}
+
+    {% include_dnd_partial path='../sections/blog-slider.html' %}
+
+    {% include_dnd_partial path='../sections/simple-form.html' %}
+  {% end_dnd_area %}
+{% endblock %}

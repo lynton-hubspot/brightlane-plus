@@ -1,0 +1,586 @@
+[
+  {
+    "id": "items_per_page",
+    "name": "items_per_page",
+    "label": "Items Per Page",
+    "required": true,
+    "locked": false,
+    "type": "number",
+    "default": 6,
+    "suffix": " items",
+    "min": 1
+  },
+  {
+    "id": "show_tags",
+    "name": "show_tags",
+    "label": "Show Tags",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "id": "tag_limit",
+    "name": "tag_limit",
+    "label": "Tag Limit",
+    "required": false,
+    "locked": false,
+    "type": "number",
+    "default": 1,
+    "min": 1,
+    "visibility": {
+      "controlling_field": "show_tags",
+      "controlling_value_regex": "true",
+      "operator": "EQUAL"
+    }
+  },
+  {
+    "id": "show_author",
+    "name": "show_author",
+    "label": "Show Author",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "id": "show_date",
+    "name": "show_date",
+    "label": "Show Date",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "id": "show_summary",
+    "name": "show_summary",
+    "label": "Show Summary",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "id": "truncate_summary",
+    "name": "truncate_summary",
+    "label": "Truncate Summary",
+    "inline_help_text": "Truncate summary text to certain number of characters. Set to zero to remove truncation.",
+    "required": false,
+    "type": "number",
+    "min": 0,
+    "default": 175
+  },
+  {
+    "id": "show_read_time",
+    "name": "show_read_time",
+    "label": "Show Estimated Read Time",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "id": "show_read_more",
+    "name": "show_read_more",
+    "label": "Show Read More",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "name": "filter_tags",
+    "label": "Tags Filter",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "include_tag_filter",
+        "name": "include_tag_filter",
+        "label": "Include Tag Filter",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+      },
+      {
+        "id": "filter_tags.label",
+        "name": "filter_label",
+        "label": "Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "include_tag_filter",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": "Tags"
+      },
+      {
+        "id" : "filter_tags.picklist",
+        "name" : "picklist",
+        "label" : "Tag Picklist",
+        "required" : false,
+        "locked" : false,
+        "tag_value" : "SLUG",
+        "type" : "tag",
+        "inline_help_text": "Select blog tags you want included in the filter. If no tags are selected then all blog tags will be added to the filter (only tags that are included in at least 1 post will be shown)",
+        "occurrence": {
+          "min": null,
+          "max": null,
+          "sorting_label_field": null,
+          "default": null
+        },
+        "visibility": {
+          "controlling_field": "include_tag_filter",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default" : null
+      },
+      {
+        "id": "dropdown_filters",
+        "name": "dropdown_filters",
+        "label": "Dropdown Filter",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Check this to make filter into a dropdown. This is suggested if you have more than 4-5 tags in your filter.",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "include_tag_filter",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": false
+      },
+      {
+        "name": "multiselect_filters",
+        "label": "Allow Multiselect",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Check this to allow multiple options of the filter to be selected.",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "dropdown_filters",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": false
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "id": "strings",
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "load_more",
+        "name": "load_more",
+        "label": "Load More",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Load More"
+      },
+      {
+        "id": "view_all",
+        "name": "view_all",
+        "label": "View All",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "All"
+      },
+      {
+        "id": "search_label",
+        "name": "search_label",
+        "label": "Search Label",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Search Blog"
+      },
+      {
+        "id": "submit_search_label",
+        "name": "submit_search_label",
+        "label": "Search Submit Screen Reader Text",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Submit Search"
+      },
+      {
+        "id": "clear_search_label",
+        "name": "clear_search_label",
+        "label": "Search Clear Screen Reader Text",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Clear Search"
+      },
+      {
+        "id": "no_results_message",
+        "name": "no_results_message",
+        "label": "No Results Message",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>No results found.</p>"
+      },
+      {
+        "id": "skip_filters",
+        "name": "skip_filters",
+        "label": "Skip Filters",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Skip Filters"
+      },
+      {
+        "id": "read_time",
+        "name": "read_time",
+        "label": "Read Time",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "inline_help_text": "%s is the variable used to input the estimated read time in minutes.",
+        "default": "%s min read",
+        "visibility": {
+          "controlling_field": "show_read_time",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "id": "read_more",
+        "name": "read_more",
+        "label": "Read More",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Read More",
+        "visibility": {
+          "controlling_field": "show_read_more",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      }
+    ],
+    "help_text": "Text strings used within the module such as button text, input placeholders, and screen reader text.",
+    "default": {
+      "load_more": "Load More",
+      "view_all": "All",
+      "search_label": "Search",
+      "no_results_message": "<p>No results found.</p>",
+      "skip_filters": "Skip Filters",
+      "read_more": "Read More"
+    }
+  },
+  {
+    "name": "styles",
+    "label": "Styles",
+    "children": [
+      {
+        "name": "listing",
+        "label": "Listing",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "button_color",
+            "label": "Button Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "secondary"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "resource",
+        "label": "Resource",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "style",
+            "name": "style",
+            "label": "Style",
+            "required": false,
+            "locked": false,
+            "type": "choice",
+            "default": "large-card",
+            "choices": [
+              [
+                "large-card",
+                "Large Card"
+              ],
+              [
+                "thumbnail",
+                "Thumbnail"
+              ]
+            ]
+          },
+          {
+            "id": "items_per_row",
+            "name": "items_per_row",
+            "label": "Items Per Row",
+            "required": true,
+            "locked": false,
+            "type": "number",
+            "default": 3,
+            "min": 1,
+            "max": 5,
+            "visibility": {
+              "controlling_field": "style",
+              "controlling_value_regex": "thumbnail",
+              "operator": "EQUAL"
+            }
+          },
+          {
+            "id": "items_per_row_tablet",
+            "name": "items_per_row_tablet",
+            "label": "Items Per Row (Tablet)",
+            "required": true,
+            "locked": false,
+            "type": "number",
+            "default": 2,
+            "min": 1,
+            "max": 5,
+            "visibility": {
+              "controlling_field": "style",
+              "controlling_value_regex": "thumbnail",
+              "operator": "EQUAL"
+            }
+          },
+          {
+            "id": "use_masonry_layout",
+            "name": "use_masonry_layout",
+            "label": "Use masonry layout?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false,
+            "visibility": {
+              "controlling_field": "style",
+              "controlling_value_regex": "thumbnail",
+              "operator": "EQUAL"
+            }
+          },
+          {
+            "id": "image_aspect_ratio",
+            "name": "image_aspect_ratio",
+            "label": "Image Aspect Ratio",
+            "required": true,
+            "locked": false,
+            "type": "choice",
+            "default": "23 / 15",
+            "choices": [
+              [
+                "23 / 15",
+                "Rectangle (23 / 15)"
+              ],
+              [
+                "1 / 1",
+                "Square"
+              ]
+            ],
+            "visibility": {
+              "controlling_field": "style",
+              "controlling_value_regex": "thumbnail",
+              "operator": "EQUAL"
+            }
+          },
+          {
+            "id": "gap",
+            "name": "gap",
+            "label": "Gap",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "min": 0,
+            "max": 60
+          },
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if the posts appear against a light background.",
+            "default": false,
+            "visibility": {
+              "controlling_field": "style",
+              "controlling_value_regex": "large-card",
+              "operator": "EQUAL"
+            }
+          },
+          {
+            "id": "background_color",
+            "name": "background_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "id": "glow_on_hover",
+            "name": "glow_on_hover",
+            "label": "Glow on hover?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "radius",
+            "name": "radius",
+            "label": "Border Radius",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 0,
+            "suffix": "px",
+            "inherited_value": {
+              "default_value_path": "theme.global.borders.radius"
+            }
+          },
+          {
+            "name": "animation",
+            "label": "Animation",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "in",
+                "Fade In"
+              ],
+              [
+                "up",
+                "Fade In Up"
+              ],
+              [
+                "right",
+                "Fade In Right"
+              ],
+              [
+                "down",
+                "Fade In Down"
+              ],
+              [
+                "left",
+                "Fade In Left"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "in"
+          },
+          {
+            "name": "image",
+            "label": "Image",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "hover_animation",
+                "label": "Hover Animation",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "none",
+                    "None"
+                  ],
+                  [
+                    "zoom-in",
+                    "Zoom In"
+                  ],
+                  [
+                    "zoom-out",
+                    "Zoom Out"
+                  ],
+                  [
+                    "grayscale",
+                    "Color to Grayscale"
+                  ],
+                  [
+                    "color",
+                    "Grayscale to Color"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "zoom-in"
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ],
+    "type": "group",
+    "tab": "STYLE"
+  }
+]

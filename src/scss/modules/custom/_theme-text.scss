@@ -1,0 +1,59 @@
+.theme-text-and-image-wrapper {
+  [class*="force-full-width-section"] > .row-fluid > .span12 > .hs_cos_wrapper:only-child &,
+  [class*="force-full-width-section"] > .row-fluid > .span12 > .row-fluid-wrapper > .row-fluid > .span12 > .hs_cos_wrapper:only-child & {
+    @include bp(tablet-portrait, true) {
+      .theme-rich-text,
+      .theme-image,
+      .theme-video {
+        max-width: var(--container-width);
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @include bp(tablet-portrait) {
+      &.placement--right {
+        .hero__text >,
+        .module-wrapper__inner >,
+        > {
+          .theme-rich-text {
+            padding-left: var(--container-margin);
+          }
+        }
+      }
+
+      &.placement--left {
+        .hero__text >,
+        .module-wrapper__inner >,
+        > {
+          .theme-rich-text {
+            padding-right: var(--container-margin);
+          }
+        }
+      }
+    }
+  }
+}
+
+.theme-rich-text {
+  &__questions {
+    margin-top: 1.5em;
+  }
+
+  &__main {
+    @each $level in h1, h2, h3, h4, h5, h6 {
+      > .#{$level},
+      > #{$level} {
+        font-size: var(--#{$level}-size);
+
+        @include bp(tablet-landscape, true) {
+          font-size: var(--#{$level}-mobile-size);
+        }
+      }
+    }
+  }
+
+  &__social {
+    margin-top: 30px;
+  }
+}

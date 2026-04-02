@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="blog-slider" transform="translate(-242 -8)">
+    <g id="Group_194" data-name="Group 194" transform="translate(10 9)">
+      <path id="Subtraction_2" data-name="Subtraction 2" d="M-1185-251h-17a1,1,0,0,1-1-1v-16a1,1,0,0,1,1-1h17a1,1,0,0,1,1,1v16A1,1,0,0,1-1185-251Zm-15.5-3a.5.5,0,0,0-.5.5.5.5,0,0,0,.5.5h14a.5.5,0,0,0,.5-.5.5.5,0,0,0-.5-.5Zm0-3a.5.5,0,0,0-.5.5.5.5,0,0,0,.5.5h14a.5.5,0,0,0,.5-.5.5.5,0,0,0-.5-.5Z" transform="translate(1446 279)" fill="#383e47" stroke="rgba(0,0,0,0)" stroke-miterlimit="10" stroke-width="1"/>
+      <g id="Group_193" data-name="Group 193" transform="translate(0.199)">
+        <path id="Path_284" data-name="Path 284" d="M36.2,5.07a1.171,1.171,0,0,0-.343-.827L32.026.414a1.173,1.173,0,1,0-1.789,1.517,1.009,1.009,0,0,0,.077.083l.054.054,3,3-3,3A1.174,1.174,0,1,0,32.026,9.73L35.856,5.9A1.172,1.172,0,0,0,36.2,5.07" transform="translate(233.801 14)" fill="#383e47"/>
+        <path id="Path_285" data-name="Path 285" d="M0,5.07A1.172,1.172,0,0,0,.343,5.9L4.17,9.726A1.173,1.173,0,1,0,5.959,8.209a1.009,1.009,0,0,0-.077-.083q-.027-.029-.054-.054l-3-3,3-3A1.174,1.174,0,0,0,4.17.41L.343,4.237A1.172,1.172,0,0,0,0,5.07" transform="translate(233.801 13.933)" fill="#383e47"/>
+      </g>
+    </g>
+    <rect id="Rectangle_174" data-name="Rectangle 174" width="40" height="40" transform="translate(242 8)" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,984 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "id": "slides",
+    "name": "slides",
+    "label": "Slides",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "slides.text.heading",
+      "default": 3
+    },
+    "children": [
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "eyebrow",
+            "label": "Eyebrow",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": [
+              "May 14-16, 2025",
+              "San Francisco, CA"
+            ],
+            "occurrence": {
+              "min": 0,
+              "default": 2
+            }
+          },
+          {
+            "id": "slides.text.heading",
+            "name": "heading",
+            "label": "Heading",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": true,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Are You Ready?"
+          },
+          {
+            "name": "heading_level",
+            "label": "Heading Level",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "h1",
+                "H1"
+              ],
+              [
+                "h2",
+                "H2"
+              ],
+              [
+                "h3",
+                "H3"
+              ],
+              [
+                "h4",
+                "H4"
+              ],
+              [
+                "h5",
+                "H5"
+              ],
+              [
+                "h6",
+                "H6"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "h1"
+          },
+          {
+            "name": "subheading",
+            "label": "Sub-Heading",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": true,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit.\nDonec odio. Quisque volutpat mattis eros."
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "type": "richtext",
+            "default": null
+          },
+          {
+            "label": "Add CTA",
+            "id": "add_cta",
+            "name": "add_cta",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "label": "CTA",
+            "name": "cta",
+            "required": false,
+            "locked": false,
+            "visibility": {
+              "controlling_field": "add_cta",
+              "operator": "EQUAL",
+              "controlling_value_regex": true
+            },
+            "occurrence": {
+              "min": 0,
+              "max": 2,
+              "sorting_label_field": null,
+              "default": 2
+            },
+            "default": [
+              {
+                "color": "primary",
+                "text": "Register Now",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              },
+              {
+                "color": "secondary",
+                "text": "View The Agenda",
+                "link": {
+                  "url": {
+                    "href": "https://www.example.com"
+                  }
+                }
+              }
+            ],
+            "children": [
+              {
+                "name": "color",
+                "label": "Color",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "primary",
+                    "Primary"
+                  ],
+                  [
+                    "secondary",
+                    "Secondary"
+                  ],
+                  [
+                    "tertiary",
+                    "Tertiary"
+                  ],
+                  [
+                    "text-link",
+                    "Text Link"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "primary"
+              },
+              {
+                "name": "text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Register Now"
+              },
+              {
+                "id": "trigger_video",
+                "name": "trigger_video",
+                "label": "Trigger video?",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "default": false
+              },
+              {
+                "name": "link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "supported_types": [
+                  "EXTERNAL",
+                  "CONTENT",
+                  "FILE",
+                  "EMAIL_ADDRESS",
+                  "BLOG"
+                ],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                  "url": {
+                    "content_id": null,
+                    "type": "EXTERNAL",
+                    "href": "https://www.example.com"
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                },
+                "visibility": {
+                  "controlling_field": "trigger_video",
+                  "controlling_value_regex": "false",
+                  "operator": "EQUAL"
+                }
+              },
+              {
+                "name": "video",
+                "label": "Video",
+                "required": false,
+                "locked": false,
+                "children": [
+                  {
+                    "id": "ctas.video.url",
+                    "name": "video",
+                    "label": "Video",
+                    "required": false,
+                    "locked": false,
+                    "type": "embed",
+                    "supported_source_types": [
+                      "oembed",
+                      "html"
+                    ],
+                    "supported_oembed_types": [
+                      "video"
+                    ],
+                    "default": {
+                      "source_type": "html",
+                      "embed_html": "<iframe width='560' height='315' src='https://www.youtube.com/embed/SE7qrW6DA1g' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen></iframe>"
+                    }
+                  },
+                  {
+                    "id": "ctas.video.description",
+                    "name": "description",
+                    "label": "Description",
+                    "required": false,
+                    "locked": false,
+                    "type": "richtext",
+                    "inline_help_text": "This text displays inside the popup dialog. If there's a link to a video transcript or text equivalent of the information presented, include it here.",
+                    "default": "<p><a href='#' target='_blank'>Open video transcript in new window.</a></p>"
+                  }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                  "controlling_field": "trigger_video",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "true"
+                },
+                "default": {}
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": ""
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": ""
+      },
+      {
+        "id": "slides.styles",
+        "name": "styles",
+        "label": "Styles",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears on a light background.",
+            "help_text": "",
+            "default": false
+          },
+          {
+            "id": "slides.styles.scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "id": "slides.styles.background_base",
+            "name": "background_base",
+            "label": "Background Base Layer",
+            "required": false,
+            "locked": false,
+            "type": "image",
+            "inline_help_text": "The background base layer will be visible behind background images with transparency."
+          },
+          {
+            "id": "slides.styles.blur_background_base",
+            "name": "blur_background_base",
+            "label": "Blur Background Base Layer",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "id": "slides.styles.bg_image",
+            "name": "bg_image",
+            "label": "Background Image",
+            "required": false,
+            "locked": false,
+            "type": "image",
+            "default": {
+              "src": "{{ get_asset_url('../../assets/images/img-hero-carousel.png') }}",
+              "width": 1660,
+              "height": 668,
+              "alt": ""
+            }
+          },
+          {
+            "id": "slides.styles.mobile_bg_image",
+            "name": "background_image",
+            "label": "Mobile Background Image",
+            "required": false,
+            "locked": false,
+            "type": "image"
+          },
+          {
+            "id": "slides.styles.background_color",
+            "name": "background_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "type": "color"
+          },
+          {
+            "id": "slides.styles.background_overlay",
+            "name": "background_overlay",
+            "label": "Background Overlay",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 50
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.background_color.color"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "first",
+        "label": "First Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "Text displayed in the prev/next button when directing to the first slide",
+        "default": "Go to First Slide"
+      },
+      {
+        "name": "last",
+        "label": "Last Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "Text displayed in the prev/next button when directing to the last slide",
+        "default": "Go to Last Slide"
+      },
+      {
+        "name": "prev",
+        "label": "Previous Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Previous Slide"
+      },
+      {
+        "name": "next",
+        "label": "Next Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Next Slide"
+      },
+      {
+        "name": "play",
+        "label": "Play Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "Text displayed on the play button when autoplay is enabled.",
+        "help_text": "",
+        "default": "Play"
+      },
+      {
+        "name": "pause",
+        "label": "Pause Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "Text displayed on the pause button when autoplay is enabled.",
+        "help_text": "",
+        "default": "Pause"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if this module appears against a light background.",
+            "default": false
+          },
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "Change alignment of all text in the module.",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          },
+          {
+            "name": "heading_size",
+            "label": "Heading Size",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "min": 16,
+            "max": 180
+          },
+          {
+            "name": "heading_size_mobile",
+            "label": "Heading Size (Mobile)",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "min": 12,
+            "max": 100
+          },
+          {
+            "name": "lists",
+            "label": "Lists",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "lists.columns",
+                "name": "columns",
+                "label": "Columned List",
+                "type": "boolean",
+                "inline_help_text": "Split lists into two columns.",
+                "default": false
+              },
+              {
+                "id": "lists.spacing",
+                "name" : "spacing",
+                "label" : "Space between list items",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "suffix": "px",
+                "type" : "number",
+                "min" : null,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : null
+              },
+              {
+                "id": "lists.type",
+                "name": "type",
+                "label": "Bullet Type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "Change the bullet design for unordered lists (ul).",
+                "help_text": "",
+                "choices": [
+                  [
+                    "25CF",
+                    "Disc"
+                  ],
+                  [
+                    "25CB",
+                    "Circle"
+                  ],
+                  [
+                    "25A0",
+                    "Square"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ],
+                  [
+                    "fontawesome",
+                    "FontAwesome Icon"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": null
+              },
+              {
+                "name": "size",
+                "label": "Bullet Size",
+                "type": "number",
+                "min": 0,
+                "step": 0.5,
+                "suffix": "em",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                }
+              },
+              {
+                "name": "offset",
+                "label": "Bullet Offset",
+                "type": "number",
+                "inline_help_text": "Bullets not of the same size as your text may not align correctly. Add an offset to adjust the alignment.",
+                "suffix": "em",
+                "step": 0.1
+              },
+              {
+                "id": "lists.icon",
+                "name": "icon",
+                "label": "Bullet Icon",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "icon",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "fontawesome"
+                },
+                "default": {}
+              },
+              {
+                "id": "lists.color",
+                "name": "color",
+                "label": "Bullet Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "color": null,
+                  "opacity": 100
+                }
+              },
+              {
+                "id": "lists.image",
+                "name": "image",
+                "label": "Bullet Image",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": false,
+                "resizable": true,
+                "show_loading" : false,
+                "type": "image",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+                  "alt": null,
+                  "loading": "disabled",
+                  "width": 25,
+                  "height": 25
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "boxin",
+        "name": "boxin",
+        "label": "Box In the Slides?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "help_text": "Check to 'box in' the slider by adding padding, background, border, and/or box-shadow (will pull in from theme settings unless overridden in style settings below).",
+        "default": true
+      },
+      {
+        "name": "boxin_styles",
+        "label": "Boxed In",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check if boxed in background is light.",
+            "help_text": "",
+            "inherited_value": {
+              "default_value_path": "theme.forms.boxin.light_mode"
+            }
+          },
+          {
+            "label": "Background Color",
+            "name": "bg_color",
+            "type": "color",
+            "default": null
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "style",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "border",
+                "allow_custom_border_sides": false,
+                "default": null
+              },
+              {
+                "label": "Radius",
+                "name": "radius",
+                "type": "number",
+                "inline_help_text": "",
+                "required": false,
+                "suffix": "px",
+                "min": 0,
+                "max": 50,
+                "default": null,
+                "inherited_value": {
+                  "default_value_path": "theme.forms.boxin.border.radius"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "label": "Shadow",
+            "name": "shadow",
+            "type": "group",
+            "children": [
+              {
+                "label": "Color",
+                "name": "color",
+                "type": "gradient"
+              },
+              {
+                "label": "Offset X",
+                "name": "offset_x",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": null
+              },
+              {
+                "label": "Offset Y",
+                "name": "offset_y",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": null
+              }
+            ]
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "boxin",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": {}
+      },
+      {
+        "name": "slider",
+        "label": "Slider",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "type",
+            "label": "Slider Type",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "&bull; <strong>Slide</strong> ends the slider on the last item<br>&bull; <strong>Loop</strong> loops the contents of the slider for continous sliding<br>&bull; <strong>Rewind</strong> ends the slider on the last item but on clicking next will rewind to the beginning",
+            "help_text": "",
+            "choices": [
+              [
+                "slide",
+                "Slide"
+              ],
+              [
+                "loop",
+                "Loop"
+              ],
+              [
+                "rewind",
+                "Rewind"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "loop"
+          },
+          {
+            "name": "autoplay_speed",
+            "label": "Autoplay Speed",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 0,
+            "suffix": " seconds",
+            "inline_help_text": "Set to 0 or leave blank to disable autoplay. In most instances, autoplay is not recommended for accessibility reasons."
+          },
+          {
+            "name": "pagination_color",
+            "label": "Pagination Inactive Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "name": "pagination_color_active",
+            "label": "Pagination Active Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "name": "padding",
+            "label": "Padding",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "desktop",
+                "label": "Desktop",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": 160,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": 160,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": 30,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": 30,
+                      "units": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "mobile",
+                "label": "Mobile",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": 60,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": 120,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": 30,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": 30,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

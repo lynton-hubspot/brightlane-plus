@@ -1,0 +1,11 @@
+<!--
+  templateType: section
+  label: Agenda
+  description: "Display a list of events, optionally divided into tabs."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/agenda.png
+-->
+
+{% dnd_section padding={{ context.padding || "{'top': 60, 'bottom': 90}" }}, background_image={{ context.bg_image || null }} %}
+{% dnd_module path="../modules/Agenda", section_id="{{ context.section_id || null }}" %}{% end_dnd_module %}
+{% end_dnd_section %}

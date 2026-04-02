@@ -1,0 +1,58 @@
+<!--
+  templateType: section
+  label: Simple Text
+  description: "Simple one column of text."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/simple-text.png
+-->
+
+{% dnd_section
+  max_width=750,
+  padding={'bottom': 60},
+  background_image={{ context.bg_image || null }}
+%}
+  {% dnd_column %}
+    {% dnd_row
+      padding={
+        "top": context.padding_top,
+        "bottom": 20
+      }
+    %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        eyebrow={{ context.eyebrow if context.eyebrow is defined else [
+          "Eyebrow Lorem"
+        ] }},
+        heading="{{ context.heading || 'About This Session' }}",
+        heading_level="h2",
+        subheading="",
+        text="",
+        styles={
+          "text": {
+            "alignment": context.header_alignment || 'center'
+          }
+        },
+        section_id="{{ context.section_id || null }}"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        eyebrow=[],
+        heading="",
+        subheading=""
+      %}
+        {% module_attribute "text" %}
+          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Phasellus hendrerit. Pellentesque aliquet nibh nec urna. In nisi neque, aliquet vel, dapibus id, mattis vel, nisi. Sed pretium, ligula sollicitudin laoreet viverra, tortor libero sodales leo, eget blandit nunc tortor eu nibh. Nullam mollis. Ut justo. Suspendisse potenti. Sed egestas, ante et vulputate volutpat, eros pede semper est, vitae luctus metus libero eu augue. Morbi purus libero, faucibus adipiscing, commodo quis, gravida id, est. Sed lectus. Praesent elementum hendrerit tortor.</p>
+          <h6>Lorem ipsum dolor sit amet:</h6>
+          <ul>
+            <li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li>
+            <li>Donec odio quisque volutpat mattis eros viverra</li>
+            <li>Nullam malesuada erat ut turpis suspendisse urna nibh</li>
+          </ul>
+          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum.</p>
+        {% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

@@ -1,0 +1,880 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "media",
+    "label": "Media",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "media.type",
+      "default": 5
+    },
+    "children": [
+      {
+        "id": "media.type",
+        "name": "type",
+        "label": "Type",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "image",
+            "Image"
+          ],
+          [
+            "form",
+            "Form"
+          ],
+          [
+            "video",
+            "Video"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "image"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": false,
+        "resizable": true,
+        "show_loading" : false,
+        "type": "image",
+        "visibility": {
+          "controlling_field": "media.type",
+          "operator": "EQUAL",
+          "controlling_value_regex": "image"
+        },
+        "default": {
+          "size_type": "exact",
+          "src": "{{ get_asset_url('../../assets/images/masonry-image-1.png') }}",
+          "alt": null,
+          "width": 673,
+          "height": 680,
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "image_link",
+        "name": "image_link",
+        "label": "Image Link",
+        "required": false,
+        "locked": false,
+        "type": "link",
+        "visibility": {
+          "controlling_field": "media.type",
+          "operator": "EQUAL",
+          "controlling_value_regex": "image"
+        }
+      },
+      {
+        "name": "form",
+        "label": "Form",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "heading",
+            "label": "Heading",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "eyebrow",
+                "label": "Eyebrow",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+              },
+              {
+                "name": "heading",
+                "label": "Heading",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": true,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Get Registered"
+              },
+              {
+                "name": "heading_level",
+                "label": "Heading Level",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "h1",
+                    "H1"
+                  ],
+                  [
+                    "h2",
+                    "H2"
+                  ],
+                  [
+                    "h3",
+                    "H3"
+                  ],
+                  [
+                    "h4",
+                    "H4"
+                  ],
+                  [
+                    "h5",
+                    "H5"
+                  ],
+                  [
+                    "h6",
+                    "H6"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "h2"
+              },
+              {
+                "name": "subheading",
+                "label": "Sub-Heading",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": true,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+              },
+              {
+                "name": "text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "default": null
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "form",
+            "label": "Form",
+            "type": "form",
+            "embed_versions": [
+              "v2",
+              "v4"
+            ],
+            "default": {
+              "form_id": "",
+              "response_type": "inline",
+              "message": "Thanks for submitting the form."
+            }
+          },
+          {
+            "id": "notifications",
+            "name": "notifications_are_overridden",
+            "label": "Send form notifications to specified email addresses instead of the form defaults",
+            "required": false,
+            "locked": false,
+            "display": "checkbox",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "notifications_override_email_addresses",
+            "label": "Email Addresses",
+            "required": false,
+            "locked": false,
+            "visibility": {
+              "controlling_field": "notifications",
+              "controlling_value_regex": "true",
+              "operator": "MATCHES_REGEX",
+              "access": null,
+              "hidden_subfields": null
+            },
+            "type": "email"
+          },
+          {
+            "id": "follow_up_type_simple",
+            "name": "follow_up_type_simple",
+            "label": "Send a follow-up email",
+            "help_text": "To send a follow-up email, make sure the 'Set contacts created as marketing contacts setting is turned on. You can manage this in options. <a href='https://knowledge.hubspot.com/contacts/set-contacts-as-marketing#set-the-default-marketing-status-for-new-contacts'>Learn more</a>",
+            "required": false,
+            "locked": false,
+            "visibility": {
+              "controlling_field": null,
+              "controlling_value_regex": null,
+              "operator": "NOT_EMPTY",
+              "access": {
+                "operator": "HAS_ALL",
+                "scopes": [
+                  "email-marketing-product-access"
+                ]
+              },
+              "hidden_subfields": null
+            },
+            "display": "checkbox",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "simple_email_for_live_id",
+            "label": "Email",
+            "required": false,
+            "locked": false,
+            "visibility": {
+              "controlling_field": "follow_up_type_simple",
+              "controlling_value_regex": "true",
+              "operator": "MATCHES_REGEX",
+              "access": null,
+              "hidden_subfields": null
+            },
+            "type": "followupemail"
+          },
+          {
+            "name": "sfdc_campaign",
+            "label": "Salesforce campaign",
+            "required": false,
+            "locked": false,
+            "type": "salesforcecampaign"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "media.type",
+          "operator": "EQUAL",
+          "controlling_value_regex": "form"
+        },
+        "default": {}
+      },
+      {
+        "name": "video",
+        "label": "Video",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "video.preview_image",
+            "name": "preview_image",
+            "label": "Preview Image",
+            "required": true,
+            "locked": false,
+            "type": "image",
+            "default": {
+              "size_type": "exact",
+              "src": "{{ get_asset_url('../../assets/images/masonry-image-1.png') }}",
+              "alt": null,
+              "width": 673,
+              "height": 680,
+              "loading": "lazy"
+            }
+          },
+          {
+            "id": "video.url",
+            "name": "video",
+            "label": "Video",
+            "required": false,
+            "locked": false,
+            "type": "embed",
+            "supported_source_types": [
+              "oembed",
+              "html"
+            ],
+            "supported_oembed_types": [
+              "video"
+            ],
+            "default": {
+              "source_type": "html",
+              "embed_html": "<iframe width='560' height='315' src='https://www.youtube.com/embed/SE7qrW6DA1g' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen></iframe>"
+            }
+          },
+          {
+            "id": "video.description",
+            "name": "description",
+            "label": "Description",
+            "required": false,
+            "locked": false,
+            "type": "richtext",
+            "inline_help_text": "This text displays inside the popup dialog. If there's a link to a video transcript or text equivalent of the information presented, include it here.",
+            "default": "<p><a href='#' target='_blank'>Open video transcript in new window.</a></p>"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "media.type",
+          "operator": "EQUAL",
+          "controlling_value_regex": "video"
+        },
+        "default": {}
+      },
+      {
+        "name": "animation",
+        "label": "Animation",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "in",
+            "Fade In"
+          ],
+          [
+            "up",
+            "Fade In Up"
+          ],
+          [
+            "right",
+            "Fade In Right"
+          ],
+          [
+            "down",
+            "Fade In Down"
+          ],
+          [
+            "left",
+            "Fade In Left"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "down"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "type": "image",
+        "image": {
+          "size_type": "exact",
+          "src": "{{ get_asset_url('../../assets/images/masonry-image-1.png') }}",
+          "alt": null,
+          "width": 673,
+          "height": 680,
+          "loading": "lazy"
+        }
+      },
+      {
+        "type": "image",
+        "image": {
+          "size_type": "exact",
+          "src": "{{ get_asset_url('../../assets/images/masonry-image-2.png') }}",
+          "alt": null,
+          "width": 672,
+          "height": 330,
+          "loading": "lazy"
+        }
+      },
+      {
+        "type": "image",
+        "image": {
+          "size_type": "exact",
+          "src": "{{ get_asset_url('../../assets/images/masonry-image-3.png') }}",
+          "alt": null,
+          "width": 315,
+          "height": 330,
+          "loading": "lazy"
+        }
+      },
+      {
+        "type": "image",
+        "image": {
+          "size_type": "exact",
+          "src": "{{ get_asset_url('../../assets/images/masonry-image-4.png') }}",
+          "alt": null,
+          "width": 315,
+          "height": 330,
+          "loading": "lazy"
+        }
+      },
+      {
+        "type": "image",
+        "image": {
+          "size_type": "exact",
+          "src": "{{ get_asset_url('../../assets/images/masonry-image-5.png') }}",
+          "alt": null,
+          "width": 672,
+          "height": 330,
+          "loading": "lazy"
+        }
+      }
+    ]
+  },
+  {
+    "id": "layout",
+    "name": "layout",
+    "label": "Layout",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "feature_position",
+        "name": "feature_position",
+        "label": "Feature Position",
+        "required": true,
+        "locked": false,
+        "type": "choice",
+        "default": "left",
+        "choices": [
+          [
+            "left",
+            "Left"
+          ],
+          [
+            "right",
+            "Right"
+          ]
+        ]
+      },
+      {
+        "id": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "default": 20,
+        "min": 0,
+        "max": 60,
+        "suffix": "px"
+      },
+      {
+        "id": "feature_spans",
+        "name": "feature_spans",
+        "label": "Feature Row Span",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "inline_help_text": "The number of rows the feature image should span."
+      },
+      {
+        "id": "mobile_columns",
+        "name": "mobile_columns",
+        "label": "Mobile Columns",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "max": 3
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "module",
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          }
+        ]
+      },
+      {
+        "id": "images",
+        "name": "images",
+        "label": "Images",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "id": "border_radius",
+            "name": "border_radius",
+            "label": "Border Radius",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 0,
+            "suffix": "px",
+            "inherited_value": {
+              "default_value_path": "theme.global.borders.radius"
+            }
+          }
+        ]
+      },
+      {
+        "name": "form",
+        "label": "Form",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check if form has a light background.",
+            "help_text": "",
+            "visibility": {
+              "controlling_field": "boxin",
+              "operator": "EQUAL",
+              "controlling_value_regex": false
+            },
+            "default": false
+          },
+          {
+            "name": "heading",
+            "label": "Heading",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "alignment",
+                "label": "Heading Text Alignment",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "left",
+                    "Left"
+                  ],
+                  [
+                    "center",
+                    "Center"
+                  ],
+                  [
+                    "right",
+                    "Right"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "center"
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "id": "boxin",
+            "name": "boxin",
+            "label": "Box In the Form?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check to 'box in' the form by adding padding, background, border, and/or box-shadow (will pull in from theme settings unless overriden in style settings below).",
+            "help_text": "",
+            "default": true
+          },
+          {
+            "name": "boxin_styles",
+            "label": "Boxed In",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "light_mode",
+                "label": "Light Mode",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "Check if boxed in background is light.",
+                "help_text": "",
+                "inherited_value": {
+                  "default_value_path": "theme.forms.boxin.light_mode"
+                }
+              },
+              {
+                "label": "Background Color",
+                "name": "bg_color",
+                "type": "color",
+                "default": null
+              },
+              {
+                "name": "spacing",
+                "label": "Spacing",
+                "required": false,
+                "locked": false,
+                "type": "spacing",
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": null
+              },
+              {
+                "name": "border",
+                "label": "Border",
+                "required": false,
+                "locked": false,
+                "children": [
+                  {
+                    "name": "style",
+                    "label": "",
+                    "required": false,
+                    "locked": false,
+                    "inline_help_text": "",
+                    "help_text": "",
+                    "type": "border",
+                    "allow_custom_border_sides": false,
+                    "default": null
+                  },
+                  {
+                    "label": "Radius",
+                    "name": "radius",
+                    "type": "number",
+                    "inline_help_text": "",
+                    "required": false,
+                    "suffix": "px",
+                    "min": 0,
+                    "max": 50,
+                    "default": null,
+                    "inherited_value": {
+                      "default_value_path": "theme.forms.boxin.border.radius"
+                    }
+                  }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+              },
+              {
+                "label": "Shadow",
+                "name": "shadow",
+                "type": "group",
+                "children": [
+                  {
+                    "label": "Color",
+                    "name": "color",
+                    "type": "gradient"
+                  },
+                  {
+                    "label": "Offset X",
+                    "name": "offset_x",
+                    "type": "number",
+                    "display": "number",
+                    "max": 100,
+                    "min": 0,
+                    "default": 10
+                  },
+                  {
+                    "label": "Offset Y",
+                    "name": "offset_y",
+                    "type": "number",
+                    "display": "number",
+                    "max": 100,
+                    "min": 0,
+                    "default": 10
+                  }
+                ]
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "visibility": {
+              "controlling_field": "boxin",
+              "operator": "EQUAL",
+              "controlling_value_regex": true
+            },
+            "default": {}
+          },
+          {
+            "name": "label_position",
+            "label": "Label Position",
+            "help_text": "Inset and left-aligned labels are not recommended for forms with long field labels.",
+            "required": true,
+            "display": "select",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "top",
+                "Top"
+              ],
+              [
+                "inset",
+                "Inset"
+              ]
+            ],
+            "type": "choice",
+            "default": "top"
+          },
+          {
+            "name": "button_position",
+            "label": "Button Position",
+            "help_text": "Only use Single Field position if your form contains just ONE visible text or select field.",
+            "required": true,
+            "display": "select",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ],
+              [
+                "full",
+                "Full Width"
+              ],
+              [
+                "single",
+                "Single Field"
+              ]
+            ],
+            "type": "choice",
+            "default": "center"
+          },
+          {
+            "name": "button_color",
+            "label": "Button Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": null
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "video",
+        "label": "Video",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "play_color",
+            "label": "Play Button Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "default": {
+              "color": null,
+              "opacity": 100
+            }
+          },
+          {
+            "name": "overlay",
+            "label": "Overlay",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "Add an overlay over the preview image.",
+            "help_text": "",
+            "type": "color",
+            "default": {
+              "color": null,
+              "opacity": 50
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/related-posts.svg",
+  "label": "Related Posts",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "Dynamically generated posts related to the content of the current page.",
+  "categories": [
+    "blog"
+  ]
+}

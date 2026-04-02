@@ -1,0 +1,981 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": null
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "Eyebrow Lorem"
+        ],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 1
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Inspirational Speakers"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      },
+      {
+        "id": "add_cta",
+        "label": "Add CTA",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "cta",
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": "add_cta",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "occurrence": {
+          "min": null,
+          "max": 2,
+          "sorting_label_field": null,
+          "default": 1
+        },
+        "children": [
+          {
+            "id": "cta.color",
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "text-link"
+          },
+          {
+            "id": "cta.text",
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "View the Lineup"
+          },
+          {
+            "id": "cta.link",
+            "name": "link",
+            "label": "Link",
+            "required": false,
+            "locked": false,
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG"
+            ],
+            "type": "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+        ]
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "slides",
+    "label": "Slides",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": "heading",
+      "default": 6
+    },
+    "children": [
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": false,
+        "resizable": true,
+        "show_loading" : false,
+        "type": "image",
+        "default": {
+          "size_type" : "exact",
+          "src": "{{ get_asset_url('../../assets/images/speaker-portrait.png') }}",
+          "alt": null,
+          "width": 340,
+          "height": 400,
+          "loading": "disabled"
+        }
+      },
+      {
+        "name": "light_mode",
+        "label": "Light Mode",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Check this if the slide appears on a light background.",
+        "help_text": "",
+        "default": false
+      },
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 0
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "James T. Kirk"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h3"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>VP of Statistical Analysis +<br>Data Reconfiguration</p>"
+      },
+      {
+        "id": "slide.add_cta",
+        "label": "Add CTA",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "id": "slide.cta",
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": "slide.add_cta",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "occurrence": {
+          "min": null,
+          "max": 2,
+          "sorting_label_field": null,
+          "default": 0
+        },
+        "children": [
+          {
+            "id": "slide.cta.color",
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "text-link"
+          },
+          {
+            "id": "slide.cta.text",
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Register Now"
+          },
+          {
+            "id": "slide.cta.link",
+            "name": "link",
+            "label": "Link",
+            "required": false,
+            "locked": false,
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG"
+            ],
+            "type": "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+        ]
+      },
+      {
+        "name": "socials",
+        "label": "Socials",
+        "occurrence": {
+          "min": null,
+          "max": null,
+          "sorting_label_field": "platform",
+          "default": 2
+        },
+        "children": [
+          {
+            "id": "platform",
+            "name": "platform",
+            "label": "Platform",
+            "required": true,
+            "display": "select",
+            "choices": [
+              [
+                "facebook",
+                "Facebook"
+              ],
+              [
+                "twitter",
+                "Twitter"
+              ],
+              [
+                "linkedin",
+                "LinkedIn"
+              ],
+              [
+                "instagram",
+                "Instagram"
+              ],
+              [
+                "pinterest",
+                "Pinterest"
+              ],
+              [
+                "youtube",
+                "YouTube"
+              ],
+              [
+                "blog",
+                "Blog"
+              ],
+              [
+                "other",
+                "Other"
+              ]
+            ],
+            "type": "choice",
+            "default": "facebook"
+          },
+          {
+            "name": "icon",
+            "label": "Icon",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "icon",
+            "visibility": {
+              "controlling_field": "platform",
+              "operator": "EQUAL",
+              "controlling_value_regex": "other"
+            },
+            "default": {
+              "name": "tumblr",
+              "unicode": "f173",
+              "type": "REGULAR"
+            }
+          },
+          {
+            "name": "link",
+            "label": "Link",
+            "required": true,
+            "supported_types": [
+              "EXTERNAL"
+            ],
+            "type": "url",
+            "default": {
+              "type": "EXTERNAL",
+              "href": "https://www.facebook.com"
+            }
+          },
+          {
+            "name": "aria",
+            "label": "Link Title",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "help_text": "Accessible text to let screen reader users know where the link leads.",
+            "default": "Visit us on Facebook"
+          }
+        ],
+        "tab": "CONTENT",
+        "type": "group",
+        "default": [
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": "https://linkedin.com"
+            },
+            "aria": "Visit me on LinkedIn"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": "https://twitter.com"
+            },
+            "aria": "Visit me on Twitter"
+          }
+        ]
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/speaker-portrait.png') }}",
+          "width": 340,
+          "height": 400
+        },
+        "heading_level": "h5",
+        "heading": "James T. Kirk",
+        "text": "<p>VP of Statistical Analysis +<br>Data Reconfiguration</p>",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": "https://linkedin.com"
+            },
+            "aria": "Visit me on LinkedIn"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": "https://twitter.com"
+            },
+            "aria": "Visit me on Twitter"
+          }
+        ]
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/speaker-portrait.png') }}",
+          "width": 340,
+          "height": 400
+        },
+        "heading_level": "h5",
+        "heading": "Leonard McCoy",
+        "text": "<p>VP of Statistical Analysis +<br>Data Reconfiguration</p>",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": "https://linkedin.com"
+            },
+            "aria": "Visit me on LinkedIn"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": "https://twitter.com"
+            },
+            "aria": "Visit me on Twitter"
+          }
+        ]
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/speaker-portrait.png') }}",
+          "width": 340,
+          "height": 400
+        },
+        "heading_level": "h5",
+        "heading": "Janice Rand",
+        "text": "<p>VP of Statistical Analysis +<br>Data Reconfiguration</p>",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": "https://linkedin.com"
+            },
+            "aria": "Visit me on LinkedIn"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": "https://twitter.com"
+            },
+            "aria": "Visit me on Twitter"
+          }
+        ]
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/speaker-portrait.png') }}",
+          "width": 340,
+          "height": 400
+        },
+        "heading_level": "h5",
+        "heading": "Montgomery Scott",
+        "text": "<p>VP of Statistical Analysis +<br>Data Reconfiguration</p>",
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": "https://linkedin.com"
+            },
+            "aria": "Visit me on LinkedIn"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": "https://twitter.com"
+            },
+            "aria": "Visit me on Twitter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "num_to_show",
+    "label": "Number of slides to show at a time",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name" : "desktop",
+        "label" : "Desktop",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "min" : null,
+        "max" : null,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : 4
+      },
+      {
+        "name" : "laptop",
+        "label" : "Laptop",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "min" : null,
+        "max" : null,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : 3
+      },
+      {
+        "name" : "tablet",
+        "label" : "Tablet",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "min" : null,
+        "max" : null,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : 2
+      },
+      {
+        "name" : "mobile",
+        "label" : "Mobile",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "min" : null,
+        "max" : null,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : 1
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "first",
+        "label": "First Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "Text displayed in the prev/next button when directing to the first slide",
+        "default": "Go to First Slide"
+      },
+      {
+        "name": "last",
+        "label": "Last Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "Text displayed in the prev/next button when directing to the last slide",
+        "default": "Go to Last Slide"
+      },
+      {
+        "name": "prev",
+        "label": "Previous Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Previous Slide"
+      },
+      {
+        "name": "next",
+        "label": "Next Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Next Slide"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears on a light background.",
+            "help_text": "",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "slider",
+        "label": "Slider",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "type",
+            "label": "Slider Type",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "&bull; <strong>Slide</strong> ends the slider on the last item<br>&bull; <strong>Loop</strong> loops the contents of the slider for continous sliding<br>&bull; <strong>Rewind</strong> ends the slider on the last item but on clicking next will rewind to the beginning",
+            "help_text": "",
+            "choices": [
+              [
+                "slide",
+                "Slide"
+              ],
+              [
+                "loop",
+                "Loop"
+              ],
+              [
+                "rewind",
+                "Rewind"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "loop"
+          },
+          {
+            "name": "arrow_color",
+            "label": "Arrow Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "name": "arrow_color_hover",
+            "label": "Arrow Color Hover",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "name" : "spacing",
+            "label" : "Space Between Slides",
+            "required" : false,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "suffix": "px",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : null
+          },
+          {
+            "id": "hide_inactive_slide_text",
+            "name": "hide_inactive_slide_text",
+            "label": "Hide Inactive Slide Text",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "id": "active_shadow",
+            "name": "active_shadow",
+            "label": "Active Shadow Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "color": "#0800FF",
+              "opacity": 50
+            }
+          },
+          {
+            "id": "overlay",
+            "name": "overlay",
+            "label": "Overlay",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {}
+          },
+          {
+            "name": "hover_overlay",
+            "label": "Hover Overlay",
+            "required": false,
+            "type": "gradient"
+          },
+          {
+            "label": "Radius",
+            "name": "radius",
+            "type": "number",
+            "display": "text",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "inherited_value": {
+              "default_value_path": "theme.global.borders.radius"
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

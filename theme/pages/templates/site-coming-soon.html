@@ -1,0 +1,28 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/coming-soon.png
+  label: "Coming Soon"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-countdown.html' %}
+
+    {% include_dnd_partial path='../sections/speakers-slider.html' context={
+      "margin": {
+        "top": 0,
+        "bottom": 90
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/cta-box.html' %}
+  {% end_dnd_area %}
+{% endblock %}

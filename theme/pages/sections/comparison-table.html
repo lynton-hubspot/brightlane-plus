@@ -1,0 +1,26 @@
+<!--
+  templateType: section
+  label: Comparison Table
+  description: "A table for comparing multiple options, with optional CTAs."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/comparison-table.png
+-->
+
+{% dnd_section
+  padding={
+    "default": {
+      "top": 90,
+      "bottom": 90
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 60
+    }
+  }
+%}
+  {% dnd_module
+    path="../modules/Comparison Table",
+    section_id="{{ context.section_id || null }}"
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

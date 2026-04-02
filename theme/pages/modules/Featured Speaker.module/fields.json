@@ -1,0 +1,844 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "image",
+    "label": "Image",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": false,
+        "resizable": true,
+        "show_loading" : false,
+        "type": "image",
+        "default": {
+          "size_type" : "exact",
+          "src": "{{ get_asset_url('../../assets/images/img-speaker.png') }}",
+          "width": 560,
+          "height": 657,
+          "alt": null,
+          "loading": "lazy"
+        }
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "text",
+    "label": "Text",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "Eyebrow Lorem"
+        ],
+        "occurrence": {
+          "min": 0,
+          "default": 1
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "About the Speaker"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+      },
+      {
+        "id": "speaker_name",
+        "name": "speaker_name",
+        "label": "Speaker Name",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "James T. Kirk"
+      },
+      {
+        "id": "speaker_title",
+        "name": "speaker_title",
+        "label": "Speaker Title",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "VP of Statistical Analysis + Data Reconfiguration"
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Phasellus hendrerit. Pellentesque aliquet nibh nec urna. In nisi neque, aliquet vel, dapibus id, mattis vel, nisi. Sed pretium, ligula sollicitudin laoreet viverra, tortor libero sodales leo, eget blandit nunc tortor eu nibh. Nullam mollis. Ut justo. Suspendisse potenti. Sed egestas, ante et vulputate volutpat, eros pede semper est, vitae luctus metus libero eu augue. Morbi purus libero, faucibus adipiscing, commodo quis, gravida id, est. Sed lectus. Praesent elementum hendrerit tortor.</p>"
+      },
+      {
+        "name": "socials",
+        "label": "Socials",
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "sorting_label_field": "platform",
+          "default": 2
+        },
+        "children": [
+          {
+            "id": "platform",
+            "name": "platform",
+            "label": "Platform",
+            "required": true,
+            "display": "select",
+            "choices": [
+              [
+                "facebook",
+                "Facebook"
+              ],
+              [
+                "twitter",
+                "Twitter"
+              ],
+              [
+                "linkedin",
+                "LinkedIn"
+              ],
+              [
+                "instagram",
+                "Instagram"
+              ],
+              [
+                "pinterest",
+                "Pinterest"
+              ],
+              [
+                "youtube",
+                "YouTube"
+              ],
+              [
+                "blog",
+                "Blog"
+              ],
+              [
+                "other",
+                "Other"
+              ]
+            ],
+            "type": "choice",
+            "default": "facebook"
+          },
+          {
+            "name": "icon",
+            "label": "Icon",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "icon",
+            "visibility": {
+              "controlling_field": "platform",
+              "operator": "EQUAL",
+              "controlling_value_regex": "other"
+            },
+            "default": {
+              "name": "tumblr",
+              "unicode": "f173",
+              "type": "REGULAR"
+            }
+          },
+          {
+            "name": "link",
+            "label": "Link",
+            "required": true,
+            "supported_types": [
+              "EXTERNAL"
+            ],
+            "type": "url",
+            "default": {
+              "type": "EXTERNAL",
+              "href": "https://www.facebook.com"
+            }
+          },
+          {
+            "name": "aria",
+            "label": "Link Title",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "help_text": "Accessible text to let screen reader users know where the link leads.",
+            "default": "Visit us on Facebook"
+          }
+        ],
+        "tab": "CONTENT",
+        "type": "group",
+        "default": [
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": "https://linkedin.com"
+            },
+            "aria": "Visit me on LinkedIn"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": "https://twitter.com"
+            },
+            "aria": "Visit me on Twitter"
+          }
+        ]
+      },
+      {
+        "label": "Add CTA",
+        "id": "add_cta",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": "add_cta",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "occurrence": {
+          "min": null,
+          "max": 2,
+          "sorting_label_field": null,
+          "default": 1
+        },
+        "children": [
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "text-link"
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Get Started"
+          },
+          {
+            "name": "link",
+            "label": "Link",
+            "required": false,
+            "locked": false,
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG"
+            ],
+            "type": "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          {
+            "color": "primary",
+            "text": "Learn More",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "layout",
+    "label": "Layout",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "placement",
+        "label": "Placement",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "left",
+            "Image to Left of Text"
+          ],
+          [
+            "right",
+            "Image to Right of Text"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "left"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "Change vertical alignment and placement of the content.",
+    "default": {}
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears against a light background.",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          }
+        ]
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "animation",
+            "label": "Animation",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "in",
+                "Fade In"
+              ],
+              [
+                "up",
+                "Fade In Up"
+              ],
+              [
+                "right",
+                "Fade In Right"
+              ],
+              [
+                "down",
+                "Fade In Down"
+              ],
+              [
+                "left",
+                "Fade In Left"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "right"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          },
+          {
+            "name": "lists",
+            "label": "Lists",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "lists.columns",
+                "name": "columns",
+                "label": "Columned List",
+                "type": "boolean",
+                "inline_help_text": "Split lists into two columns.",
+                "default": false
+              },
+              {
+                "id": "lists.spacing",
+                "name" : "spacing",
+                "label" : "Space between list items",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "suffix": "px",
+                "type" : "number",
+                "min" : null,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : 25
+              },
+              {
+                "id": "lists.type",
+                "name": "type",
+                "label": "Bullet Type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "Change the bullet design for unordered lists (ul).",
+                "help_text": "",
+                "choices": [
+                  [
+                    "25CF",
+                    "Disc"
+                  ],
+                  [
+                    "25CB",
+                    "Circle"
+                  ],
+                  [
+                    "25A0",
+                    "Square"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ],
+                  [
+                    "fontawesome",
+                    "FontAwesome Icon"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "image"
+              },
+              {
+                "name": "size",
+                "label": "Bullet Size",
+                "type": "number",
+                "min": 0,
+                "step": 0.5,
+                "suffix": "em",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                }
+              },
+              {
+                "name": "offset",
+                "label": "Bullet Offset",
+                "type": "number",
+                "inline_help_text": "Bullets not of the same size as your text may not align correctly. Add an offset to adjust the alignment.",
+                "suffix": "em",
+                "step": 0.1
+              },
+              {
+                "id": "lists.icon",
+                "name": "icon",
+                "label": "Bullet Icon",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "icon",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "fontawesome"
+                },
+                "default": {}
+              },
+              {
+                "id": "lists.color",
+                "name": "color",
+                "label": "Bullet Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "NOT_EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "color": null,
+                  "opacity": 100
+                }
+              },
+              {
+                "id": "lists.image",
+                "name": "image",
+                "label": "Bullet Image",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": false,
+                "resizable": true,
+                "show_loading" : false,
+                "type": "image",
+                "visibility": {
+                  "controlling_field": "lists.type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/icons/check-circle.svg') }}",
+                  "alt": null,
+                  "loading": "disabled",
+                  "width": 25,
+                  "height": 25
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+
+          {
+            "name": "icons",
+            "label": "Icons",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "enclose",
+                "name": "enclose",
+                "label": "Enclose Icons?",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "Adds a background and padding around the icons.",
+                "default": true
+              },
+              {
+                "name": "color",
+                "label": "Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                }
+              },
+              {
+                "name": "hover_color",
+                "label": "Hover Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                }
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "enclose",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": true,
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                }
+              },
+              {
+                "name": "bg_hover_color",
+                "label": "Background Hover Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "enclose",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": true,
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                }
+              },
+              {
+                "name": "border",
+                "label": "Border",
+                "required": false,
+                "locked": false,
+                "children": [
+                  {
+                    "name": "style",
+                    "label": "Style",
+                    "required": false,
+                    "locked": false,
+                    "inline_help_text": "",
+                    "help_text": "",
+                    "type": "border",
+                    "allow_custom_border_sides": false
+                  },
+                  {
+                    "name": "hover_color",
+                    "label": "Hover Color",
+                    "required": false,
+                    "locked": false,
+                    "inline_help_text": "",
+                    "help_text": "",
+                    "type": "color",
+                    "visibility": {
+                      "hidden_subfields": {
+                        "opacity": true
+                      }
+                    }
+                  },
+                  {
+                    "label": "Radius",
+                    "name": "radius",
+                    "type": "number",
+                    "display": "number",
+                    "suffix": "px",
+                    "max": null,
+                    "min": null,
+                    "inherited_value": {
+                      "default_value_path": "theme.icons.enclosed.radius"
+                    }
+                  }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                  "controlling_field": "enclose",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": true
+                },
+                "default": {}
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

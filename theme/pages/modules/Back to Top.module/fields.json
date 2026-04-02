@@ -1,0 +1,77 @@
+[
+  {
+    "id": "remove",
+    "name": "remove",
+    "label": "Remove from this Page",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": false
+  },
+  {
+    "id": "text",
+    "name": "text",
+    "label": "Text",
+    "required": false,
+    "locked": false,
+    "validation_regex": "",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "placeholder": "",
+    "inline_help_text": "",
+    "help_text": "",
+    "visibility": {
+      "controlling_field": "remove",
+      "operator": "EQUAL",
+      "controlling_value_regex": false
+    },
+    "default": "Go Back Up"
+  },
+  {
+  "name": "styles",
+  "label": "Styles",
+  "children": [
+    {
+      "name": "text_color",
+      "label": "Text Color",
+      "required": false,
+      "locked": false,
+      "inline_help_text": "",
+      "help_text": "",
+      "type": "color",
+      "visibility": {
+        "controlling_field": "remove",
+        "operator": "EQUAL",
+        "controlling_value_regex": false
+      },
+      "default": {
+        "color": null,
+        "opacity": 100
+      }
+    },
+    {
+      "name": "bg_color",
+      "label": "Background Color",
+      "required": false,
+      "locked": false,
+      "inline_help_text": "",
+      "help_text": "",
+      "type": "color",
+      "visibility": {
+        "controlling_field": "remove",
+        "operator": "EQUAL",
+        "controlling_value_regex": false
+      },
+      "default": {
+        "color": null,
+        "opacity": 100
+      }
+    }
+  ],
+  "type": "group",
+  "tab": "STYLE"
+  }
+]

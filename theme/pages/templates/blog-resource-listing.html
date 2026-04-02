@@ -1,0 +1,100 @@
+<!--
+  templateType: blog_listing
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/resource-listing.png
+  label: "Resource Listing"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-simple-scanline.html', context={
+      "heading": "Resource Listing",
+      "eyebrow": [],
+      "styles": {
+        "text": {
+          "alignment": "center"
+        }
+      },
+      "padding": {
+        "default": {
+          "top": 210,
+          "bottom": 100
+        }
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/blog-slider.html', context={
+      bg_color: theme.global.colors.background_color.color,
+      margin: { "default": {} },
+      slides: {
+        show_read_more: false
+      },
+      heading: {
+        heading: "Featured Resources Go Here Lorem Ipsum",
+        subheading: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis.",
+        add_cta: false
+      },
+      styles: {
+        slider: {
+          slide_style: "thumbnail",
+          spacing: 30
+        }
+      }
+    } %}
+
+    {% dnd_section %}
+      {% dnd_module
+        path="../modules/Theme Divider"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={
+      "default": {
+        "top": 90,
+        "bottom": 90
+      },
+      "mobile": {
+        "top": 60,
+        "bottom": 60
+      }
+    } %}
+      {% dnd_column %}
+        {% dnd_row
+          padding={
+            "bottom": 30
+          }
+        %}
+          {% dnd_module
+            path="../modules/Theme Rich Text",
+            heading="All Resources",
+            text="",
+            eyebrow=[]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Blog Listing"
+            show_summary=false,
+            show_read_more=false,
+            styles={
+              "resource": {
+                "style": "thumbnail"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/two-col-text-and-form.html' %}
+  {% end_dnd_area %}
+{% endblock %}

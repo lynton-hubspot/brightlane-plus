@@ -1,0 +1,411 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": null
+  },
+  {
+    "id": "gallery_type",
+    "name": "gallery_type",
+    "label": "Gallery Type",
+    "required": true,
+    "locked": false,
+    "type": "choice",
+    "default": "images",
+    "choices": [
+      [
+        "images",
+        "Images"
+      ],
+      [
+        "links-and-images",
+        "Links and Images"
+      ]
+    ]
+  },
+  {
+    "id": "images",
+    "name": "images",
+    "label": "Images",
+    "required": false,
+    "locked": false,
+    "type": "image",
+    "inline_help_text": "It's recommended that all images share the same aspect ratio for this module. The dimensions of the first image will be used to create the frame for the rest.",
+    "visibility": {
+      "controlling_field": "gallery_type",
+      "controlling_value_regex": "images",
+      "operator": "EQUAL"
+    },
+    "occurrence": {
+      "min": 1,
+      "default": 10
+    },
+    "default": [
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      },
+      {
+        "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+        "width": 355,
+        "height": 486,
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "id": "links_and_images",
+    "name": "links_and_images",
+    "label": "Links and Images",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "visibility": {
+      "controlling_field": "gallery_type",
+      "controlling_value_regex": "links-and-images",
+      "operator": "EQUAL"
+    },
+    "default": [
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        },
+        "link": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      }
+    ],
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "links_and_images.image",
+      "default": 10
+    },
+    "children": [
+      {
+        "id": "links_and_images.image",
+        "name": "image",
+        "label": "Image",
+        "required": true,
+        "locked": false,
+        "type": "image",
+        "inline_help_text": "It's recommended that all images share the same aspect ratio for this module. The dimensions of the first image will be used to create the frame for the rest.",
+        "default": {
+          "src": "{{ get_asset_url('../../assets/images/ring-carousel-placeholder.png') }}",
+          "width": 355,
+          "height": 486,
+          "alt": ""
+        }
+      },
+      {
+        "id": "links_and_images.link",
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "strings",
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "instructions",
+        "name": "instructions",
+        "label": "Instructions",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Click + Drag To Explore"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "instructions_background",
+        "name": "instructions_background",
+        "label": "Instructions Background",
+        "required": false,
+        "locked": false,
+        "type": "color"
+      },
+      {
+        "id": "instructions_text",
+        "name": "instructions_text",
+        "label": "Instructions Text",
+        "required": false,
+        "locked": false,
+        "type": "color"
+      },
+      {
+        "id": "perspective",
+        "name": "perspective",
+        "label": "Perspective",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "default": 1800,
+        "inline_help_text": "The higher this number, the shallower the ring will appear."
+      },
+      {
+        "id": "perspective_mobile",
+        "name": "perspective_mobile",
+        "label": "Perspective (Mobile)",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "default": 1800,
+        "inline_help_text": "The higher this number, the shallower the ring will appear."
+      },
+      {
+        "id": "depth",
+        "name": "depth",
+        "label": "Depth",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "default": -10,
+        "suffix": "px"
+      },
+      {
+        "id": "depth_mobile",
+        "name": "depth_mobile",
+        "label": "Depth (Mobile)",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "default": -10,
+        "suffix": "px"
+      },
+      {
+        "id": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "min": 0,
+        "default": 20,
+        "suffix": "px"
+      },
+      {
+        "id": "gap_mobile",
+        "name": "gap_mobile",
+        "label": "Gap (mobile)",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "min": 0,
+        "default": 20,
+        "suffix": "px"
+      }
+    ]
+  }
+]

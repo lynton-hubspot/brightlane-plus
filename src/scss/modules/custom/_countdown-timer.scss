@@ -1,0 +1,71 @@
+.countdown-timer {
+  &:not(.init) {
+    visibility: hidden;
+  }
+
+  &__list {
+    @include unlist;
+
+    display: flex;
+
+    .text--center & {
+      justify-content: center;
+    }
+
+    .text--right & {
+      justify-content: flex-end;
+    }
+
+    @include bp(tablet-portrait, true) {
+      .text-mobile--center & {
+        justify-content: center;
+      }
+
+      .text-mobile--right & {
+        justify-content: flex-end;
+      }
+
+      .text-mobile--left & {
+        justify-content: flex-start;
+      }
+    }
+
+    li {
+      padding: 1rem;
+      position: relative;
+
+      @include bp(tablet-portrait) {
+        padding: 1rem 3rem;
+      }
+    }
+  }
+
+  &__unit {
+    & + & {
+      &::before {
+        content: '';
+        margin: auto;
+        position: absolute;
+        display: block;
+        border-left: 1px solid var(--divider, var(--eyebrow-accent-color));
+        height: 60%;
+        top: 0;
+        bottom: 0;
+        left: 0;
+      }
+    }
+  }
+
+  &__number {
+    margin-bottom: 5px;
+    font-size: var(--number-size, var(--h1-size));
+
+    @include bp(tablet-portrait, true) {
+      font-size: var(--number-mobile-size, var(--number-size, var(--h1-mobile-size)));
+    }
+  }
+
+  &__label {
+    margin: 0;
+  }
+}

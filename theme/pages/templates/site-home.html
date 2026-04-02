@@ -1,0 +1,49 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/home.png
+  label: "Home - Single Event"
+-->
+
+{% set template_body_classes = 'template-site-home' %}
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-two-col.html', context={
+      "module": {
+        "module": {
+          "scanlines": true
+        }
+      },
+      "text_styles": {
+        "heading_size": 120,
+        "heading_size_mobile": 65
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/counter.html' context={
+      section_id: 'main'
+    } %}
+
+    {% include_dnd_partial path='../sections/two-col-image-right.html' %}
+
+    {% include_dnd_partial path='../sections/tabs.html' %}
+
+    {% include_dnd_partial path='../sections/timeline.html' %}
+
+    {% include_dnd_partial path='../sections/speakers-slider.html' %}
+
+    {% include_dnd_partial path='../sections/pricing-boxes.html' %}
+
+    {% include_dnd_partial path='../sections/testimonial-slider.html' %}
+
+    {% include_dnd_partial path='../sections/cta-box.html' %}
+  {% end_dnd_area %}
+{% endblock %}

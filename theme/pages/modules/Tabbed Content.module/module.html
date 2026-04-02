@@ -1,0 +1,52 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{% macro tab_id(loop) %}{{ name }}-{{ loop.index }}{% endmacro %}
+
+{% call modules.module_wrapper(module) %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+
+  <div class="tabs tabs--{{ module.orientation }} {% if module.orientation == 'horizontal' %}tabs--style-{{ module.styles.tabs.tab_style }}{% endif %}" data-direction="{{ module.orientation }}">
+    {% if module.tabs|count > 1 %}
+      <ul class="tabs__navigation tabs__navigation--desktop tabs__navigation--{{ module.orientation }}" role="tablist">
+        {% for tab in module.tabs %}
+          <li role="tab" data-label="{{ tab.title|escape }}" aria-controls="{{ tab_id(loop) }}" aria-selected="false" tabindex="0" class="tabs__navigation-item {{ 'button button--horizontal-tabs' if module.orientation == 'horizontal' and module.styles.tabs.tab_style == 'button' }}">
+            <span>{{ tab.title }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% for tab in module.tabs %}
+      {% set tab_loop = loop %}
+      <div class="tabs__navigation tabs__navigation--mobile">
+        {% set tab_loop = loop %}
+        <div role="tab" aria-selected="false" aria-controls="{{ tab_id(loop) }}" tabindex="0" class="tabs__navigation-item">
+          {{ tab.title }}
+        </div>
+      </div>
+      <section class="tabs__body {{ 'tabs__body--has-card' if tab.card_background.src }} module-wrapper {{ 'module-wrapper--light' if tab.light_mode else 'module-wrapper--base' }}" id="{{ tab_id(loop) }}" role="tabpanel" tabindex="0" aria-label="Tab {{ loop.index }} of {{ module.tabs|count }}">
+        {{ fields.image_field(tab.card_background, {
+          class: 'tabs__card-background'
+        }) }}
+        <div class="tabs__body-content">
+          {% for row in tab.rows %}
+            {% set row_loop = loop %}
+            <div class="tabs__row row-fluid vertical-align--{{ row.vertical_alignment }}" {% if row.max_width %}style="max-width: {{ row.max_width }}px;{% endif %}">
+              {% for column in row.columns %}
+                <div class="tabs__content widget-span span{{ column.width }}">
+                  {% if column.type == "text" %}
+                    {{ modules.theme_text(column, module.styles.text) }}
+                  {% else %}
+                    {{ modules.media(column, column.form_heading, "", [tab_id(tab_loop), row_loop.index, loop.index, 'media']|join('-')) }}
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% endcall %}

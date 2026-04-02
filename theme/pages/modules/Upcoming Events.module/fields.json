@@ -1,0 +1,742 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+        ],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 0
+        }
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "See This Speaker"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": ""
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "events",
+    "label": "Events",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": null,
+      "sorting_label_field": "events.heading",
+      "default": 2
+    },
+    "children": [
+      {
+        "id": "date",
+        "name": "date",
+        "label": "Date",
+        "required": true,
+        "locked": false,
+        "type": "date",
+        "default": 1677624671123
+      },
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 1
+        }
+      },
+      {
+        "id": "events.heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "See This Speaker"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h4"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": ""
+      },
+      {
+        "name": "details",
+        "label": "Details",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          "Monday, February 28th",
+          "10am",
+          "Mainstage"
+        ],
+        "occurrence": {
+          "min": 0,
+          "max": null,
+          "default": 1
+        }
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      },
+      {
+        "label": "Add CTA",
+        "id": "events.add_cta",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": "events.add_cta",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "occurrence": {
+          "min": null,
+          "max": 1,
+          "sorting_label_field": null,
+          "default": 1
+        },
+        "children": [
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "text-link"
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "View Event Details"
+          },
+          {
+            "name" : "link",
+            "label" : "Link",
+            "required" : false,
+            "locked" : false,
+            "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+            "type" : "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : {
+              "url" : {
+                "content_id" : null,
+                "type" : "EXTERNAL",
+                "href" : "https://www.example.com"
+              },
+              "open_in_new_tab" : false,
+              "no_follow" : false
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          {
+            "color": "text-link",
+            "text": "View Event Details",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "date": 1677624671123,
+        "heading_level": "h4",
+        "heading": "Speaker Session Title Goes Here Lorem Ipsum Dolor Sit Amet Elit Sed Risus",
+        "details": [
+          "Monday, February 28th",
+          "10am",
+          "Mainstage"
+        ],
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "text-link",
+            "text": "View Event Details",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "date": 1677711138850,
+        "heading_level": "h4",
+        "heading": "Speaker Session Title Goes Here Lorem Ipsum Dolor Sit Amet Elit Sed Risus",
+        "details": [
+          "Tuesday, March 1st",
+          "2pm",
+          "Conference Room B"
+        ],
+        "add_cta": true,
+        "cta": [
+          {
+            "color": "text-link",
+            "text": "View Event Details",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Add CTA",
+    "id": "add_cta",
+    "name": "add_cta",
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "label": "CTA",
+    "name": "cta",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field": "add_cta",
+      "operator": "EQUAL",
+      "controlling_value_regex": true
+    },
+    "occurrence": {
+      "min": null,
+      "max": 1,
+      "sorting_label_field": null,
+      "default": 1
+    },
+    "children": [
+      {
+        "name": "color",
+        "label": "Color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "primary",
+            "Primary"
+          ],
+          [
+            "secondary",
+            "Secondary"
+          ],
+          [
+            "tertiary",
+            "Tertiary"
+          ],
+          [
+            "text-link",
+            "Text Link"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "primary"
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "View The Full Agenda"
+      },
+      {
+        "name" : "link",
+        "label" : "Link",
+        "required" : false,
+        "locked" : false,
+        "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+        "type" : "link",
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : "https://www.example.com"
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "color": "primary",
+        "text": "View The Full Agenda",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "tab": "STYLE",
+    "type": "group",
+    "default": {
+      "light_mode": false
+    },
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Check this if the module appears on a light background.",
+            "help_text": "",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "events",
+        "label": "Events",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "name": "month_font_weight",
+            "label": "Month Font Weight",
+            "required": false,
+            "locked": false,
+            "type": "choice",
+            "choices": [
+              [
+                "100",
+                "Thin"
+              ],
+              [
+                "300",
+                "Light"
+              ],
+              [
+                "400",
+                "Normal"
+              ],
+              [
+                "600",
+                "Semibold"
+              ],
+              [
+                "700",
+                "Bold"
+              ],
+              [
+                "800",
+                "Extrabold"
+              ],
+              [
+                "900",
+                "Black"
+              ]
+            ]
+          },
+          {
+            "id": "month_font_size",
+            "name": "month_font_size",
+            "label": "Month Font Size",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "min": 12,
+            "max": 30
+          },
+          {
+            "name": "day_font_weight",
+            "label": "Day Font Weight",
+            "required": false,
+            "locked": false,
+            "type": "choice",
+            "choices": [
+              [
+                "100",
+                "Thin"
+              ],
+              [
+                "300",
+                "Light"
+              ],
+              [
+                "400",
+                "Normal"
+              ],
+              [
+                "600",
+                "Semibold"
+              ],
+              [
+                "700",
+                "Bold"
+              ],
+              [
+                "800",
+                "Extrabold"
+              ],
+              [
+                "900",
+                "Black"
+              ]
+            ]
+          },
+          {
+            "id": "day_font_size",
+            "name": "day_font_size",
+            "label": "Day Font Size",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "suffix": "px",
+            "min": 12,
+            "max": 100
+          },
+          {
+            "id": "date_background_color",
+            "name": "date_background_color",
+            "label": "Date Background Color",
+            "required": false,
+            "locked": false,
+            "type": "color"
+          },
+          {
+            "id": "date_text_color",
+            "name": "date_text_color",
+            "label": "Date Text Color",
+            "required": false,
+            "locked": false,
+            "type": "color"
+          },
+          {
+            "name": "date_border_radius",
+            "label": "Date Border Radius",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "number",
+            "suffix": "px",
+            "min": 0
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "border",
+            "allow_custom_border_sides": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

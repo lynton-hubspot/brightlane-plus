@@ -1,0 +1,28 @@
+<!--
+  templateType: section
+  label: Simple Form
+  description: "Simple form with a heading."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/simple-form.png
+-->
+
+{% dnd_section
+  max_width=770,
+  background_color="{{ context.bg_color || null }}",
+  padding={{ context.padding || {'bottom': 60} }},
+  background_image={{ context.bg_image || null }}
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Form",
+        styles={
+          "module": {
+            "scanlines": context.scanlines if context.scanlines is defined else true
+          }
+        },
+        section_id="{{ context.section_id || null }}"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

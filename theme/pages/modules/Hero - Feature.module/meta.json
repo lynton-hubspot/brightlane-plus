@@ -1,0 +1,23 @@
+{
+  "label": "Hero - Feature",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "",
+  "host_template_types": [
+    "PAGE",
+    "BLOG_LISTING"
+  ],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true,
+  "icon": "../../../assets/icons/modules/hero-feature.svg",
+  "inline_help_text": "A full-width hero. <strong>Set this module's section's Content Alignment to Full Width</strong>",
+  "categories": [
+    "body_content",
+    "design",
+    "media"
+  ]
+}

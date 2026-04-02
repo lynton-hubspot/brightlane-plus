@@ -1,0 +1,123 @@
+@use "sass:map";
+
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/misc";
+@import "src/scss/variables/misc-variables";
+
+.featured-events-slider {
+  $block: &;
+
+  @include bp(tablet-portrait) {
+    &__heading {
+      padding-right: 90px;
+    }
+
+    .splide {
+      position: relative;
+      overflow: visible;
+
+      &__arrows {
+        position: absolute;
+        bottom: 100%;
+        right: 0;
+        margin: 0;
+        margin-bottom: 50px;
+      }
+    }
+  }
+
+  &--glow {
+    .splide {
+      --glow-size: calc(var(--glow-spread-radius) + var(--glow-blur-radius));
+      --glow-left: calc(var(--glow-offset-x) * -1 + var(--glow-size));
+      --glow-right: calc(var(--glow-offset-x) + var(--glow-size));
+      --glow-top: calc(var(--glow-offset-y) * -1 + var(--glow-size) + 30px);
+      --glow-bottom: calc(var(--glow-offset-y) + var(--glow-size) - 30px);
+
+      overflow: visible;
+
+      &__track {
+        padding: var(--glow-top) var(--glow-right) var(--glow-bottom) var(--glow-left) !important;
+        margin: calc(var(--glow-top) * -1) calc(var(--glow-right) * -1) calc(var(--glow-bottom) * -1) calc(var(--glow-left) * -1);
+      }
+    }
+
+    #{$block}__card {
+      transition: 0.2s;
+
+      @include hover-state {
+        box-shadow: var(--glow);
+        transform: translateY(-30px);
+      }
+    }
+  }
+
+  &__heading {
+    margin-bottom: 50px;
+  }
+
+  &__card {
+    background-color: var(--slide-background, var(--medium-light-bg));
+    border-radius: var(--slide-border-radius);
+  }
+
+  &__image {
+    position: relative;
+    z-index: map.get($layers, top);
+  }
+
+  &__image-tag {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    padding: 15px;
+    z-index: map.get($layers, top);
+    background-color: var(--tag-background, var(--accent-hover-color));
+    color: var(--tag-text, var(--background-color));
+    font-size: 1.125em;
+
+    @include bp(tablet-portrait) {
+      left: 40px;
+    }
+
+    p {
+      color: inherit;
+    }
+
+    * {
+      margin: 0;
+    }
+  }
+
+  &__text {
+    padding: 20px;
+
+    @include bp(tablet-portrait) {
+      padding: 40px;
+    }
+  }
+
+  &__details {
+    margin-bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.9375em;
+
+    & + & {
+      margin-top: 0;
+    }
+  }
+
+  &__detail-item {
+    display: inline-block;
+
+    &:not(:last-child) {
+      &::after {
+        content: '•';
+        color: var(--eyebrow-accent-color);
+        margin: 0 0.5ex;
+      }
+    }
+  }
+}

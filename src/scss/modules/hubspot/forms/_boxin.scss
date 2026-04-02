@@ -1,0 +1,33 @@
+@use "sass:map";
+
+.theme-form {
+  &--boxin {
+    position: relative;
+    padding-top: var(--padding-top-boxin);
+    padding-right: var(--padding-right-boxin);
+    padding-bottom: var(--padding-bottom-boxin);
+    padding-left: var(--padding-left-boxin);
+    border: var(--boxin-border);
+    border-radius: var(--boxin-radius);
+    background-color: var(--boxin-bg);
+  }
+}
+
+.theme-form-wrapper {
+  position: relative;
+
+  &--boxin {
+    &::after {
+      content: '';
+      z-index: map.get($layers, behind);
+      background-image: var(--boxin-shadow-image);
+      background-color: var(--boxin-shadow-color);
+      border-radius: var(--boxin-radius);
+      position: absolute;
+      top: var(--boxin-shadow-offset-y);
+      left: var(--boxin-shadow-offset-x);
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<!--
+  templateType: blog_listing
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/case-study-listing.png
+  label: "Case Study Listing"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% if !blog_author && !tag %}
+    {% dnd_area "main_hero" %}
+      {% dnd_section
+        max_width=1440,
+        padding={
+          "default": {
+            "top": 181
+          }
+        }
+      %}
+        {% dnd_column %}
+          {% dnd_row %}
+            {% dnd_module path="../modules/Blog Featured Posts"
+              number_posts=4,
+              styles={
+                "module": {
+                  "style": "feature-card"
+                }
+              }
+            %}{% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  {% endif %}
+
+  {% dnd_area "post_listing" %}
+    {% dnd_section
+      max_width=1440,
+      padding={
+        "default": {
+          "top": 90,
+          "bottom": 90
+        },
+        "mobile": {
+          "top": 60,
+          "bottom": 60
+        }
+      }
+    %}
+      {% dnd_module path="../modules/Blog Listing"
+        show_summary=false,
+        styles={
+          "resource": {
+            "style": "thumbnail",
+            "use_masonry_layout": true,
+            "glow_on_hover": true,
+            "background_color": {
+              "color": theme.global.colors.background_medium_light.color,
+              "opacity": 100
+            },
+            "gap": 30
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path="../sections/simple-form.html", context={
+      bg_color: theme.global.colors.background_medium_light.color,
+      scanlines: false,
+      padding: {
+        "default": {
+          "top": 90,
+          "bottom": 90
+        },
+        "mobile": {
+          "top": 60,
+          "bottom": 60
+        }
+      }
+    } %}
+  {% end_dnd_area %}
+{% endblock %}

@@ -1,0 +1,58 @@
+.person {
+  &:not(.module-wrapper),
+  .module-wrapper__inner {
+    display: flex;
+
+    @include bp(tablet-landscape) {
+      align-items: center;
+    }
+
+    @include bp(tablet-landscape, true) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__bio {
+    font-size: 0.9375rem;
+
+    > p {
+      margin: 0.5em 0;
+    }
+  }
+
+  &__avatar {
+    max-width: 116px;
+    aspect-ratio: 1 / 1;
+    margin-right: 40px;
+    flex-shrink: 0;
+
+    @include bp(tablet-landscape, true) {
+      margin-right: 0;
+      margin-bottom: 20px;
+    }
+
+    img {
+      object-fit: cover;
+      border-radius: 1000px;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__social {
+    margin-top: 1.5em;
+  }
+}
+
+.people-list {
+  @include unlist;
+
+  > .person {
+    display: flex;
+
+    + .person {
+      margin-top: 3rem;
+    }
+  }
+}

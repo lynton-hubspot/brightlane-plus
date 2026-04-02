@@ -1,0 +1,40 @@
+<!--
+  templateType: section
+  label: Speakers Slider
+  description: "A full width slider to showcase people such as speakers."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/showcase-slider.png
+-->
+
+{% dnd_section
+  full_width=true,
+  background_color="{{ theme.global.colors.background_medium_light.color }}",
+  padding={
+    "default": {
+      "top": 90,
+      "bottom": 90
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 60
+    }
+  },
+  margin={{ context.margin || {
+    "default": {
+      "top": 160,
+      "bottom": 160
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 90
+    }
+  } }}
+%}
+  {% dnd_module path="../modules/Showcase Slider"
+    heading={{ context.heading || null }},
+    slides={{ context.slides || null }},
+    num_to_show={{ context.num_to_show || null }},
+    styles={{ context.styles || null }},
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

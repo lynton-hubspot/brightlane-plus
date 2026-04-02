@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.masonry-gallery__items{display:-ms-grid;display:grid;-ms-grid-columns:;grid-template-columns:repeat(var(--mobile-columns),minmax(0,1fr));gap:var(--gap)}@media (min-width:768px){.masonry-gallery__items{-ms-grid-columns:(minmax(0,1fr))[5];grid-template-columns:repeat(5,minmax(0,1fr))}}@media (min-width:768px){.masonry-gallery__item:first-child{-ms-grid-column:1;-ms-grid-column-span:2;grid-column:1/span 2;grid-row:1/span var(--feature-spans,2)}.masonry-gallery--feature-right .masonry-gallery__item:first-child{grid-column:-3/span 2}.masonry-gallery__item:nth-child(3n-1){-ms-grid-column-span:2;grid-column-end:span 2}}@media not screen and (min-width:768px){.masonry-gallery__item--form,.masonry-gallery__item:first-child{grid-column:1/span var(--mobile-columns)}}.masonry-gallery__item--image img{border-radius:var(--image-border-radius);height:100%;width:100%;-o-object-fit:cover;object-fit:cover}.masonry-gallery__item--video .theme-video{border-radius:var(--image-border-radius);height:100%;width:100%;overflow:hidden}.masonry-gallery__item--video .theme-video img,.masonry-gallery__item--video .theme-video__image{height:100%;width:100%;-o-object-fit:cover;object-fit:cover}

@@ -1,0 +1,87 @@
+@use "sass:map";
+
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/misc";
+@import "src/scss/variables/misc-variables";
+
+.agenda {
+  &__heading {
+    margin-bottom: 40px;
+  }
+
+  &__events {
+    @include unlist;
+
+    > li {
+      padding: 40px 0;
+      border-top: 1px solid;
+
+      &:last-child {
+        border-bottom: 1px solid;
+      }
+    }
+
+    .theme-rich-text {
+      @include bp(tablet-portrait) {
+        display: grid;
+        grid-template-columns: 1fr max-content;
+        align-items: center;
+
+        > * {
+          grid-column: 1;
+        }
+
+        .theme-ctas {
+          grid-column: 2;
+          margin-top: 0;
+          margin-left: 3rem;
+          grid-row: 1;
+        }
+
+        &__speakers {
+          + .theme-ctas {
+            align-self: end;
+          }
+        }
+
+        .tabs--vertical & {
+          display: block;
+
+          .theme-ctas {
+            margin-left: 0;
+            margin-top: 3rem;
+          }
+        }
+      }
+
+      @include bp(desktop) {
+        .theme-ctas {
+          margin-left: 10rem;
+        }
+      }
+
+      &__speakers {
+        margin-top: 1.25em;
+      }
+    }
+
+    .person {
+      &__avatar {
+        @include bp(tablet-portrait) {
+          margin-right: 1em;
+        }
+      }
+
+      &__name {
+        font-size: 1em;
+      }
+
+      &__bio {
+        > * {
+          margin: 0;
+        }
+      }
+    }
+  }
+}

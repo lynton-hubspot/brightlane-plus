@@ -1,0 +1,32 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/event-detail.png
+  label: "Event Detail"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-feature.html' %}
+    {% include_dnd_partial path='../sections/two-col-image-right.html' %}
+    {% include_dnd_partial path='../sections/tabs-horizontal.html' %}
+    {% include_dnd_partial path='../sections/testimonial-showcase-slider.html', context={
+      margin: {
+        "default": {
+          "top": 160
+        },
+        "mobile": {
+          "top": 60
+        }
+      }
+    } %}
+    {% include_dnd_partial path='../sections/embedded-map.html' %}
+  {% end_dnd_area %}
+{% endblock %}

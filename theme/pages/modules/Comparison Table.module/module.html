@@ -1,0 +1,123 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+{% set table_styles = module.styles.table %}
+{% require_css %}
+  <style>
+    {% scope_css %}
+      .comparison-table {
+        --highlight-color: {{ table_styles.highlight_column_color.css }};
+        --highlight-radius: {{ table_styles.highlight_border_radius }}px;
+        --column-count: {{ module.columns|count }};
+        --icon-color: {{ module.styles.icons.icon_color.css }};
+        {% if module.styles.icons.icon_height %}
+          --icon-height: {{ module.styles.icons.icon_height }}px;
+        {% endif %}
+      }
+      .comparison-table__row {
+        {{ table_styles.row_border_style.css }}
+      }
+    {% end_scope_css %}
+  </style>
+{% end_require_css %}
+
+{% set classes = ['comparison-table'] %}
+{% if table_styles.row_border_style.left %}
+  {% do classes.append('comparison-table--has-left-border') %}
+{% endif %}
+{% call modules.module_wrapper(module, classes|join(' ')) %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading heading--small") }}
+
+  <table class="comparison-table__table">
+    <thead>
+      <tr>
+        <th scope="col"><span class="screen-reader-text">{{ module.strings.first_column_label }}</span></th>
+
+        {% for column in module.columns %}
+          <th scope="col" class="h4 comparison-table__cell comparison-table__cell--header {{ 'comparison-table__cell--highlight' if column.highlight_column }}">
+            {{ column.column_label }}
+          </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in module.rows %}
+        <tr class="comparison-table__row">
+          <th scope="row" class="subheading comparison-table__cell comparison-table__cell--row-label">
+            {{ row.row_label }}
+          </th>
+
+          {% for column in module.columns %}
+            {% set column_data = row.columns[loop.index0] %}
+            {% set has_value = false %}
+            {% set row_content = '' %}
+            {% if column_data.column_type == 'image' %}
+              {% set has_value = column_data.image.src %}
+              {% set row_content = fields.image_field(column_data.image) %}
+            {% elif column_data.column_type == 'fontawesome' %}
+              {% set has_value = column_data.icon.name %}
+              {% set row_content %}
+                <span class="comparison-table__icon" style="
+                  {% if column_data.icon_height is defined %}--icon-height: {{ column_data.icon_height }}px;{% endif %}
+                  {% if column_data.icon_color.css %}--icon-color: {{ column_data.icon_color.css }};{% endif %}
+                ">
+                  {{ fields.icon_field(column_data.icon) }}
+                </span>
+                <span class="screen-reader-text">{{ column_data.icon_aria_text }}</span>
+              {% endset %}
+            {% elif column_data.column_type == 'text' %}
+              {% set has_value = column_data.text|trim %}
+              {% set row_content = column_data.text %}
+            {% endif %}
+            <td
+              data-label="{{ column.column_label|escape if has_value }}"
+              class="comparison-table__cell comparison-table__cell--{{ 'empty' if not has_value else column_data.column_type }} {{ 'comparison-table__cell--highlight' if column.highlight_column }}"
+            >
+              {{ row_content }}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+
+    <tfoot>
+      <tr>
+        <td class="comparison-table__spacer"></td>
+        {% for column in module.columns %}
+          <td class="comparison-table__cell comparison-table__cell--footer {{ 'comparison-table__cell--highlight' if column.highlight_column }}" data-label="{{ column.column_label|escape }}">
+            {% if column.footer %}
+              {% if column.scratch_footer %}
+                <s class="h3 comparison-table__footer-text comparison-table__footer-text--scratched {{ 'comparison-table__footer-text--scratched--has-image' if table_styles.scratch_through_image.src }}">
+                  {{ column.footer }}
+                  {% if table_styles.scratch_through_image.src %}
+                    <span class="comparison-table__scratch" aria-hidden="true">{{ fields.image_field(table_styles.scratch_through_image) }}</span>
+                  {% endif %}
+                </s>
+              {% else %}
+                <span class="h3 comparison-table__footer-text">{{ column.footer }}</span>
+              {% endif %}
+            {% endif %}
+            {% if column.footer_callout_text %}
+              <span class="comparison-table__footer-callout"
+                style="
+                  {% if column.footer_callout_background_color.color %}
+                    --callout-background: {{ column.footer_callout_background_color.css }};
+                  {% endif %}
+                  {% if column.footer_callout_text_color.color %}
+                    --callout-text: {{ column.footer_callout_text_color.css }};
+                  {% endif %}
+                "
+              >
+                {% if column.footer_callout_link.url.href %}
+                  {{ fields.link_field(column.footer_callout_link, column.footer_callout_text) }}
+                {% else %}
+                  {{ column.footer_callout_text }}
+                {% endif %}
+              </span>
+            {% endif %}
+          </td>
+        {% endfor %}
+      </tr>
+    </tfoot>
+  </table>
+{% endcall %}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "text_left",
+    "name": "text_left",
+    "label": "Text Left",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "occurrence": {
+      "min": 0,
+      "max": null,
+      "default": 2
+    },
+    "default": [
+      "<p><strong>Exciting Conference Name:</strong> May 14-16, 2025</p>",
+      "<p>San Francisco</p>"
+    ]
+  },
+  {
+    "id": "text_right",
+    "name": "text_right",
+    "label": "Text Right",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "occurrence": {
+      "min": 0,
+      "max": null,
+      "default": 1
+    },
+    "default": [
+      "<p>Early bird tickets on sale now! Register by April 1st to save $100!</p>"
+    ]
+  },
+  {
+    "id": "text_mobile",
+    "name": "text_mobile",
+    "label": "Text Mobile",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "occurrence": {
+      "min": 0,
+      "max": null,
+      "default": 1
+    },
+    "default": [
+      "<p>Register now and save $100!</p>"
+    ]
+  },
+  {
+    "id": "link_text",
+    "name": "link_text",
+    "label": "Link Text",
+    "required": false,
+    "locked": false,
+    "type": "text",
+    "default": "Register Today!"
+  },
+  {
+    "id": "link",
+    "name": "link",
+    "label": "Link",
+    "required": false,
+    "locked": false,
+    "type": "link",
+    "default": {
+      "url": {
+        "href": "https://www.example.com",
+        "type": "EXTERNAL"
+      }
+    }
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if the module appears against a light background.",
+            "default": true
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

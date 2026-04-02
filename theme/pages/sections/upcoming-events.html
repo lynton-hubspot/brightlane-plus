@@ -1,0 +1,14 @@
+<!--
+  templateType: section
+  label: Upcoming Events
+  description: "A simple list of events with dates."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/upcoming-events.png
+-->
+
+{% dnd_section
+  max_width=750
+%}
+  {% dnd_module path="../modules/Upcoming Events", section_id="{{ context.section_id || null }}" %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

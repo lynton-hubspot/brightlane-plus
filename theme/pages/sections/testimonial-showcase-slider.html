@@ -1,0 +1,71 @@
+<!--
+  templateType: section
+  label: Testimonial Showcase Slider
+  description: "A testimonial slider using the showcase slider style."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/testimonial-showcase.png
+-->
+
+{% dnd_section
+  full_width=true,
+  background_color="{{ theme.global.colors.background_medium_light.color }}",
+  padding={
+    "default": {
+      "top": 90,
+      "bottom": 90
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 60
+    }
+  },
+  margin={{ context.margin || {
+    "default": {
+      "top": 160,
+      "bottom": 160
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 90
+    }
+  } }}
+%}
+  {% dnd_module path="../modules/Testimonials Slider"
+    slides=[
+      {
+        "quote": '"Brightlane is a theme built with businesses in mind. It is cleanly designed, and has all the right modules to become the perfect website for your company!"',
+        "person_name": "James T. Kirk",
+        "person_title": "Business Owner"
+      },
+      {
+        "quote": '"Brightlane is awesome! Easy-to-use, drag and drop templates that can transform your scaling business with little effort."',
+        "person_name": "Christine Chapel",
+        "person_title": "Business Owner"
+      },
+      {
+        "quote": '"Brightlane is a theme built with businesses in mind. It is cleanly designed, and has all the right modules to become the perfect website for your company!"',
+        "person_name": "Hikaru Sulu",
+        "person_title": "Business Owner"
+      },
+      {
+        "quote": '"Brightlane is awesome! Easy-to-use, drag and drop templates that can transform your scaling business with little effort."',
+        "person_name": "Pavel Chekov",
+        "person_title": "Business Owner"
+      }
+    ],
+    styles={
+      "slider": {
+        "slider_style": "showcase"
+      },
+      "quote": {
+        "quote_accent_color": {
+          "opacity": 100,
+          "color": theme.global.colors.accent.color
+        },
+        "quote_accent_size": 60,
+        "quote_accent_size_mobile": 40
+      }
+    },
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

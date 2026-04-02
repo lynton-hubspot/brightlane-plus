@@ -1,0 +1,16 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/blog-slider.svg",
+  "label": "Blog Slider",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A multi-slide slider to dynamically display blog posts. <strong>Set this module's section's Content Alignment to Full Width</strong>",
+  "categories": [
+    "blog"
+  ]
+}

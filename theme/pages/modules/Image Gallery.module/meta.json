@@ -1,0 +1,16 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/image-slider-01.svg",
+  "label": "Image Slider",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A multi-slide slider with images and captions to highlight information. <strong>Set this module's section's Content Alignment to Full Width</strong>",
+  "categories": [
+    "media"
+  ]
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 26.4.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1920 1080" style="enable-background:new 0 0 1920 1080;" xml:space="preserve">
+<style type="text/css">
+	.st0{opacity:0.5;}
+	.st1{clip-path:url(#SVGID_00000123404776410660763170000001411290695105806497_);}
+	.st2{opacity:0.7;fill:url(#Ellipse_1736_00000022524660747209169770000015527182600444751275_);enable-background:new    ;}
+	.st3{opacity:0.6;fill:url(#Path_88732_00000140733109993837960990000000926249578974180768_);enable-background:new    ;}
+	.st4{opacity:0.3;fill:#FFFFFF;enable-background:new    ;}
+	.st5{opacity:0.47;fill:#FFFFFF;enable-background:new    ;}
+	.st6{opacity:0.3;fill:#FF00D4;enable-background:new    ;}
+	.st7{opacity:0.4;fill:#FF00D4;enable-background:new    ;}
+</style>
+<g class="st0">
+	<defs>
+		<rect id="SVGID_1_" class="st0" width="1920" height="1080"/>
+	</defs>
+	<clipPath id="SVGID_00000016771359000434751860000002657508500883003571_">
+		<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+	</clipPath>
+	
+		<g id="Mask_Group_2" transform="translate(0 -66)" style="clip-path:url(#SVGID_00000016771359000434751860000002657508500883003571_);">
+		<g id="Group_13488" transform="translate(-179 -377)">
+			
+				<linearGradient id="Ellipse_1736_00000140722789173225827260000014059224379386526865_" gradientUnits="userSpaceOnUse" x1="180.1802" y1="1521.3503" x2="179.3632" y2="1522.7313" gradientTransform="matrix(1150 0 0 -1150 -206039 1751416)">
+				<stop  offset="0" style="stop-color:#0800FF"/>
+				<stop  offset="1" style="stop-color:#FF00D4"/>
+			</linearGradient>
+			
+				<circle id="Ellipse_1736" style="opacity:0.7;fill:url(#Ellipse_1736_00000140722789173225827260000014059224379386526865_);enable-background:new    ;" cx="386" cy="541" r="575"/>
+			
+				<linearGradient id="Path_88732_00000141448156087622063770000012593352390974854846_" gradientUnits="userSpaceOnUse" x1="179.9613" y1="1523.1047" x2="179.2762" y2="1522.2067" gradientTransform="matrix(919 0 0 -919 -163045 1400020)">
+				<stop  offset="0" style="stop-color:#0800FF"/>
+				<stop  offset="1" style="stop-color:#FF00D4"/>
+			</linearGradient>
+			
+				<path id="Path_88732" style="opacity:0.6;fill:url(#Path_88732_00000141448156087622063770000012593352390974854846_);enable-background:new    ;" d="
+				M1915.5,383c253.8,0,459.5,205.7,459.5,459.5S2169.3,1302,1915.5,1302S1456,1096.3,1456,842.5S1661.7,383,1915.5,383z"/>
+			<circle id="Ellipse_1744" class="st4" cx="639.5" cy="-47.5" r="182.5"/>
+			<circle id="Ellipse_1751" class="st5" cx="1201" cy="728" r="114"/>
+		</g>
+		<circle id="Ellipse_1752" class="st6" cx="1450" cy="741" r="287"/>
+		<circle id="Ellipse_1753" class="st7" cx="284" cy="19" r="258"/>
+	</g>
+</g>
+</svg>

@@ -1,0 +1,238 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": true,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "id": "anchors",
+    "name": "anchors",
+    "label": "Anchors",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "default": [
+      {
+        "anchor_label": "Anchor Link 1",
+        "type": "anchor",
+        "anchor": "anchor-1"
+      },
+      {
+        "anchor_label": "Anchor Link 2",
+        "type": "anchor",
+        "anchor": "anchor-2"
+      },
+      {
+        "anchor_label": "Anchor Link 3",
+        "type": "anchor",
+        "anchor": "anchor-3"
+      },
+      {
+        "anchor_label": "Anchor Link 4",
+        "type": "anchor",
+        "anchor": "anchor-4"
+      }
+    ],
+    "occurrence": {
+      "min": 0,
+      "max": null,
+      "sorting_label_field": "anchors.anchor_label",
+      "default": 4
+    },
+    "children": [
+      {
+        "id": "anchors.anchor_label",
+        "name": "anchor_label",
+        "label": "Label",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "anchors.type",
+        "name": "type",
+        "label": "Type",
+        "required": true,
+        "locked": false,
+        "type": "choice",
+        "default": "anchor",
+        "choices": [
+          [
+            "anchor",
+            "Anchor"
+          ],
+          [
+            "link",
+            "External Link"
+          ]
+        ]
+      },
+      {
+        "id": "anchors.anchor",
+        "name": "anchor",
+        "label": "Anchor",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "",
+        "validation_regex": "[^\\s]+",
+        "inline_help_text": "This should correspond to the Section ID field of a module elsewhere on the page, or to an anchor placed in a rich text field.",
+        "visibility": {
+          "controlling_field": "anchors.type",
+          "controlling_value_regex": "anchor",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "id": "anchors.link",
+        "name": "link",
+        "label": "Link",
+        "required": true,
+        "locked": false,
+        "type": "link",
+        "default": {},
+        "visibility": {
+          "controlling_field": "anchors.type",
+          "controlling_value_regex": "link",
+          "operator": "EQUAL"
+        }
+      }
+    ]
+  },
+  {
+    "id": "strings",
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "skip_navigation",
+        "name": "skip_navigation",
+        "label": "Skip Navigation",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Skip Navigation"
+      },
+      {
+        "id": "mobile_placeholder",
+        "name": "mobile_placeholder",
+        "label": "Mobile Placeholder",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Jump to Section"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "help_text": "Check this if the text appears against a light background.",
+            "default": false
+          },
+          {
+            "id": "scanlines",
+            "name": "scanlines",
+            "label": "Add scanline background?",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "alignment",
+            "label": "Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          }
+        ]
+      },
+      {
+        "id": "text",
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "group",
+        "children": [
+          {
+            "name": "button_color",
+            "label": "Button Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "text-link"
+          }
+        ]
+      }
+    ]
+  }
+]

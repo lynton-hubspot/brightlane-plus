@@ -1,0 +1,119 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Website Footer
+-->
+
+<footer class="site-footer">
+  {% dnd_area 'footer_dnd_main' label='Footer Main'%}
+
+    {% dnd_section  padding={
+      "default": {
+        "top": 90,
+        "bottom": 60
+      },
+      "mobile": {
+        "top": 45,
+        "bottom": 45
+      }
+    } %}
+      {% dnd_module path="@hubspot/divider", label="Divider", fields={width=100}, color={"color": "#ffffff", "opacity": 100 } %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section vertical_alignment='MIDDLE' padding={
+      "default": {
+        "bottom": 60
+      },
+      "mobile": {
+        "bottom": 45
+      }
+    } %}
+      {% dnd_column width=3 %}
+        {% dnd_row %}
+          {% dnd_module "Logo" path="@hubspot/logo", img={"height": 40} %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=2, offset=3 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Social Follow", label="Social Follow", horizontal_alignment="CENTER" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=3, offset=5 %}
+        {% dnd_row %}
+          {% dnd_module path="@hubspot/simple_menu", orientation="horizontal", menu_tree=[
+              {
+                "isPublished" : false,
+                "pageLinkId" : null,
+                "pageLinkName" : null,
+                "isDeleted" : null,
+                "categoryId" : null,
+                "subCategory" : null,
+                "contentType" : null,
+                "state" : null,
+                "linkLabel" : "Main Pages",
+                "linkUrl" : "https://www.example.com",
+                "linkParams" : null,
+                "linkTarget" : null,
+                "type" : "URL_LINK"
+              },
+              {
+                "isPublished" : false,
+                "pageLinkId" : null,
+                "pageLinkName" : null,
+                "isDeleted" : null,
+                "categoryId" : null,
+                "subCategory" : null,
+                "contentType" : null,
+                "state" : null,
+                "linkLabel" : "Landing Page",
+                "linkUrl" : "https://www.example.com",
+                "linkParams" : null,
+                "linkTarget" : null,
+                "type" : "URL_LINK"
+              },
+              {
+                "isPublished" : false,
+                "pageLinkId" : null,
+                "pageLinkName" : null,
+                "isDeleted" : null,
+                "categoryId" : null,
+                "subCategory" : null,
+                "contentType" : null,
+                "state" : null,
+                "linkLabel" : "Blog",
+                "linkUrl" : "https://www.example.com",
+                "linkParams" : null,
+                "linkTarget" : null,
+                "type" : "URL_LINK"
+              }
+            ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=2, offset=10 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Buttons", cta_alignment="RIGHT" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'bottom': 60} %}
+        {% dnd_module
+          path='@hubspot/rich_text',
+          label='Copyright'
+        %}
+          {% module_attribute 'html' %}
+            <div style="text-align: center;">
+              <p>©Lynton. All rights reserved. <a href="https://www.example.com">Legal Notice</a> | <a href="https://www.example.com">Privacy Policy</a> | <a href="https://www.example.com">Site Map</a></p>
+              <p><span style="color: #FF00D4">♥</span> Made with Care by HubSpot Experts</p>
+            </div>
+          {% end_module_attribute %}
+        {% end_dnd_module %}
+      {# End copyright #}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+</footer>

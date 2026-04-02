@@ -1,0 +1,133 @@
+.hs-form,
+form {
+  .hs-form-field {
+    position: relative;
+    line-height: 1.2;
+
+    + .hs-form-field {
+      margin-top: 1.5rem;
+    }
+
+    > label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font: var(--labels-font);
+      line-height: 1.5em;
+      color: var(--labels-color);
+
+      .hidden-labels & {
+        @include visually-hidden;
+      }
+    }
+
+    .hs-field-desc {
+      margin-top: -0.25rem;
+      margin-bottom: 0.5rem;
+      padding-left: 0;
+      font: var(--help-font);
+      line-height: 1.5em;
+      color: var(--help-color);
+    }
+
+    .input {
+      margin-top: 0;
+    }
+  }
+
+  .hs-button {
+    display: block;
+    margin-top: 2.8rem;
+    min-width: 180px;
+  }
+
+  .hs-recaptcha {
+    margin: 1em 0;
+  }
+}
+
+.theme-form {
+  &--simple {
+    .hs-form {
+      display: flex;
+      align-items: center;
+      position: relative;
+
+      @include bp(tablet-portrait) {
+        border-radius: var(--button-border-radius);
+        background-color: var(--field-bg);
+        border: 1px solid var(--button-simple-form-bg,var (--button-primary-bg));
+        padding: var(--button-border-width);
+
+        &:focus-within {
+          border-color: var(--field-focus);
+        }
+
+        .hs-button {
+          margin: 0;
+          padding-top: 1em;
+          padding-bottom: 1em;
+        }
+      }
+
+      @include bp(tablet-portrait, true) {
+        flex-direction: column;
+
+        .hs-button {
+          margin-top: 1em;
+        }
+      }
+
+      .hs_error_rollup {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+      }
+    }
+
+    .hs-form-field {
+      position: relative;
+
+      > label {
+        font-weight: bold;
+
+        @include bp(tablet-portrait) {
+          margin-bottom: 1.5em;
+          position: absolute;
+          bottom: 100%;
+          left: calc(var(--button-border-radius) / 2);
+        }
+      }
+
+      .hs-error-msgs {
+        display: none !important;
+      }
+
+      .hs-input {
+        border: none;
+        border-radius: var(--button-border-radius);
+
+        &:focus {
+          outline: none;
+        }
+
+        @include bp(tablet-portrait) {
+          padding-left: calc(var(--button-border-radius) / 2);
+        }
+
+        @include bp(tablet-portrait, true) {
+          border: 1px solid var(--button-simple-form-bg, var(--button-primary-bg));
+        }
+      }
+    }
+  }
+}
+
+@import "forms/inputs";
+@import "forms/error";
+@import "forms/form-columns";
+@import "forms/boxin";
+@import "forms/inset-labels";
+@import "forms/left-labels";
+@import "forms/buttons";
+@import "forms/message";

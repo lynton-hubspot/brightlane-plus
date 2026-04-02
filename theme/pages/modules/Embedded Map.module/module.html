@@ -1,0 +1,40 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+
+{% require_css %}
+  <style>
+    {% scope_css %}
+      .embedded-map {
+        {% if module.styles.border.radius %}
+          --radius: {{ module.styles.map.radius }}px;
+        {% endif %}
+      }
+
+      .embedded-map__heading {
+        {{ fields.variable(module.styles.heading.background_color.color, fields.field_color(module.styles.heading.background_color), 'heading-background') }}
+        {{ module.styles.heading.spacing.desktop.css }};
+        {% if module.styles.heading.spacing.desktop.margin.bottom.value %}
+          --heading-margin: {{ module.styles.heading.spacing.desktop.margin.bottom.value }}{{ module.styles.heading.spacing.desktop.margin.bottom.units }};
+        {% endif %}
+      }
+
+      @media not screen and (min-width: 768px) {
+        .embedded-map__heading {
+          {{ module.styles.heading.spacing.mobile.css }};
+          {% if module.styles.heading.spacing.mobile.margin.bottom.value %}
+            --heading-margin: {{ module.styles.heading.spacing.mobile.margin.bottom.value }}{{ module.styles.heading.spacing.mobile.margin.bottom.units }};
+          {% endif %}
+        }
+      }
+    {% end_scope_css %}
+  </style>
+{% end_require_css %}
+
+{% set classes = ['embedded-map'] %}
+{% call modules.module_wrapper(module, classes|join(' ')) %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "embedded-map__heading") }}
+  <div class="embedded-map__embed">
+    {{ module.embed.embed_html }}
+  </div>
+{% endcall %}

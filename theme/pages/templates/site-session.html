@@ -1,0 +1,29 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/session.png
+  label: "Session"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-speaker.html' %}
+
+    {% include_dnd_partial path='../sections/simple-text.html' %}
+
+    {% include_dnd_partial path='../sections/image-gallery.html' %}
+
+    {% include_dnd_partial path='../sections/featured-speaker.html' %}
+
+    {% include_dnd_partial path='../sections/keynotes-slider.html' %}
+
+    {% include_dnd_partial path='../sections/cta-box.html' %}
+  {% end_dnd_area %}
+{% endblock %}

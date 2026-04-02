@@ -1,0 +1,37 @@
+<!--
+  templateType: section
+  label: Featured Speaker
+  description: "A large image and text for displaying the details of a speaker or person."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/featured-speaker.png
+-->
+
+{% dnd_section
+  padding={{ context.padding || "{ 'default': {'top': 60 }, 'mobile': { 'top': 30 } }" }},
+  background_image={{ context.bg_image }}
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Featured Speaker", text={
+        "socials": [
+          {
+            "platform": "linkedin",
+            "link": {
+              "href": "https://linkedin.com"
+            },
+            "aria": "Visit me on LinkedIn"
+          },
+          {
+            "platform": "twitter",
+            "link": {
+              "href": "https://twitter.com"
+            },
+            "aria": "Visit me on Twitter"
+          }
+        ]
+      },
+      section_id="{{ context.section_id || null }}" %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

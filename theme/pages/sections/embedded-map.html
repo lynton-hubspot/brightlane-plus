@@ -1,0 +1,31 @@
+<!--
+  templateType: section
+  label: Embedded Map
+  description: "An embedded map with optional overlay text."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/embedded-map.png
+-->
+
+{% dnd_section
+  max_width=1440,
+  background_image={{ context.bg_image || {
+    "imageUrl": get_asset_url('../../assets/images/background-northern-lights-corners.png'),
+    "backgroundSize": "auto",
+    "backgroundPosition": "MIDDLE_CENTER"
+  } }},
+  padding={
+    "default": {
+      "top": 120,
+      "bottom": 120
+    },
+    "mobile": {
+      "top": 60,
+      "bottom": 60
+    }
+  }
+%}
+  {% dnd_module
+    path="../modules/Embedded Map",
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

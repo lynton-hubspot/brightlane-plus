@@ -1,0 +1,17 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/featured-speaker.svg",
+  "label": "Featured Speaker",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A large image and text for displaying the details of a speaker or person.",
+  "categories": [
+    "body_content",
+    "media"
+  ]
+}

@@ -1,0 +1,40 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/utility.html' as utility %}
+
+{%- call components.styles([
+  module.styles.images.border_radius,
+  module.layout.feature_spans,
+  module.layout.mobile_columns,
+  module.layout.gap
+]) -%}
+  .masonry-gallery {
+    --mobile-columns: {{ module.layout.mobile_columns }};
+    --feature-spans: {{ module.layout.feature_spans }};
+    --gap: {{ module.layout.gap }}px;
+    {{ fields.variable(module.styles.images.border_radius, module.styles.images.border_radius ~ 'px', 'image-border-radius') }}
+  }
+{% endcall %}
+
+{% set classes = utility.set_classes([
+  {
+    class: "masonry-gallery--feature-" ~ module.layout.feature_position,
+    setting: module.layout.feature_position
+  },
+  {
+    class: "masonry-gallery",
+    setting: true
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  <div class="masonry-gallery__items">
+    {% for media in module.media %}
+      {% set animation = "animate animate--fade-" ~ media.animation if media.animation and media.animation != 'none' %}
+      <div class="masonry-gallery__item masonry-gallery__item--{{ media.type }}">
+        {{ modules.media(media, animation = animation, id = name ~ '-' ~ loop.index) }}
+      </div>
+    {% endfor %}
+  </div>
+{% endcall %}

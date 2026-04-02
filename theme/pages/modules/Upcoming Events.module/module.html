@@ -1,0 +1,59 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+
+  {%- call components.styles([
+  module.styles.events.date_background_color.color,
+  module.styles.events.date_text_color.color,
+  module.styles.events.month_font_size,
+  module.styles.events.month_font_weight,
+  module.styles.events.day_font_size,
+  module.styles.events.day_font_weight,
+  module.styles.events.border.css,
+  module.styles.events.border_radius
+]) -%}
+  .upcoming-events {
+    {{ fields.variable(module.styles.events.date_background_color.color, fields.field_color(module.styles.events.date_background_color), 'date-background-color') }}
+    {{ fields.variable(module.styles.events.date_text_color.color, fields.field_color(module.styles.events.date_text_color), 'date-text-color') }}
+    {{ fields.variable(module.styles.events.month_font_size, module.styles.events.month_font_size ~ "px", "month-font-size") }}
+    {{ fields.variable(module.styles.events.month_font_weight, module.styles.events.month_font_weight, "month-font-weight") }}
+    {{ fields.variable(module.styles.events.day_font_size, module.styles.events.day_font_size ~ "px", "day-font-size") }}
+    {{ fields.variable(module.styles.events.day_font_weight, module.styles.events.day_font_weight, "day-font-weight") }}
+    {{ fields.variable(module.styles.events.date_border_radius, module.styles.events.date_border_radius ~ "px", "date-border-radius") }}
+    {{ fields.variable(module.styles.events.border.css, module.styles.events.border.css|replace('border:', '')|replace(';', ''), "event-border") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, 'upcoming-events') %}
+  {{ modules.theme_text(module.heading, module.styles.heading, 'upcoming-events__heading') }}
+  <ul class="upcoming-events__list">
+    {% for event in module.events %}
+      <li class="upcoming-event">
+        <div class="upcoming-event__date">
+          <span class="upcoming-event__month">{{ event.date|format_datetime('MMM') }}</span>
+          <span class="upcoming-event__day">{{ event.date|format_datetime('dd') }}</span>
+        </div>
+        {% set details %}
+          {% if event.details|count > 0 %}
+            <p class="card-tag">
+              {% for detail in event.details %}
+                <span class="card-tag__part">{{ detail }}</span>
+              {% endfor %}
+            </p>
+          {% endif %}
+        {% endset %}
+        {% do event.update({
+          slots: {
+            after_heading: details
+          }
+        }) %}
+        {{ modules.theme_text(event) }}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if module.add_cta %}
+    <div class="upcoming-events__footer">
+      {{ modules.ctas(module) }}
+    </div>
+  {% endif %}
+{% endcall %}

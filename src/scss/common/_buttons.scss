@@ -1,0 +1,213 @@
+.button {
+  @include button;
+
+  position: relative;
+
+  p & {
+    margin: 0.25em;
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
+  .button--play {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  .button--arrow {
+    position: relative;
+    width: 40px;
+    height: 13px;
+    margin-left: 10px;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 0;
+      border-bottom: 1px solid currentColor;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: 0;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: triangle-side(13px);
+      height: triangle-side(13px);
+      border-bottom: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+
+  &__icon {
+    svg {
+      width: 0.75em;
+      height: 0.75em;
+      margin-right: 0.75em;
+      fill: currentColor;
+    }
+  }
+}
+
+.hs-button {
+  @include button;
+
+  border-color: var(--button-form-border, var(--button-form-bg, var(--button-primary-border, var(--button-primary-bg))));
+  background-color: var(--button-form-bg, var(--button-primary-bg));
+  background-image: var(--button-form-bg-image, var(--button-primary-bg-image));
+  color: var(--button-form-text, var(--button-primary-text));
+  text-decoration-color: transparent;
+
+  @include hover-state {
+    border-color: var(--button-form-border-hover, var(--button-form-bg-hover, var(--button-primary-border-hover, var(--button-primary-bg-hover))));
+    background-color: var(--button-form-bg-hover, var(--button-primary-bg-hover));
+    background-image: var(--button-form-bg-image-hover, var(--button-primary-bg-image-hover));
+    color: var(--button-form-text-hover, var(--button-primary-text-hover));
+    text-decoration-color: var(--button-form-underline, var(--button-primary-underline));
+  }
+
+  &:focus-visible {
+    outline: var(--button-border-width) solid var(--button-form-border-hover, var(--button-form-bg-hover, var(--button-primary-border-hover, var(--button-primary-bg-hover))));
+    outline-offset: 4px;
+  }
+
+  .theme-form--simple & {
+    border-color: var(--button-simple-form-border, var(--button-simple-form-bg, var(--button-primary-border, var(--button-primary-bg))));
+    background-color: var(--button-simple-form-bg, var(--button-primary-bg));
+    background-image: var(--button-simple-form-bg-image, var(--button-primary-bg-image));
+    color: var(--button-simple-form-text, var(--button-primary-text));
+    text-decoration-color: transparent;
+
+    @include hover-state {
+      border-color: var(--button-simple-form-border-hover, var(--button-simple-form-bg-hover, var(--button-primary-border-hover, var(--button-primary-bg-hover))));
+      background-color: var(--button-simple-form-bg-hover, var(--button-primary-bg-hover));
+      background-image: var(--button-simple-form-bg-image-hover, var(--button-primary-bg-image-hover));
+      color: var(--button-simple-form-text-hover, var(--button-primary-text-hover));
+      text-decoration-color: var(--button-simple-form-underline, var(--button-primary-underline));
+    }
+
+    &:focus-visible {
+      outline: var(--button-border-width) solid var(--button-simple-form-border-hover, var(--button-form-bg-hover, var(--button-primary-border-hover, var(--button-primary-bg-hover))));
+      outline-offset: 4px;
+    }
+  }
+}
+
+@each $slug in primary, secondary, tertiary {
+  .theme-form--button-#{$slug} {
+    .hs-button {
+      color: var(--button-#{$slug}-text);
+      border-color: var(--button-#{$slug}-border);
+      background-color: var(--button-#{$slug}-bg);
+      background-image: var(--button-#{$slug}-bg-image);
+
+      @include hover-state {
+        color: var(--button-#{$slug}-text-hover);
+        text-decoration-color: var(--button-#{$slug}-text-hover);
+        border-color: var(--button-#{$slug}-border-hover, var(--button-#{$slug}-bg-hover));
+        background-color: var(--button-#{$slug}-bg-hover);
+        background-image: var(--button-#{$slug}-bg-image-hover);
+      }
+
+      &:focus-visible {
+        outline: var(--button-border-width) solid var(--button-#{$slug}-border);
+        outline-offset: 4px;
+      }
+    }
+  }
+}
+
+a.cta_button.button {
+  box-sizing: border-box !important;
+}
+
+.buttons-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+
+  &--align-left {
+    justify-content: flex-start;
+  }
+
+  &--align-center {
+    justify-content: center;
+  }
+
+  &--align-right {
+    justify-content: flex-end;
+  }
+
+  .button,
+  .link-cta {
+    margin: 0 0.5em;
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+.theme-ctas {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  @include bp(mobile, true) {
+    flex-direction: column;
+  }
+
+  &:only-child {
+    margin-top: 0;
+  }
+
+  &.text {
+    &--center {
+      justify-content: center;
+    }
+
+    &--left {
+      justify-content: flex-start;
+    }
+
+    &--right {
+      justify-content: flex-end;
+    }
+
+    &-mobile {
+      @include bp(mobile, true) {
+        &--center {
+          align-items: center;
+        }
+
+        &--left {
+          align-items: flex-start;
+        }
+
+        &--right {
+          align-items: flex-end;
+        }
+      }
+    }
+  }
+}

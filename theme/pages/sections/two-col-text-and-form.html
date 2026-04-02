@@ -1,0 +1,56 @@
+<!--
+  templateType: section
+  label: Two Column - Text and Form
+  description: "Two columns with text on the left and a form on the right."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/two-col-text-and-form.png
+-->
+
+{% dnd_section
+  max_width=1100,
+  background_color="{{ theme.global.colors.background_medium_light.color }}",
+  padding={'top': 100, 'bottom': 100}
+%}
+  {% dnd_column width=7,
+    padding={
+      "default": {
+        "right": 60
+      },
+      "mobile": {
+        "right": 0
+      }
+    }
+  %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        label="Theme Rich Text",
+        heading="Get in Touch",
+        text="",
+        subheading="Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis.",
+        eyebrow=[
+          "Eyebrow Lorem"
+        ],
+        section_id="{{ context.section_id || null }}"
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=5, offset=7 %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Form", label="Theme Form",
+        styles={
+          "light_mode": false,
+          "boxin": false,
+          "module": {
+            "scanlines": false
+          }
+        },
+        heading={
+          "heading": "",
+          "eyebrow": [],
+          "subheading": ""
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

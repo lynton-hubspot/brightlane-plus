@@ -1,0 +1,34 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/misc";
+
+.countdown-hero {
+  &.scanline-background {
+    &::before {
+      background-image: repeating-linear-gradient(to bottom, var(--background-color), var(--background-color) 1px, transparent 1px, transparent 5px);
+      mask-image: linear-gradient(rgba(black, 0.6), transparent 80%);
+    }
+  }
+
+  h1 {
+    margin-bottom: 0.3em;
+  }
+
+  .theme-ctas {
+    margin-top: 4rem;
+  }
+
+  .countdown-timer {
+    margin-bottom: 30px;
+
+    @include bp(tablet-portrait) {
+      margin-bottom: 90px;
+    }
+
+    &__complete-text {
+      &:not(:first-child) {
+        margin-top: 3rem;
+      }
+    }
+  }
+}

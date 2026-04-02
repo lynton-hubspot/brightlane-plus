@@ -1,0 +1,9 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% call modules.module_wrapper(module) %}
+  {{ modules.ctas({
+    add_cta: true,
+    cta: module.cta,
+    cta_alignment: module.cta_alignment
+  }) }}
+{% endcall %}

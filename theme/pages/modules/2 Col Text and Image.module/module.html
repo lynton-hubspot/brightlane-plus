@@ -1,0 +1,30 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/utility.html' as utility %}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "theme-text-and-image-wrapper",
+    "setting": true
+  },
+  {
+    "class": "vertical-align--"~module.layout.vertical_alignment,
+    "setting": module.layout.vertical_alignment
+  },
+  {
+    "class": "placement--"~module.layout.placement,
+    "setting": module.layout.placement
+  },
+  {
+    "class": "placement-mobile--"~module.layout.mobile_placement,
+    "setting": module.layout.mobile_placement
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  <div class="theme-image widget-span span6">
+    {{ fields.image_field(module.image.image, args={animation: module.styles.image.animation}) }}
+  </div>
+
+  {{ modules.theme_text(module.text, module.styles.text, "widget-span span6") }}
+{% endcall %}

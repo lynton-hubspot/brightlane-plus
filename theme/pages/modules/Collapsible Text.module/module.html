@@ -1,0 +1,5 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% call modules.module_wrapper(module) %}
+  {{ modules.faq_section(module, module.styles) }}
+{% endcall %}

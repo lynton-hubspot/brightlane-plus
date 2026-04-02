@@ -1,0 +1,113 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+
+{% set slider_style = module.styles.slider.slider_style %}
+{% call components.styles([
+  module.styles.quote.quote_accent_color.color,
+  module.styles.slider.pagination_active.color,
+  module.styles.slider.pagination.color,
+  module.styles.slider.inactive_slide_color.color
+]) %}
+  .testimonials-slider {
+    {% if module.styles.quote.quote_accent_color.color %}
+      --quote-accent-color: {{ fields.field_color(module.styles.quote.quote_accent_color) }};
+    {% endif %}
+    {% if module.styles.quote.quote_accent_size %}
+      --quote-accent-size: {{ module.styles.quote.quote_accent_size }}px;
+    {% endif %}
+
+    {% if module.styles.slider.pagination_active.color %}
+      --pagination-active: {{ fields.field_color(module.styles.slider.pagination_active) }};
+    {% endif %}
+
+    {% if module.styles.slider.pagination.color %}
+      --pagination: {{ fields.field_color(module.styles.slider.pagination) }};
+    {% endif %}
+
+    {% if module.styles.slider.inactive_slide_color.color %}
+      --inactive-slide-color: {{ fields.field_color(module.styles.slider.inactive_slide_color) }};
+    {% endif %}
+  }
+
+  {% if module.styles.quote.quote_accent_size_mobile %}
+    @media not screen and (min-width: 768px) {
+      .testimonials-slider {
+        --quote-accent-size: {{ module.styles.quote.quote_accent_size }}px;
+      }
+    }
+  {% endif %}
+{% endcall %}
+
+{% set slides %}
+  {% for slide in module.slides %}
+    <div class="
+      splide__slide
+      {{ 'text--left' if slider_style == 'showcase' else 'text--center' }}
+      module-wrapper
+      module-wrapper--{{ 'light' if module.styles.slider.light_mode and slider_style == 'showcase' else 'base' }}
+    ">
+      {% if module.styles.quote.quote_accent and slider_style == 'showcase' %}
+        {{ components.inline_svg('quote') }}
+      {% endif %}
+      <figure class="splide__slide-text">
+        {% if slide.eyebrow %}
+          <p class="eyebrow">{{ slide.eyebrow }}</p>
+        {% endif %}
+        <blockquote class="splide__quote">{{ slide.quote }}</blockquote>
+        {% if slide.profile_image.src or slide.person_name or slide.person_title %}
+          <figcaption class="splide__slide-meta">
+            {{ fields.image_field(slide.profile_image) }}
+            <p>
+              {{ slide.person_name }}
+              <br>
+              <strong>{{ slide.person_title }}</strong>
+            </p>
+          </figcaption>
+        {% endif %}
+      </figure>
+    </div>
+  {% endfor %}
+{% endset %}
+
+{% if slider_style == 'showcase' %}
+  {% if module.heading.show_star_accent %}
+    {% set stars %}
+      <div class="testimonials-slider__stars">
+        {{ components.inline_svg('star') }}
+        {{ components.inline_svg('star') }}
+        {{ components.inline_svg('star') }}
+        {{ components.inline_svg('star') }}
+        {{ components.inline_svg('star') }}
+      </div>
+    {% endset %}
+    {% do module.heading.update({
+      slots: {
+        before_heading: stars
+      }
+    }) %}
+  {% endif %}
+  {% call modules.showcase_slider_wrapper(module, 'testimonials-slider') %}
+    {{ slides }}
+  {% endcall %}
+{% else %}
+  {% set data = {
+    type: "fade",
+    arrows: false,
+    pagination: true,
+    i18n: {
+      prev: module.strings.prev,
+      next: module.strings.next,
+      pageX: module.strings.pagex
+    }
+  } %}
+
+  {% call modules.module_wrapper(module, "testimonials-slider") %}
+    {% if module.styles.quote.quote_accent %}
+      {{ components.inline_svg('quote') }}
+    {% endif %}
+    {% call modules.splide(data) %}
+      {{ slides }}
+    {% endcall %}
+  {% endcall %}
+{% endif %}

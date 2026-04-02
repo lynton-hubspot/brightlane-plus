@@ -1,0 +1,151 @@
+@import "src/scss/mixins/responsive";
+
+.featured-plain {
+  $block: &;
+
+  @include bp(tablet-landscape) {
+    --gutter: 140px;
+  }
+
+  &__right {
+    @include bp(tablet) {
+      .heading {
+        order: 2;
+        margin-left: var(--gutter);
+      }
+
+      #{$block}__items {
+        order: 1;
+        margin-left: 0;
+      }
+    }
+  }
+
+  &__wrapper {
+    @include bp(menu-break, true) {
+      display: block;
+
+      > .widget-span {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+  }
+
+  &__items {
+    > .row-fluid {
+      --gutter: 3rem;
+    }
+
+    &.text {
+      &--center {
+        h3 {
+          justify-content: center;
+        }
+      }
+
+      &--right {
+        h3 {
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+
+  &--item {
+    $block: &;
+
+    --gutter: 1rem;
+
+    &-icon {
+      font: var(--h3-font);
+
+      svg {
+        height: var(--max-height);
+        max-width: var(--max-height);
+        width: auto;
+        margin: 0 auto;
+        transition: all 0.2s linear;
+        fill: var(--icon-color, var(--base-color));
+      }
+
+      img {
+        margin-bottom: 10px;
+      }
+    }
+
+    &-text {
+      h3 {
+        display: flex;
+        align-items: center;
+
+        .featured-plain--item-icon {
+          display: inline-flex;
+          margin-right: 0.9rem;
+
+          svg,
+          img {
+            width: var(--max-height);
+            height: auto;
+            margin-bottom: 0;
+          }
+        }
+      }
+
+      .theme-ctas {
+        margin-top: 1rem;
+
+        > a:not(.button):not(:hover):not(:focus) {
+          color: var(--base-color);
+          background-image: linear-gradient(90deg, var(--base-color), var(--base-color));
+        }
+      }
+    }
+
+    &-top {
+      #{$block}-icon {
+        text-align: center;
+        margin-bottom: 1.5rem;
+
+        &--left {
+          text-align: left;
+        }
+
+        &--right {
+          text-align: right;
+        }
+      }
+    }
+
+    &-right,
+    &-left {
+      #{$block}-icon {
+        width: calc(var(--max-height) + 1.5rem);
+        padding: 0 1.5rem;
+      }
+    }
+
+    &-right {
+      display: flex;
+      flex-direction: row-reverse;
+
+      #{$block}-icon {
+        padding-right: 0;
+      }
+    }
+
+    &-left {
+      display: flex;
+
+      #{$block}-icon {
+        padding-left: 0;
+      }
+    }
+  }
+
+  &__heading {
+    + * {
+      margin-top: 0;
+    }
+  }
+}

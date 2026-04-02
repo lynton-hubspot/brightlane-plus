@@ -1,0 +1,427 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "id": "stats",
+    "name": "stats",
+    "label": "Stats",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": "stats.title",
+      "default": 4
+    },
+    "children": [
+      {
+        "id": "stats.icon",
+        "name": "icon",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "stats.icon.type",
+            "name": "type",
+            "label": "Type",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "fontawesome",
+                "FontAwesome"
+              ],
+              [
+                "image",
+                "Image"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "none"
+          },
+          {
+            "id": "icon",
+            "name": "icon",
+            "label": "Icon",
+            "type": "icon",
+            "visibility": {
+              "controlling_field": "stats.icon.type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "fontawesome"
+            },
+            "default": {
+              "name": "laptop",
+              "unicode": "f109",
+              "type": "SOLID"
+            }
+          },
+          {
+
+            "id": "stats.icon.image",
+            "name": "image",
+            "label": "Image",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "responsive": false,
+            "resizable": true,
+            "show_loading" : false,
+            "type": "image",
+            "visibility": {
+              "controlling_field": "stats.icon.type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "image"
+            },
+            "default": {
+              "src": "",
+              "alt": null,
+              "loading": "disabled"
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "stats.counter",
+        "name": "counter",
+        "label": "Counter",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "stats.counter.start_number",
+            "name" : "start_number",
+            "label" : "Start Number",
+            "required" : true,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 0
+          },
+          {
+            "id": "stats.counter.end_number",
+            "name" : "end_number",
+            "label" : "End Number",
+            "required" : true,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 300
+          },
+          {
+            "id": "stats.counter.speed",
+            "name" : "speed",
+            "label" : "Speed",
+            "required" : true,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "suffix": " seconds",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 3
+          },
+          {
+            "id": "stats.counter.thousands",
+            "name": "thousands",
+            "label": "Include Comma Separators",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Adds comma separators for thousands, millions, etc.",
+            "help_text": "",
+            "default": true
+          },
+          {
+            "id": "stats.counter.text_before",
+            "name": "text_before",
+            "label": "Text Before Number",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "ex. $,  £, JP¥",
+            "help_text": "",
+            "default": null
+          },
+          {
+            "id": "stats.counter.text_after",
+            "name": "text_after",
+            "label": "Text After Number",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "ex. %, k",
+            "help_text": "",
+            "default": null
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "stats.title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Founded in a Basement"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "icon": {
+          "type": "none"
+        },
+        "counter": {
+          "start_number": 2000,
+          "end_number": 2018,
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Founded in a Basement"
+      },
+      {
+        "icon": {
+          "type": "none"
+        },
+        "counter": {
+          "start_number": 0,
+          "end_number": 5000,
+          "speed": 3,
+          "thousands": true
+        },
+        "title": "Happy Customers and Counting"
+      },
+      {
+        "icon": {
+          "type": "none"
+        },
+        "counter": {
+          "start_number": 0,
+          "end_number": 25,
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Hardworking People in Our Office"
+      },
+      {
+        "icon": {
+          "type": "none"
+        },
+        "counter": {
+          "start_number": 1,
+          "end_number": 10,
+          "speed": 3,
+          "thousands": false,
+          "text_after": "k"
+        },
+        "title": "Given to Charity in the Last Year"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "light_mode",
+            "label": "Light Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if this module appears against a light background.",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "styles.counter",
+        "name": "counter",
+        "label": "Counter",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "styles.text.alignment",
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          },
+          {
+            "id": "background_color",
+            "name": "background_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "id": "radius",
+            "name": "radius",
+            "label": "Border Radius",
+            "required": false,
+            "locked": false,
+            "type": "number",
+            "min": 0,
+            "suffix": "px",
+            "inherited_value": {
+              "default_value_path": "theme.global.borders.radius"
+            }
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "border",
+            "allow_custom_border_sides": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "styles.icon",
+        "name": "icon",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "styles.icon.height",
+            "name" : "height",
+            "label" : "Max Height",
+            "required" : false,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "suffix": "px",
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 50
+          },
+          {
+            "id": "styles.icon.color",
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "Only applicable to FontAwesome icons.",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": null
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

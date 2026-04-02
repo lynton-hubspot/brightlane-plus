@@ -1,0 +1,29 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/speaker-detail.png
+  label: "Speaker Detail"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-speaker-detail.html' %}
+
+    {% include_dnd_partial path='../sections/simple-text.html', context={
+      heading: 'About James Kirk',
+      eyebrow: [],
+      header_alignment: 'left'
+    } %}
+
+    {% include_dnd_partial path='../sections/upcoming-events.html' %}
+
+    {% include_dnd_partial path='../sections/speakers-slider.html' %}
+  {% end_dnd_area %}
+{% endblock %}

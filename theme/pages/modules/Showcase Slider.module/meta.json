@@ -1,0 +1,16 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/showcase-slider.svg",
+  "label": "Showcase Slider",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A multi-slide slider with image and title to showcase people or events. <strong>Set this module's section's Content Alignment to Full Width</strong>",
+  "categories": [
+    "media"
+  ]
+}

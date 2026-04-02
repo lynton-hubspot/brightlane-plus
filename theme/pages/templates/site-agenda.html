@@ -1,0 +1,38 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/agenda.png
+  label: "Agenda"
+-->
+
+{% extends '../partials/layout/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-simple-scanline.html', context={
+      "heading": "Jam-Packed Agenda",
+      "styles": {
+        "text": {
+          "alignment": "center",
+          "heading_size": 120,
+          "heading_size_mobile": 65
+        }
+      },
+      "padding": {
+        "default": {
+          "top": 210,
+          "bottom": 100
+        }
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/agenda.html' %}
+
+    {% include_dnd_partial path='../sections/cta-box.html' %}
+  {% end_dnd_area %}
+{% endblock %}

@@ -1,0 +1,26 @@
+<!--
+  templateType: section
+  label: Hero - Simple
+  description: "A plain text-only hero."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-simple.png
+-->
+
+{% dnd_section
+  padding={{ context.padding || "{ 'default': {'top': 160, 'bottom': 60}, 'mobile': { 'top': 100 } }" }},
+  background_image={{ context.bg_image }}
+%}
+  {% dnd_module path="../modules/Theme Rich Text",
+    eyebrow={{ context.eyebrow ||
+      [
+        "May 14-16, 2025",
+        "San Francisco, CA"
+      ]
+    }},
+    heading={{ context.heading || "About This Event" }},
+    heading_level="h1"
+    subheading={{ context.subheading || "Brightlane is a versatile and easy-to-use theme that can transform\nyour scaling business with little effort. Made with care by HubSpot experts." }},
+    text="",
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

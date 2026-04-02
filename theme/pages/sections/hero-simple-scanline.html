@@ -1,0 +1,32 @@
+<!--
+  templateType: section
+  label: Hero - Simple with Scanline Effect
+  description: "A plain text-only hero with a scanline and blur effect over the background."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-simple-scanline.png
+-->
+
+{% dnd_section
+  class="hero-scanline",
+  padding={{ context.padding || "{ 'default': {'top': 160, 'bottom': 80 }, 'mobile': { 'top': 100, 'bottom': 60 } }" }},
+  background_image={{ context.bg_image || {
+    "imageUrl": get_asset_url('../../assets/images/hero-bg-dots.svg'),
+    "backgroundSize": "cover",
+    "backgroundPosition": "TOP_LEFT"
+  } }}
+%}
+  {% dnd_module path="../modules/Theme Rich Text",
+    eyebrow={{ context.eyebrow if context.eyebrow is defined else
+      [
+        "May 14-16, 2025",
+        "San Francisco, CA"
+      ]
+    }},
+    heading={{ context.heading || "About This Event" }},
+    heading_level="h1"
+    subheading={{ context.subheading || "Brightlane is a versatile and easy-to-use theme that can transform\nyour scaling business with little effort. Made with care by HubSpot experts." }},
+    text="",
+    styles={{ context.styles || null }},
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

@@ -1,0 +1,289 @@
+@use "sass:map";
+
+@import "src/scss/variables/misc-variables";
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/misc";
+
+.featured-resources {
+  $block: &;
+
+  &--style-slider {
+    --container-width: min(calc(var(--vw, 1vw) * 90), 1400px);
+    --container-margin: max(calc(var(--vw, 1vw) * 5), calc((var(--vw, 1vw) * 100 - var(--container-width)) / 2));
+
+    position: relative;
+
+    @include bp(tablet-portrait) {
+      --pagination-left: var(--container-margin);
+      --pagination-right: auto;
+
+      &--content-right {
+        --pagination-right: var(--container-margin);
+        --pagination-left: auto;
+
+        .featured-resource__body {
+          text-align: right;
+          justify-self: end;
+        }
+      }
+
+      .splide {
+        &__pagination {
+          position: absolute;
+          left: var(--pagination-left);
+          right: var(--pagination-right);
+          bottom: 60px;
+          padding: 0;
+          z-index: map.get($layers, top);
+          width: auto;
+
+          li {
+            &:first-child {
+              margin-left: 0;
+            }
+
+            &:last-child {
+              margin-right: 0;
+            }
+          }
+        }
+      }
+    }
+
+    @include bp(tablet-portrait, true) {
+      .splide {
+        &__pagination {
+          margin-top: 40px;
+        }
+      }
+    }
+  }
+
+  &--style-feature-card {
+    @include bp(tablet-portrait) {
+      .module-wrapper__inner {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .featured-resource--primary,
+      #{$block}__list {
+        grid-row: 1;
+      }
+
+      &#{$block}--content-right {
+        .featured-resrouce--primary {
+          grid-column: 2;
+        }
+
+        #{$block}__list {
+          grid-column: 1;
+        }
+      }
+
+      &#{$block}--content-single {
+        .module-wrapper__inner {
+          display: block;
+
+          > h2 {
+            margin-bottom: 1em;
+          }
+        }
+      }
+    }
+
+    @include bp(tablet-landscape) {
+      .module-wrapper__inner {
+        grid-template-columns: 2fr 1fr;
+        gap: 80px;
+      }
+
+      &#{$block}--content-right {
+        .module-wrapper__inner {
+          grid-template-columns: 1fr 2fr;
+        }
+      }
+    }
+
+    #{$block}__list {
+      @include bp(tablet-portrait, true) {
+        margin-top: 50px;
+      }
+
+      > h2 {
+        margin-bottom: 30px;
+      }
+
+      > ul {
+        @include unlist;
+
+        > li {
+          display: flex;
+        }
+      }
+    }
+  }
+
+  &::before {
+    display: none;
+  }
+}
+
+.featured-resource {
+  $block: &;
+
+  &__image {
+    position: relative;
+    z-index: map.get($layers, base);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__title {
+    margin-bottom: 40px;
+
+    a {
+      color: var(--h3-color);
+    }
+  }
+
+  &__summary {
+    margin-bottom: 20px;
+  }
+
+  &--slider {
+    display: grid;
+    grid-template-columns: 1fr var(--container-width) 1fr;
+    grid-template-rows: var(--header-height) 1fr;
+    height: 100%;
+
+    @include bp(tablet-portrait) {
+      height: var(--height);
+      max-height: calc(100 * var(--vh, 1vh));
+    }
+
+    &::before {
+      content: '';
+      grid-column: 1 / span 3;
+      grid-row: 1 / span 2;
+      background-color: var(--overlay-color);
+      position: relative;
+      z-index: map.get($layers, middle);
+    }
+
+    #{$block}__image {
+      grid-column: 1 / span 3;
+      grid-row: 1 / span 2;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    #{$block}__body {
+      grid-column: 2;
+      grid-row: 2;
+      position: relative;
+      z-index: map.get($layers, top);
+      padding: 30px 0;
+      align-self: end;
+      max-width: 660px;
+
+      @include bp(tablet-portrait) {
+        padding-bottom: 120px;
+      }
+    }
+  }
+
+  &--feature-card {
+    &:not(#{$block}--primary) {
+      #{$block}__image {
+        width: 110px;
+        height: 110px;
+        border-radius: var(--featured-resource-border-radius, var(--boxin-radius));
+        flex-shrink: 0;
+        margin-right: 30px;
+        overflow: hidden;
+      }
+
+      #{$block}__title {
+        margin: 0;
+      }
+
+      & + & {
+        margin-top: 50px;
+      }
+    }
+
+    &#{$block}--primary {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      position: relative;
+      border-radius: var(--featured-resource-border-radius, var(--boxin-radius));
+
+      #{$block}__body,
+      #{$block}__image {
+        grid-row: 1;
+        grid-column: 1;
+      }
+
+      #{$block}__body {
+        position: relative;
+        z-index: map.get($layers, top);
+        padding: 30px;
+        align-self: end;
+
+        @include bp(tablet-portrait) {
+          padding: 60px;
+        }
+      }
+
+      &::after {
+        content: '';
+        z-index: map.get($layers, behind);
+        background-image: var(--featured-resource-shadow-image, var(--boxin-shadow-image));
+        background-color: var(--featured-resource-shadow-color, var(--boxin-shadow-color));
+        border-radius: var(--featured-resource-border-radius, var(--boxin-radius));
+        position: absolute;
+        top: var(--featured-resource-shadow-offset-y, var(--boxin-shadow-offset-y));
+        left: var(--featured-resource-shadow-offset-x, var(--boxin-shadow-offset-x));
+        width: 100%;
+        height: 100%;
+      }
+
+      img {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: var(--featured-resource-border-radius, var(--boxin-radius));
+      }
+
+      &::before {
+        @include stick;
+
+        content: '';
+        background-color: var(--overlay-color);
+      }
+    }
+  }
+
+  &.scanline-background {
+    &::before {
+      background-image: repeating-linear-gradient(to bottom, var(--background-color), var(--background-color) 1px, transparent 1px, transparent 5px);
+      mask-image: none;
+
+      .module-wrapper--light & {
+        background-image: repeating-linear-gradient(to bottom, var(--light-bg), var(--light-bg) 1px, transparent 1px, transparent 5px);
+      }
+    }
+  }
+}

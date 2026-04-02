@@ -1,0 +1,160 @@
+<!--
+  templateType: section
+  label: Horizontal Tabs
+  description: "Tabbable content section with the tabs arranged horizontally."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/horizontal-tabs.png
+-->
+
+{% dnd_section padding={{ context.padding || "{'top': 60, 'bottom': 60}" }}, background_image={{ context.bg_image || null }} %}
+{% dnd_module
+  path="../modules/Tabbed Content",
+  section_id="{{ context.section_id || null }}",
+  orientation="horizontal",
+  tabs=[
+    {
+      "title": "Tab One",
+      "rows": [
+        {
+          "vertical_alignment": "middle",
+          "columns": [
+            {
+              "width": "6",
+              "type": "image",
+              "image": {
+                "size_type" : "exact",
+                "src": "{{ get_asset_url('../../assets/images/tab-card-bg.png') }}",
+                "width": 750,
+                "height": 420,
+                "alt": null,
+                "loading": "lazy"
+              }
+            },
+            {
+              "width": "6",
+              "type": "text",
+              "eyebrow": "Our Mission",
+              "heading": "Brightlane is a Versatile and Easy-To-Use Theme",
+              "heading_level": "h4",
+              "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum. Aenean dignissim pellentesque felis.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tab Two",
+      "rows": [
+        {
+          "vertical_alignment": "middle",
+          "columns": [
+            {
+              "width": "6",
+              "type": "text",
+              "eyebrow": "We Are Flexible",
+              "heading": "Brightlane is a Versatile and Easy-To-Use Theme",
+              "heading_level": "h4",
+              "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum. <a href='https://themes.lyntonweb.com/brightlane'>Aenean dignissim</a> pellentesque felis.</p>"
+            },
+            {
+              "width": "6",
+              "type": "video",
+              "video": {
+                "preview_image": {
+                  "size_type" : "exact",
+                  "src": "{{ get_asset_url('../../assets/images/tab-card-bg.png') }}",
+                  "width": 750,
+                  "height": 420,
+                  "alt": null,
+                  "loading": "lazy"
+                },
+                "video": {
+                  "source_type": "html",
+                  "embed_html": "<iframe width='560' height='315' src='https://www.youtube.com/embed/SE7qrW6DA1g' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen></iframe>"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tab Three",
+      "rows": [
+        {
+          "vertical_alignment": "middle",
+          "columns": [
+            {
+              "width": "6",
+              "type": "text",
+              "eyebrow": "Our Mission",
+              "heading": "Brightlane is a Versatile and Easy-To-Use Theme",
+              "heading_level": "h4",
+              "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum. Aenean dignissim pellentesque felis.</p>"
+            },
+            {
+              "width": "6",
+              "type": "image",
+              "image": {
+                "size_type" : "exact",
+                "src": "{{ get_asset_url('../../assets/images/tab-card-bg.png') }}",
+                "width": 750,
+                "height": 420,
+                "alt": null,
+                "loading": "lazy"
+              }
+            }
+          ]
+        },
+        {
+          "vertical_alignment": "middle",
+          "columns": [
+            {
+              "width": "6",
+              "type": "image",
+              "image": {
+                "src": "{{ get_asset_url('../../assets/images/tab-card-bg.png') }}",
+                "width": 750,
+                "height": 420,
+                "alt": ""
+              }
+            },
+            {
+              "width": "6",
+              "type": "text",
+              "eyebrow": "Our Mission",
+              "heading": "Brightlane is a Versatile and Easy-To-Use Theme",
+              "heading_level": "h4",
+              "text": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum. Aenean dignissim pellentesque felis.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tab Four",
+      "rows": [
+        {
+          "max_width": 650,
+          "columns": [
+            {
+              "width": "12",
+              "type": "form",
+              "form_heading": {
+                "eyebrow": null,
+                "heading": "Ready to Transform your Business with Little Effort Using Brightlane?",
+                "heading_level": "h2",
+                "text": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  heading={
+    "heading": "{{ context.heading || 'Tabbed Module Lorem Ipsum' }}"
+  },
+  section_id="{{ context.section_id || null }}"
+%}{% end_dnd_module %}
+{% end_dnd_section %}

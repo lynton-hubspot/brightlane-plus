@@ -1,0 +1,41 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/utility.html' as utility %}
+
+
+{%- call components.styles([
+  module.styles.timer.divider_color,
+  module.styles.timer.number_size,
+  module.styles.timer.number_size_mobile
+]) -%}
+  .countdown-hero {
+    {{ fields.variable(module.styles.timer.divider_color, fields.field_color(module.styles.timer.divider_color), 'divider') }}
+  }
+
+  {% if module.styles.timer.number_size %}
+    @media (min-width: 768px) {
+      .countdown-hero {
+        --number-size: {{ module.styles.timer.number_size }}px;
+      }
+    }
+  {% endif %}
+
+  {% if module.styles.timer.number_size_mobile %}
+    @media not screen and (min-width: 768px) {
+      .countdown-hero {
+        --number-size: {{ module.styles.timer.number_size_mobile }}px;
+      }
+    }
+  {% endif %}
+{% endcall %}
+
+{% call modules.module_wrapper(module, "countdown-hero") %}
+  <div class="container">
+    {{ modules.countdown_timer(module.timer, 'countdown-hero__timer') }}
+
+    <div class="countdown-hero__text">
+      {{ modules.theme_text(module.text, module.styles.text) }}
+    </div>
+  </div>
+{% endcall %}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <g id="featured-speaker" transform="translate(-391 -304)">
+    <g id="social-follow" transform="translate(-505 79)">
+      <rect id="Rectangle_108" data-name="Rectangle 108" width="40" height="40" transform="translate(896 225)" fill="none"/>
+    </g>
+    <g id="Group_190" data-name="Group 190" transform="translate(-0.997 1.292)">
+      <g id="Group_189" data-name="Group 189" transform="translate(403 319.238)">
+        <g id="Group_188" data-name="Group 188" transform="translate(0 0)" clip-path="url(#clip-path)">
+          <path id="Path_276" data-name="Path 276" d="M4.225,0H.474A.474.474,0,0,0,0,.474V3.859a.475.475,0,0,0,.474.472h2.6l.883,13.847a.475.475,0,0,0,.474.474h9.135a.475.475,0,0,0,.473-.474l1.1-13.847H17.98a.474.474,0,0,0,.474-.472V.474a.462.462,0,0,0-.078-.259A.474.474,0,0,0,17.98,0H4.225Z" transform="translate(0 0)" fill="#383e47"/>
+        </g>
+      </g>
+      <path id="Path_277" data-name="Path 277" d="M171.386,170.513a3.636,3.636,0,1,0-3.794,0c-4.49.758-4.58,4.17-4.58,4.17h12.954S175.876,171.271,171.386,170.513Z" transform="translate(242.59 143.267)" fill="#383e47"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "",
+  "host_template_types": [
+    "PAGE"
+  ],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "icon": "../../../assets/icons/modules/page-nav.svg",
+  "label": "Page Navigation",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A sticky bar with links intended for in-page navigation. <strong>Set this module's section's Content Alignment to Full Width.</strong> This section will stick to the top of the page on scroll.",
+  "categories": [
+    "functionality"
+  ]
+}

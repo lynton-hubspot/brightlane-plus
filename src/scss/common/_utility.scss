@@ -1,0 +1,31 @@
+@each $side in (left, center, right, justify) {
+  @include text-side($side) {
+    text-align: $side !important;
+  }
+}
+
+.text-small {
+  font-size: 0.85rem;
+}
+
+.text-large {
+  font-size: 1.125rem;
+}
+
+.screen-reader-text {
+  @include visually-hidden;
+}
+
+@each $point, $size in $breakpoints {
+  .hide-gt-#{$point} {
+    @include bp($point) {
+      display: none !important;
+    }
+  }
+
+  .hide-lt-#{$point} {
+    @include bp($point, true) {
+      display: none !important;
+    }
+  }
+}

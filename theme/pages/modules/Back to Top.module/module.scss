@@ -1,0 +1,36 @@
+@use "sass:map";
+@import "src/scss/mixins/responsive";
+@import "src/scss/variables/misc-variables";
+
+a.button.button--text-link.button--to-top {
+  position: fixed;
+  z-index: map.get($layers, header);
+  bottom: 15px;
+  right: 75px;
+  transform: rotate(90deg);
+  transform-origin: right;
+  min-height: 45px;
+  padding: 1rem;
+  background-color: var(--background-color, #fff);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-color);
+
+  @include bp(container, true) {
+    right: 25px;
+  }
+
+  @include bp(tablet-landscape, true) {
+    display: none;
+  }
+
+  .button--arrow {
+    transform: rotate(180deg);
+    margin-right: 5px;
+    margin-left: 0;
+  }
+
+  &:not(.show) {
+    opacity: 0%;
+  }
+}

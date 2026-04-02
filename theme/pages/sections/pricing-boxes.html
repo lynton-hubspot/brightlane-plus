@@ -1,0 +1,32 @@
+<!--
+  templateType: section
+  label: Pricing Boxes
+  description: "A set of boxes for comparing prices of products."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/pricing-boxes.png
+-->
+
+{% dnd_section %}
+  {% dnd_column %}
+    {% dnd_row padding={'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        eyebrow=[
+          "Eyebrow Lorem"
+        ],
+        heading="Your Experience Awaits",
+        heading_level="h2",
+        subheading="Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio.\nQuisque volutpat mattis eros. Nullam malesuada erat ut turpis."
+        text="",
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row padding={'bottom': 100} %}
+      {% dnd_module path="../modules/Pricing Boxes", section_id="{{ context.section_id || null }}" %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

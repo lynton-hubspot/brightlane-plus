@@ -1,0 +1,27 @@
+<!--
+  templateType: section
+  label: Hero - Form
+  description: "Two column hero with text on the left and a form on the right."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-form.png
+-->
+
+{% dnd_section %}
+  {% dnd_module path="../modules/Hero",
+    text={
+      "eyebrow": context.text.eyebrow || ["Contact Us"],
+      "heading": context.text.heading || 'Why Wait? Reach New Levels with Brightlane',
+      "subheading": context.text.subheading || 'Brightlane is a versatile and easy-to-use theme that can transform your scaling business with little effort. Made with care by HubSpot experts, Brightlane is responsive and customizable for your specific business needs.',
+      "text": context.text.text,
+      "add_cta": context.text.add_cta || false,
+      "cta": context.text.cta,
+      "questions": context.text.questions,
+    },
+    layout={{ context.layout }},
+    media={
+      "type": "form"
+    },
+    styles={{ context.styles }},
+    section_id="{{ context.section_id || null }}"
+  %}{% end_dnd_module %}
+{% end_dnd_section %}
